@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Lumiva — Create More. Explore More.{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Lumiva brings ten thoughtful AI tools for writing, images, audio, translation and study into one bright, calm workspace.{% endblock %}">
+  <meta name="theme-color" content="#F8FAFF">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+
+  <link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}bg-canvas{% endblock %}">
+  {% block body %}{% endblock %}
+
+  <div id="toast-root" class="pointer-events-none fixed bottom-5 right-4 z-[100] flex w-auto flex-col items-end gap-2.5 sm:right-6" aria-live="polite" aria-atomic="true"></div>
+  {% include "partials/server_messages.html" %}
+
+  <script src="{% static 'js/lucide.min.js' %}"></script>
+  <script src="{% static 'js/lumiva.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

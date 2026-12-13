@@ -1,0 +1,234 @@
+{% extends "base_app.html" %}
+{% load static %}
+
+{% block title %}History — Lumiva{% endblock %}
+
+{% block app_content %}
+<div class="space-y-6">
+  <!-- Header -->
+  <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <span class="eyebrow"><i data-lucide="history" class="h-3.5 w-3.5"></i> Your activity</span>
+      <h1 class="mt-2.5 text-[28px] font-extrabold tracking-[-0.045em] text-ink sm:text-[32px]">Your creative trail.</h1>
+      <p class="mt-1.5 max-w-xl text-[12.5px] leading-6 text-slate">Every task, transcript, translation and little experiment — kept in one tidy place.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <button type="button" class="btn btn-outline" data-history-export>
+        <i data-lucide="download" class="h-4 w-4"></i>
+        Export
+      </button>
+      <a href="{% url 'tools:index' %}" class="btn btn-primary">
+        <i data-lucide="plus" class="h-4 w-4"></i>
+        New task
+      </a>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div class="card flex items-center gap-3 p-3.5">
+      <span class="icon-tile-sm tone-lavender h-10 w-10"><i data-lucide="layout-grid" class="h-4 w-4"></i></span>
+      <div>
+        <p class="text-[20px] font-extrabold leading-none tracking-[-0.05em] text-ink">{{ total_count }}</p>
+        <p class="mt-1 text-[9.5px] font-semibold text-slate">Total activities</p>
+      </div>
+    </div>
+    <div class="card flex items-center gap-3 p-3.5">
+      <span class="icon-tile-sm tone-mint h-10 w-10"><i data-lucide="check-circle-2" class="h-4 w-4"></i></span>
+      <div>
+        <p class="text-[20px] font-extrabold leading-none tracking-[-0.05em] text-ink">{{ completed_count }}</p>
+        <p class="mt-1 text-[9.5px] font-semibold text-slate">Completed</p>
+      </div>
+    </div>
+    <div class="card flex items-center gap-3 p-3.5">
+      <span class="icon-tile-sm tone-amber h-10 w-10"><i data-lucide="loader-2" class="h-4 w-4"></i></span>
+      <div>
+        <p class="text-[20px] font-extrabold leading-none tracking-[-0.05em] text-ink">{{ processing_count }}</p>
+        <p class="mt-1 text-[9.5px] font-semibold text-slate">Processing</p>
+      </div>
+    </div>
+    <div class="card flex items-center gap-3 p-3.5">
+      <span class="icon-tile-sm tone-rose h-10 w-10"><i data-lucide="circle-alert" class="h-4 w-4"></i></span>
+      <div>
+        <p class="text-[20px] font-extrabold leading-none tracking-[-0.05em] text-ink">{{ failed_count }}</p>
+        <p class="mt-1 text-[9.5px] font-semibold text-slate">Needs a retry</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="card p-3.5 sm:p-4">
+    <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+      <label class="search-field h-11 flex-1 border-line bg-white" for="history-search">
+        <i data-lucide="search" class="h-4 w-4 shrink-0 text-slate/55"></i>
+        <input id="history-search" type="search" placeholder="Search activities, prompts or tools…" autocomplete="off" data-history-search>
+      </label>
+      <div class="grid grid-cols-2 gap-2 lg:flex">
+        <select class="select h-11 min-w-[160px] text-[11.5px]" aria-label="Filter by category" data-history-category>
+          {% for category in categories %}
+            <option value="{{ category.slug }}">{{ category.name }}</option>
+          {% endfor %}
+        </select>
+        <select class="select h-11 min-w-[130px] text-[11.5px]" aria-label="Filter by status" data-history-status>
+          <option value="all">All statuses</option>
+          {% for status in statuses %}
+            {% if status != "All" %}<option value="{{ status }}">{{ status }}</option>{% endif %}
+          {% endfor %}
+        </select>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm shrink-0" data-history-reset>
+        <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i> Reset
+      </button>
+    </div>
+    <div class="mt-3 flex items-center justify-between gap-3">
+      <p class="text-[10px] font-semibold text-slate/60"><span data-history-count>{{ total_count }} of {{ total_count }} activities</span></p>
+      <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/50 sm:flex"><i data-lucide="sparkles" class="h-3 w-3 text-lavender-400"></i> Saved automatically</p>
+    </div>
+  </section>
+
+  <!-- Activity list -->
+  <section class="card overflow-hidden">
+    <div class="history-grid hidden border-b border-line/70 bg-canvas/70 px-5 py-3 text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-slate/45 sm:grid">
+      <span>Activity</span>
+      <span class="history-date">Date</span>
+      <span class="history-status">Status</span>
+      <span class="text-right">Actions</span>
+    </div>
+
+    <div class="divide-y divide-line/60" data-history-list>
+      {% for activity in activities %}
+        {% if activity.tool_slug == 'ai-chatbot' %}{% url 'chatbot:index' as activity_url %}{% else %}{% url 'tools:workspace' activity.tool_slug as activity_url %}{% endif %}
+        <div class="history-grid group px-4 py-4 transition-colors duration-200 hover:bg-[#FBFCFF] sm:px-5"
+             data-history-row
+             data-category="{{ activity.category }}"
+             data-status="{{ activity.status }}"
+             data-tool-name="{{ activity.tool_name }}"
+             data-prompt="{{ activity.prompt }}"
+             data-preview="{{ activity.preview }}"
+             data-date="{{ activity.date }}"
+             data-time="{{ activity.time }}"
+             data-meta="{{ activity.words }} · {{ activity.duration }}"
+             data-icon="{{ activity.tool_icon }}"
+             data-tone="{{ activity.tool_tone }}"
+             data-category-label="{{ activity.category_label }}"
+             data-tool-url="{{ activity_url }}">
+
+          <div class="flex min-w-0 items-start gap-3">
+            <span class="icon-tile-sm tone-{{ activity.tool_tone }} h-10 w-10 shrink-0 rounded-xl"><i data-lucide="{{ activity.tool_icon }}" class="h-[18px] w-[18px]"></i></span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <p class="truncate text-[11.5px] font-extrabold text-ink">{{ activity.tool_name }}</p>
+                <span class="hidden shrink-0 rounded-full bg-mist px-1.5 py-0.5 text-[8px] font-bold text-slate sm:inline">{{ activity.category_label }}</span>
+              </div>
+              <p class="mt-0.5 truncate text-[10.5px] font-semibold text-slate">{{ activity.prompt }}</p>
+              <p class="mt-1 line-clamp-1 text-[9.5px] font-medium text-slate/55">{{ activity.preview }}</p>
+              <div class="mt-2 flex flex-wrap items-center gap-2 sm:hidden">
+                <span class="status-pill {% if activity.status == 'Completed' %}status-completed{% elif activity.status == 'Processing' %}status-processing{% else %}status-failed{% endif %}">
+                  <span class="status-dot bg-current"></span>{{ activity.status }}
+                </span>
+                <span class="text-[8.5px] font-semibold text-slate/50">{{ activity.date }} · {{ activity.time }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="history-date">
+            <p class="text-[10px] font-bold text-ink">{{ activity.date }}</p>
+            <p class="mt-0.5 text-[9px] font-medium text-slate/55">{{ activity.time }}</p>
+          </div>
+
+          <div class="history-status">
+            <span class="status-pill {% if activity.status == 'Completed' %}status-completed{% elif activity.status == 'Processing' %}status-processing{% else %}status-failed{% endif %}">
+              <span class="status-dot bg-current"></span>{{ activity.status }}
+            </span>
+          </div>
+
+          <div class="flex items-center justify-end gap-1">
+            <button type="button" class="icon-btn-sm" data-view-detail aria-label="View details for {{ activity.tool_name }}">
+              <i data-lucide="eye" class="h-3.5 w-3.5"></i>
+            </button>
+            <button type="button" class="icon-btn-sm hover:!bg-rose-50 hover:!text-rose-500" data-delete-history aria-label="Delete {{ activity.tool_name }} activity">
+              <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="hidden px-6 py-14 text-center" data-history-empty>
+      <span class="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-lavender-50 text-lavender-500"><i data-lucide="search-x" class="h-5 w-5"></i></span>
+      <p class="mt-3 text-[13px] font-extrabold text-ink">Nothing in this corner yet.</p>
+      <p class="mt-1 text-[10.5px] text-slate">Try clearing a filter or searching for something else.</p>
+      <button type="button" class="btn btn-outline btn-sm mt-3" data-history-reset>Clear filters</button>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line/70 bg-[#FCFDFF] px-4 py-3 sm:px-5">
+      <p class="text-[9.5px] font-semibold text-slate/55" data-history-count>{{ total_count }} of {{ total_count }} activities</p>
+      <div class="flex items-center gap-1.5">
+        <button type="button" class="btn btn-outline btn-sm !px-2" disabled aria-label="Previous page"><i data-lucide="chevron-left" class="h-3.5 w-3.5"></i></button>
+        <span class="grid h-8 w-8 place-items-center rounded-lg bg-lavender-50 text-[10px] font-extrabold text-lavender-700">1</span>
+        <button type="button" class="btn btn-outline btn-sm !px-2" disabled aria-label="Next page"><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <p class="flex items-center justify-center gap-1.5 text-[9.5px] font-medium text-slate/50">
+    <i data-lucide="shield-check" class="h-3 w-3"></i> History is private to your workspace. Delete anything, any time.
+  </p>
+</div>
+
+<!-- Detail modal -->
+<div class="modal-backdrop" data-history-modal role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+  <div class="modal-card">
+    <div class="flex items-start justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="icon-tile tone-lavender" data-modal-icon><i data-lucide="sparkles" class="h-5 w-5"></i></span>
+        <div>
+          <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-slate/50">Activity details</p>
+          <h2 id="history-modal-title" class="mt-0.5 text-[18px] font-extrabold tracking-[-0.03em] text-ink" data-modal-field="tool">AI Summarizer</h2>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Close details"><i data-lucide="x" class="h-4 w-4"></i></button>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <span class="status-pill status-completed" data-modal-status>Completed</span>
+      <span class="text-[9.5px] font-semibold text-slate/55" data-modal-field="date">Today · 09:42</span>
+      <span class="text-slate/30">·</span>
+      <span class="text-[9.5px] font-semibold text-slate/55" data-modal-field="category">Writing</span>
+    </div>
+
+    <div class="mt-5">
+      <p class="text-[9px] font-extrabold uppercase tracking-[0.14em] text-slate/45">Prompt</p>
+      <div class="mt-2 rounded-xl border border-line bg-canvas/70 px-3.5 py-3">
+        <p class="text-[11.5px] font-semibold leading-5 text-ink" data-modal-field="prompt">—</p>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <p class="text-[9px] font-extrabold uppercase tracking-[0.14em] text-slate/45">Preview</p>
+      <div class="mt-2 rounded-xl border border-line bg-white px-3.5 py-3">
+        <p class="text-[11px] leading-5 text-slate" data-modal-field="preview">—</p>
+      </div>
+    </div>
+
+    <div class="mt-4 grid grid-cols-2 gap-2">
+      <div class="rounded-xl border border-line bg-canvas/60 px-3 py-2.5">
+        <p class="text-[8.5px] font-extrabold uppercase tracking-[0.12em] text-slate/45">Output</p>
+        <p class="mt-1 text-[10.5px] font-bold text-ink" data-modal-field="meta">—</p>
+      </div>
+      <div class="rounded-xl border border-line bg-canvas/60 px-3 py-2.5">
+        <p class="text-[8.5px] font-extrabold uppercase tracking-[0.12em] text-slate/45">Privacy</p>
+        <p class="mt-1 text-[10.5px] font-bold text-ink">Private to you</p>
+      </div>
+    </div>
+
+    <div class="mt-5 flex items-center gap-2">
+      <a href="{% url 'tools:index' %}" class="btn btn-primary flex-1" data-modal-open-tool>
+        Open tool again
+        <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+      </a>
+      <button type="button" class="btn btn-outline" data-modal-close>Close</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

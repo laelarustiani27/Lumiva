@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="min-h-screen">
+  {% include "partials/app_sidebar.html" %}
+
+  <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-ink/25 backdrop-blur-[2px] lg:hidden" data-sidebar-overlay></div>
+
+  <div class="min-h-screen lg:pl-[278px]">
+    {% include "partials/app_header.html" %}
+    <main class="{% block main_class %}page-wrap{% endblock %}">
+      {% block app_content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

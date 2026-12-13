@@ -1,0 +1,98 @@
+{% extends "base_app.html" %}
+{% load static %}
+
+{% block title %}{{ tool.name }} — Lumiva{% endblock %}
+
+{% block app_content %}
+<div class="space-y-5" data-workspace>
+  <!-- Breadcrumb -->
+  <nav class="flex items-center gap-2 text-[10.5px] font-semibold text-slate/60" aria-label="Breadcrumb">
+    <a href="{% url 'tools:index' %}" class="inline-flex items-center gap-1.5 transition hover:text-ink">
+      <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i> AI Tools
+    </a>
+    <i data-lucide="chevron-right" class="h-3 w-3 text-slate/35"></i>
+    <span class="text-ink">{{ tool.name }}</span>
+  </nav>
+
+  <!-- Header -->
+  <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+    <div class="flex items-start gap-3.5">
+      <span class="icon-tile tone-{{ tool.tone }} h-14 w-14 shrink-0 rounded-2xl shadow-sm">
+        <i data-lucide="{{ tool.icon }}" class="h-6 w-6"></i>
+      </span>
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[9px] font-extrabold uppercase tracking-[0.16em] text-slate/50">{{ tool.category_label }}</span>
+          <span class="h-1 w-1 rounded-full bg-line"></span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-lavender-50 px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-[0.08em] text-lavender-700">
+            <i data-lucide="sparkles" class="h-2.5 w-2.5"></i> Demo preview
+          </span>
+        </div>
+        <h1 class="mt-1 text-[26px] font-extrabold tracking-[-0.045em] text-ink sm:text-[30px]">{{ tool.name }}</h1>
+        <p class="mt-1 max-w-xl text-[12px] leading-5 text-slate">{{ tool.description }}</p>
+      </div>
+    </div>
+    <div class="flex shrink-0 items-center gap-2 sm:pt-1">
+      <a href="{% url 'history:index' %}" class="btn btn-outline">
+        <i data-lucide="history" class="h-4 w-4"></i>
+        History
+      </a>
+      <button type="button" class="btn btn-soft" data-demo-toast="Pick your options, add an idea, then hit generate to see a sample result.">
+        How it works
+        <i data-lucide="circle-help" class="h-4 w-4"></i>
+      </button>
+    </div>
+  </section>
+
+  <div class="flex items-start gap-2.5 rounded-xl border border-lavender-100 bg-lavender-25/70 px-3.5 py-2.5">
+    <i data-lucide="info" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-lavender-500"></i>
+    <p class="text-[10px] font-medium leading-5 text-slate">
+      <span class="font-bold text-ink">This is a designed preview.</span>
+      The inputs, states and results are fully interactive for the UI review; live Gemini responses will be connected in the next phase.
+    </p>
+  </div>
+
+  <!-- Workspace -->
+  <div class="grid items-start gap-5 xl:grid-cols-2">
+    {% if tool.kind == 'translate' %}
+      {% include "tools/workspaces/translate.html" %}
+    {% elif tool.kind == 'upload' %}
+      {% include "tools/workspaces/upload.html" %}
+    {% elif tool.kind == 'caption' %}
+      {% include "tools/workspaces/caption.html" %}
+    {% elif tool.kind == 'tts' %}
+      {% include "tools/workspaces/tts.html" %}
+    {% elif tool.kind == 'image' %}
+      {% include "tools/workspaces/image.html" %}
+    {% elif tool.kind == 'text' %}
+      {% include "tools/workspaces/text.html" %}
+    {% endif %}
+  </div>
+
+  <!-- Related tools -->
+  <section class="pt-2">
+    <div class="mb-3 flex items-end justify-between gap-3">
+      <div>
+        <h2 class="text-[14px] font-extrabold tracking-[-0.03em] text-ink">Keep the creative streak going</h2>
+        <p class="mt-0.5 text-[10px] font-medium text-slate">A few tools that pair nicely with {{ tool.name }}.</p>
+      </div>
+      <a href="{% url 'tools:index' %}" class="inline-flex items-center gap-1 text-[10.5px] font-bold text-lavender-600 hover:text-lavender-700">
+        All tools <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+      </a>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-3">
+      {% for item in related %}
+        {% if item.url_name %}{% url item.url_name as related_url %}{% else %}{% url 'tools:workspace' item.slug as related_url %}{% endif %}
+        <a href="{{ related_url }}" class="card card-hover group flex items-center gap-3 p-3.5">
+          <span class="icon-tile-sm tone-{{ item.tone }} h-10 w-10 shrink-0 rounded-xl"><i data-lucide="{{ item.icon }}" class="h-[18px] w-[18px]"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-[11.5px] font-extrabold text-ink">{{ item.name }}</p>
+            <p class="truncate text-[9.5px] font-medium text-slate">{{ item.tagline }}</p>
+          </div>
+          <span class="tool-arrow !h-7 !w-7 shrink-0"><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

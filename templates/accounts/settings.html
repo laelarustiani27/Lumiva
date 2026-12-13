@@ -1,0 +1,417 @@
+{% extends "base_app.html" %}
+{% load static %}
+
+{% block title %}Settings — Lumiva{% endblock %}
+
+{% block app_content %}
+<div class="space-y-6">
+  <!-- Header -->
+  <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <span class="eyebrow"><i data-lucide="settings" class="h-3.5 w-3.5"></i> Preferences</span>
+      <h1 class="mt-2.5 text-[28px] font-extrabold tracking-[-0.045em] text-ink sm:text-[32px]">Make Lumiva feel like yours.</h1>
+      <p class="mt-1.5 max-w-xl text-[12.5px] leading-6 text-slate">Small adjustments, a calmer workspace. Everything here is saved to your browser session.</p>
+    </div>
+    <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-[10px] font-bold text-emerald-600">
+      <i data-lucide="check" class="h-3 w-3"></i> All changes saved
+    </span>
+  </section>
+
+  <div class="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+    <!-- Settings nav -->
+    <aside class="lg:sticky lg:top-[92px] lg:self-start">
+      <div class="card p-2.5">
+        <nav class="space-y-0.5" aria-label="Settings sections">
+          <button type="button" class="settings-tab {% if active_tab == 'account' or not active_tab %}is-active{% endif %}" data-settings-tab="account">
+            <span class="nav-icon bg-mist/70"><i data-lucide="user-round" class="h-3.5 w-3.5"></i></span>
+            Account
+          </button>
+          <button type="button" class="settings-tab {% if active_tab == 'appearance' %}is-active{% endif %}" data-settings-tab="appearance">
+            <span class="nav-icon bg-mist/70"><i data-lucide="palette" class="h-3.5 w-3.5"></i></span>
+            Appearance
+          </button>
+          <button type="button" class="settings-tab {% if active_tab == 'language' %}is-active{% endif %}" data-settings-tab="language">
+            <span class="nav-icon bg-mist/70"><i data-lucide="languages" class="h-3.5 w-3.5"></i></span>
+            Language
+          </button>
+          <button type="button" class="settings-tab {% if active_tab == 'notifications' %}is-active{% endif %}" data-settings-tab="notifications">
+            <span class="nav-icon bg-mist/70"><i data-lucide="bell" class="h-3.5 w-3.5"></i></span>
+            Notifications
+          </button>
+          <button type="button" class="settings-tab {% if active_tab == 'security' %}is-active{% endif %}" data-settings-tab="security">
+            <span class="nav-icon bg-mist/70"><i data-lucide="shield-check" class="h-3.5 w-3.5"></i></span>
+            Security
+          </button>
+        </nav>
+        <div class="mt-2.5 border-t border-line/70 p-2 pt-3">
+          <a href="{% url 'accounts:logout' %}" class="settings-tab text-slate/80 hover:bg-rose-50/70 hover:text-rose-600">
+            <span class="nav-icon bg-mist/70"><i data-lucide="log-out" class="h-3.5 w-3.5"></i></span>
+            Sign out
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-3 rounded-2xl border border-lavender-100/80 bg-gradient-to-br from-lavender-25 to-sky-50/70 p-3.5">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5 text-lavender-500"></i>
+          <p class="text-[10px] font-extrabold text-ink">UI preview</p>
+        </div>
+        <p class="mt-1.5 text-[9.5px] leading-4 text-slate">Preferences live in your session for the review. The final product stores them with your account.</p>
+      </div>
+    </aside>
+
+    <!-- Panels -->
+    <div class="min-w-0">
+      <!-- Account -->
+      <section class="settings-panel" data-settings-panel="account" {% if active_tab != 'account' %}hidden{% endif %}>
+        <form method="post" class="card p-5 sm:p-6" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="form" value="account">
+          <input type="hidden" name="tab" value="account">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-[15px] font-extrabold tracking-[-0.03em] text-ink">Account details</h2>
+              <p class="mt-0.5 text-[10.5px] font-medium text-slate">The basics of who you are in Lumiva.</p>
+            </div>
+            <span class="icon-tile-sm tone-lavender h-8 w-8"><i data-lucide="user-round" class="h-3.5 w-3.5"></i></span>
+          </div>
+
+          <div class="mt-5 flex items-center gap-3 rounded-2xl border border-line bg-canvas/60 p-3.5">
+            <img src="{{ lumiva_user.avatar_url }}" alt="" class="h-12 w-12 rounded-xl border-2 border-white object-cover shadow-sm">
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-extrabold text-ink">{{ lumiva_user.name }}</p>
+              <p class="text-[9.5px] font-medium text-slate">@{{ lumiva_user.username }} · {{ lumiva_user.plan }}</p>
+            </div>
+            <a href="{% url 'profile' %}" class="btn btn-outline btn-sm bg-white">Edit photo</a>
+          </div>
+
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div class="field">
+              <label class="field-label" for="acc-name">Full name</label>
+              <input type="text" id="acc-name" name="name" value="{{ lumiva_user.name }}" class="input {% if errors.name %}input-error{% endif %}" required>
+              {% if errors.name %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.name }}</p>{% endif %}
+            </div>
+            <div class="field">
+              <label class="field-label" for="acc-username">Username</label>
+              <div class="input-wrap">
+                <i data-lucide="at-sign" class="field-icon"></i>
+                <input type="text" id="acc-username" name="username" value="{{ lumiva_user.username }}" class="input {% if errors.username %}input-error{% endif %}" required>
+              </div>
+              {% if errors.username %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.username }}</p>{% endif %}
+            </div>
+          </div>
+
+          <div class="mt-4 field">
+            <label class="field-label" for="acc-email">Email address</label>
+            <div class="input-wrap">
+              <i data-lucide="mail" class="field-icon"></i>
+              <input type="email" id="acc-email" name="email" value="{{ lumiva_user.email }}" class="input {% if errors.email %}input-error{% endif %}" required>
+            </div>
+            {% if errors.email %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.email }}</p>{% endif %}
+          </div>
+
+          <div class="mt-4 flex items-center justify-between gap-4 rounded-xl border border-rose-100 bg-rose-50/50 p-3.5">
+            <div>
+              <p class="text-[10.5px] font-extrabold text-rose-600">Delete account</p>
+              <p class="mt-0.5 text-[9.5px] font-medium text-rose-500/80">Permanently remove your workspace and everything in it.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm border-rose-200 bg-white text-rose-600 hover:bg-rose-50" data-demo-toast="Account deletion is disabled in this UI preview.">Delete</button>
+          </div>
+
+          <div class="mt-5 flex justify-end border-t border-line/70 pt-4">
+            <button type="submit" class="btn btn-primary"><i data-lucide="check" class="h-4 w-4"></i> Save account</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Appearance -->
+      <section class="settings-panel" data-settings-panel="appearance" {% if active_tab != 'appearance' %}hidden{% endif %}>
+        <form method="post" class="card p-5 sm:p-6">
+          {% csrf_token %}
+          <input type="hidden" name="form" value="appearance">
+          <input type="hidden" name="tab" value="appearance">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-[15px] font-extrabold tracking-[-0.03em] text-ink">Appearance</h2>
+              <p class="mt-0.5 text-[10.5px] font-medium text-slate">Lumiva is a bright workspace by design — no dark mode, on purpose.</p>
+            </div>
+            <span class="icon-tile-sm tone-peach h-8 w-8"><i data-lucide="palette" class="h-3.5 w-3.5"></i></span>
+          </div>
+
+          <div class="mt-5">
+            <p class="field-label mb-2.5">Accent colour</p>
+            <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <label class="relative cursor-pointer">
+                <input type="radio" name="accent" value="lavender" class="peer sr-only" {% if lumiva_preferences.accent == 'lavender' %}checked{% endif %}>
+                <span class="flex items-center gap-2 rounded-xl border border-line bg-white p-2.5 transition peer-checked:border-lavender-300 peer-checked:bg-lavender-25 peer-checked:ring-1 peer-checked:ring-lavender-200">
+                  <span class="h-6 w-6 rounded-full" style="background: linear-gradient(135deg,#8B7CF6,#6C5CE0);"></span>
+                  <span class="text-[10px] font-bold text-ink">Lavender</span>
+                  <i data-lucide="check" class="ml-auto hidden h-3.5 w-3.5 text-lavender-600 peer-checked:block"></i>
+                </span>
+              </label>
+              <label class="relative cursor-pointer">
+                <input type="radio" name="accent" value="sky" class="peer sr-only" {% if lumiva_preferences.accent == 'sky' %}checked{% endif %}>
+                <span class="flex items-center gap-2 rounded-xl border border-line bg-white p-2.5 transition peer-checked:border-sky-300 peer-checked:bg-sky-50 peer-checked:ring-1 peer-checked:ring-sky-200">
+                  <span class="h-6 w-6 rounded-full" style="background: linear-gradient(135deg,#55B8F5,#2E8FD6);"></span>
+                  <span class="text-[10px] font-bold text-ink">Sky</span>
+                </span>
+              </label>
+              <label class="relative cursor-pointer">
+                <input type="radio" name="accent" value="mint" class="peer sr-only" {% if lumiva_preferences.accent == 'mint' %}checked{% endif %}>
+                <span class="flex items-center gap-2 rounded-xl border border-line bg-white p-2.5 transition peer-checked:border-emerald-300 peer-checked:bg-emerald-50 peer-checked:ring-1 peer-checked:ring-emerald-200">
+                  <span class="h-6 w-6 rounded-full" style="background: linear-gradient(135deg,#6DD3B8,#2A9E85);"></span>
+                  <span class="text-[10px] font-bold text-ink">Mint</span>
+                </span>
+              </label>
+              <label class="relative cursor-pointer">
+                <input type="radio" name="accent" value="peach" class="peer sr-only" {% if lumiva_preferences.accent == 'peach' %}checked{% endif %}>
+                <span class="flex items-center gap-2 rounded-xl border border-line bg-white p-2.5 transition peer-checked:border-orange-300 peer-checked:bg-orange-50 peer-checked:ring-1 peer-checked:ring-orange-200">
+                  <span class="h-6 w-6 rounded-full" style="background: linear-gradient(135deg,#F0A375,#D97847);"></span>
+                  <span class="text-[10px] font-bold text-ink">Peach</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <p class="field-label mb-2.5">Layout density</p>
+            <div class="grid gap-2.5 sm:grid-cols-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="density" value="comfortable" class="peer sr-only" {% if lumiva_preferences.density == 'comfortable' %}checked{% endif %}>
+                <span class="block rounded-xl border border-line bg-white p-3.5 transition peer-checked:border-lavender-300 peer-checked:bg-lavender-25 peer-checked:ring-1 peer-checked:ring-lavender-200">
+                  <span class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold text-ink">Comfortable</span>
+                    <i data-lucide="check-circle-2" class="hidden h-4 w-4 text-lavender-600 peer-checked:block"></i>
+                  </span>
+                  <span class="mt-1 block text-[9.5px] leading-4 text-slate">Roomier spacing, gentler rhythm. The default.</span>
+                  <span class="mt-2.5 flex flex-col gap-1">
+                    <span class="h-1.5 w-full rounded-full bg-lavender-100"></span>
+                    <span class="h-1.5 w-4/5 rounded-full bg-lavender-100"></span>
+                  </span>
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="density" value="compact" class="peer sr-only" {% if lumiva_preferences.density == 'compact' %}checked{% endif %}>
+                <span class="block rounded-xl border border-line bg-white p-3.5 transition peer-checked:border-lavender-300 peer-checked:bg-lavender-25 peer-checked:ring-1 peer-checked:ring-lavender-200">
+                  <span class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold text-ink">Compact</span>
+                  </span>
+                  <span class="mt-1 block text-[9.5px] leading-4 text-slate">Tighter spacing for bigger screens and big ideas.</span>
+                  <span class="mt-2 flex flex-col gap-0.5">
+                    <span class="h-1 w-full rounded-full bg-lavender-100"></span>
+                    <span class="h-1 w-4/5 rounded-full bg-lavender-100"></span>
+                    <span class="h-1 w-3/5 rounded-full bg-lavender-100"></span>
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-5 flex justify-end border-t border-line/70 pt-4">
+            <button type="submit" class="btn btn-primary"><i data-lucide="check" class="h-4 w-4"></i> Save appearance</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Language -->
+      <section class="settings-panel" data-settings-panel="language" {% if active_tab != 'language' %}hidden{% endif %}>
+        <form method="post" class="card p-5 sm:p-6">
+          {% csrf_token %}
+          <input type="hidden" name="form" value="language">
+          <input type="hidden" name="tab" value="language">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-[15px] font-extrabold tracking-[-0.03em] text-ink">Language &amp; region</h2>
+              <p class="mt-0.5 text-[10.5px] font-medium text-slate">Set how Lumiva speaks to you, and how it writes back.</p>
+            </div>
+            <span class="icon-tile-sm tone-sky h-8 w-8"><i data-lucide="languages" class="h-3.5 w-3.5"></i></span>
+          </div>
+
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <div class="field">
+              <label class="field-label" for="interface_language">Interface language</label>
+              <select id="interface_language" name="interface_language" class="select">
+                <option {% if lumiva_preferences.interface_language == 'English' %}selected{% endif %}>English</option>
+                <option {% if lumiva_preferences.interface_language == 'Indonesian' %}selected{% endif %}>Indonesian</option>
+                <option {% if lumiva_preferences.interface_language == 'Japanese' %}selected{% endif %}>Japanese</option>
+                <option {% if lumiva_preferences.interface_language == 'Korean' %}selected{% endif %}>Korean</option>
+                <option {% if lumiva_preferences.interface_language == 'Spanish' %}selected{% endif %}>Spanish</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="ai_language">Default AI output language</label>
+              <select id="ai_language" name="ai_language" class="select">
+                <option {% if lumiva_preferences.ai_language == 'English' %}selected{% endif %}>English</option>
+                <option {% if lumiva_preferences.ai_language == 'Indonesian' %}selected{% endif %}>Indonesian</option>
+                <option {% if lumiva_preferences.ai_language == 'Match my input' %}selected{% endif %}>Match my input</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div class="field">
+              <label class="field-label" for="date_format">Date format</label>
+              <select id="date_format" name="date_format" class="select">
+                <option {% if lumiva_preferences.date_format == 'DD MMM YYYY' %}selected{% endif %}>DD MMM YYYY</option>
+                <option {% if lumiva_preferences.date_format == 'MMM DD, YYYY' %}selected{% endif %}>MMM DD, YYYY</option>
+                <option {% if lumiva_preferences.date_format == 'YYYY-MM-DD' %}selected{% endif %}>YYYY-MM-DD</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="timezone-readonly">Timezone</label>
+              <input type="text" id="timezone-readonly" class="input bg-canvas/60 text-slate" value="{{ lumiva_user.timezone }}" readonly>
+            </div>
+          </div>
+
+          <div class="mt-5 flex justify-end border-t border-line/70 pt-4">
+            <button type="submit" class="btn btn-primary"><i data-lucide="check" class="h-4 w-4"></i> Save language</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Notifications -->
+      <section class="settings-panel" data-settings-panel="notifications" {% if active_tab != 'notifications' %}hidden{% endif %}>
+        <form method="post" class="card p-5 sm:p-6">
+          {% csrf_token %}
+          <input type="hidden" name="form" value="notifications">
+          <input type="hidden" name="tab" value="notifications">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-[15px] font-extrabold tracking-[-0.03em] text-ink">Notifications</h2>
+              <p class="mt-0.5 text-[10.5px] font-medium text-slate">Only the useful ones. Choose what reaches you.</p>
+            </div>
+            <span class="icon-tile-sm tone-amber h-8 w-8"><i data-lucide="bell" class="h-3.5 w-3.5"></i></span>
+          </div>
+
+          <div class="mt-4 divide-y divide-line/70">
+            <div class="toggle-row">
+              <div>
+                <p class="text-[11.5px] font-extrabold text-ink">Task updates</p>
+                <p class="mt-0.5 text-[10px] leading-5 text-slate">A quiet ping when a long-running tool finishes.</p>
+              </div>
+              <label class="switch"><input type="checkbox" name="notify_tasks" {% if lumiva_preferences.notify_tasks %}checked{% endif %}><span class="switch-track"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <p class="text-[11.5px] font-extrabold text-ink">Weekly digest</p>
+                <p class="mt-0.5 text-[10px] leading-5 text-slate">A short Monday note on what you made and what's next.</p>
+              </div>
+              <label class="switch"><input type="checkbox" name="notify_digest" {% if lumiva_preferences.notify_digest %}checked{% endif %}><span class="switch-track"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <p class="text-[11.5px] font-extrabold text-ink">New tools &amp; features</p>
+                <p class="mt-0.5 text-[10px] leading-5 text-slate">Occasional notes when something new lands in the workspace.</p>
+              </div>
+              <label class="switch"><input type="checkbox" name="notify_product" {% if lumiva_preferences.notify_product %}checked{% endif %}><span class="switch-track"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <p class="text-[11.5px] font-extrabold text-ink">Security alerts</p>
+                <p class="mt-0.5 text-[10px] leading-5 text-slate">Sign-ins and password changes. We recommend keeping this on.</p>
+              </div>
+              <label class="switch"><input type="checkbox" name="notify_security" {% if lumiva_preferences.notify_security %}checked{% endif %}><span class="switch-track"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <p class="text-[11.5px] font-extrabold text-ink">Email notifications</p>
+                <p class="mt-0.5 text-[10px] leading-5 text-slate">Send the above to {{ lumiva_user.email }}.</p>
+              </div>
+              <label class="switch"><input type="checkbox" name="notify_email" {% if lumiva_preferences.notify_email %}checked{% endif %}><span class="switch-track"></span></label>
+            </div>
+          </div>
+
+          <div class="mt-2 flex justify-end border-t border-line/70 pt-4">
+            <button type="submit" class="btn btn-primary"><i data-lucide="check" class="h-4 w-4"></i> Save notifications</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Security -->
+      <section class="settings-panel" data-settings-panel="security" {% if active_tab != 'security' %}hidden{% endif %}>
+        <div class="space-y-4">
+          <form method="post" class="card p-5 sm:p-6" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="form" value="security">
+            <input type="hidden" name="action" value="password">
+            <input type="hidden" name="tab" value="security">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="text-[15px] font-extrabold tracking-[-0.03em] text-ink">Change password</h2>
+                <p class="mt-0.5 text-[10.5px] font-medium text-slate">Use something long, calm and easy to remember.</p>
+              </div>
+              <span class="icon-tile-sm tone-mint h-8 w-8"><i data-lucide="lock-keyhole" class="h-3.5 w-3.5"></i></span>
+            </div>
+
+            <div class="mt-5 space-y-4">
+              <div class="field">
+                <label class="field-label" for="set-current">Current password</label>
+                <div class="input-wrap">
+                  <i data-lucide="key-round" class="field-icon"></i>
+                  <input type="password" id="set-current" name="current_password" class="input pr-11 {% if errors.current_password %}input-error{% endif %}" autocomplete="current-password">
+                  <button type="button" class="input-action" data-password-toggle aria-label="Show password"><i data-lucide="eye" class="h-4 w-4" data-eye-icon></i></button>
+                </div>
+                {% if errors.current_password %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.current_password }}</p>{% endif %}
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="field">
+                  <label class="field-label" for="set-new">New password</label>
+                  <div class="input-wrap">
+                    <i data-lucide="lock-keyhole" class="field-icon"></i>
+                    <input type="password" id="set-new" name="new_password" class="input pr-11 {% if errors.new_password %}input-error{% endif %}" autocomplete="new-password">
+                    <button type="button" class="input-action" data-password-toggle aria-label="Show password"><i data-lucide="eye" class="h-4 w-4" data-eye-icon></i></button>
+                  </div>
+                  {% if errors.new_password %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.new_password }}</p>{% endif %}
+                </div>
+                <div class="field">
+                  <label class="field-label" for="set-confirm">Confirm new password</label>
+                  <div class="input-wrap">
+                    <i data-lucide="shield-check" class="field-icon"></i>
+                    <input type="password" id="set-confirm" name="confirm_password" class="input pr-11 {% if errors.confirm_password %}input-error{% endif %}" autocomplete="new-password">
+                    <button type="button" class="input-action" data-password-toggle aria-label="Show password"><i data-lucide="eye" class="h-4 w-4" data-eye-icon></i></button>
+                  </div>
+                  {% if errors.confirm_password %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.confirm_password }}</p>{% endif %}
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 flex justify-end border-t border-line/70 pt-4">
+              <button type="submit" class="btn btn-primary"><i data-lucide="check" class="h-4 w-4"></i> Update password</button>
+            </div>
+          </form>
+
+          <form method="post" class="card p-5 sm:p-6">
+            {% csrf_token %}
+            <input type="hidden" name="form" value="security">
+            <input type="hidden" name="action" value="two_factor">
+            <input type="hidden" name="tab" value="security">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="icon-tile-sm tone-lavender h-9 w-9"><i data-lucide="smartphone" class="h-4 w-4"></i></span>
+                <div>
+                  <h2 class="text-[13px] font-extrabold text-ink">Two-factor authentication</h2>
+                  <p class="mt-0.5 text-[10px] font-medium text-slate">An extra quiet check when you sign in.</p>
+                </div>
+              </div>
+              <label class="switch mt-1"><input type="checkbox" name="two_factor" {% if lumiva_preferences.two_factor %}checked{% endif %}><span class="switch-track"></span></label>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-line bg-canvas/60 p-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="grid h-8 w-8 place-items-center rounded-lg bg-white text-emerald-500 shadow-sm"><i data-lucide="shield-check" class="h-4 w-4"></i></span>
+                <div>
+                  <p class="text-[10.5px] font-extrabold text-ink">Active sessions</p>
+                  <p class="text-[9.5px] font-medium text-slate">1 device · this browser</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm bg-white" data-demo-toast="Session management arrives with the live auth backend.">Manage</button>
+            </div>
+            <div class="mt-4 flex justify-end border-t border-line/70 pt-4">
+              <button type="submit" class="btn btn-outline"><i data-lucide="save" class="h-4 w-4"></i> Save security</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

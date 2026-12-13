@@ -1,0 +1,239 @@
+{% extends "base_app.html" %}
+{% load static %}
+
+{% block title %}Overview — Lumiva{% endblock %}
+
+{% block app_content %}
+<div class="space-y-6">
+  <!-- Welcome -->
+  <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <div class="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.17em] text-slate/50">
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-3 w-3"></i> {{ today_label }}</span>
+        <span class="h-1 w-1 rounded-full bg-line"></span>
+        <span class="text-lavender-600">Free plan</span>
+      </div>
+      <h1 class="mt-2.5 text-[26px] font-extrabold tracking-[-0.045em] text-ink sm:text-[30px]">
+        {{ greeting }}, {{ lumiva_user.first_name }}
+        <span class="inline-block align-middle text-[22px]">✨</span>
+      </h1>
+      <p class="mt-1.5 text-[12.5px] font-medium text-slate">A fresh page, a warm coffee, and ten tools ready when you are.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <a href="{% url 'history:index' %}" class="btn btn-outline">
+        <i data-lucide="history" class="h-4 w-4"></i>
+        View history
+      </a>
+      <a href="{% url 'chatbot:index' %}" class="btn btn-primary">
+        <i data-lucide="sparkles" class="h-4 w-4"></i>
+        New chat
+      </a>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+    {% for stat in stats %}
+      <article class="card relative overflow-hidden p-4.5" style="padding: 1.15rem 1.25rem;">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-[10.5px] font-bold uppercase tracking-[0.11em] text-slate/60">{{ stat.label }}</p>
+            <div class="mt-2 flex items-end gap-2.5">
+              <p class="text-[30px] font-extrabold leading-none tracking-[-0.055em] text-ink">{{ stat.value }}</p>
+              <span class="mb-0.5 inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-600">
+                <i data-lucide="trending-up" class="h-2.5 w-2.5"></i>{{ stat.delta }}
+              </span>
+            </div>
+          </div>
+          <span class="icon-tile-sm tone-{{ stat.tone }} h-10 w-10"><i data-lucide="{{ stat.icon }}" class="h-[18px] w-[18px]"></i></span>
+        </div>
+        <div class="mt-3.5 flex items-end justify-between gap-2">
+          <p class="text-[10px] font-medium text-slate/60">{{ stat.note }}</p>
+          <svg viewBox="0 0 88 32" class="h-8 w-[88px] overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="spark-{{ forloop.counter }}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="{% if stat.tone == 'sky' %}#55B8F5{% elif stat.tone == 'mint' %}#3BC4A2{% elif stat.tone == 'peach' %}#F0A375{% else %}#8B7CF6{% endif %}" stop-opacity=".22"/>
+                <stop offset="100%" stop-color="{% if stat.tone == 'sky' %}#55B8F5{% elif stat.tone == 'mint' %}#3BC4A2{% elif stat.tone == 'peach' %}#F0A375{% else %}#8B7CF6{% endif %}" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <polygon points="0,32 {{ stat.points }} 88,32" fill="url(#spark-{{ forloop.counter }})"/>
+            <polyline points="{{ stat.points }}" fill="none" stroke="{% if stat.tone == 'sky' %}#55B8F5{% elif stat.tone == 'mint' %}#3BC4A2{% elif stat.tone == 'peach' %}#F0A375{% else %}#8B7CF6{% endif %}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_336px]">
+    <div class="min-w-0 space-y-6">
+      <!-- Quick access -->
+      <section>
+        <div class="mb-3.5 flex items-end justify-between gap-3">
+          <div>
+            <h2 class="text-[16px] font-extrabold tracking-[-0.035em] text-ink">Quick access</h2>
+            <p class="mt-0.5 text-[11px] font-medium text-slate">Start something small. It usually turns into something good.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {% for action in quick_actions %}
+            {% if action.url_name %}{% url action.url_name as action_url %}{% else %}{% url 'tools:workspace' action.slug as action_url %}{% endif %}
+            <a href="{{ action_url }}" class="card card-hover group flex flex-col p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="icon-tile-sm tone-{{ action.tone }} h-9 w-9 transition-transform duration-300 group-hover:scale-105"><i data-lucide="{{ action.icon }}" class="h-4 w-4"></i></span>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 text-slate/35 transition group-hover:text-lavender-500"></i>
+              </div>
+              <p class="mt-3 text-[12px] font-extrabold text-ink">{{ action.name }}</p>
+              <p class="mt-0.5 truncate text-[9.5px] font-medium text-slate">{{ action.tagline }}</p>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- Featured tools -->
+      <section>
+        <div class="mb-3.5 flex items-end justify-between gap-3">
+          <div>
+            <h2 class="text-[16px] font-extrabold tracking-[-0.035em] text-ink">Featured tools</h2>
+            <p class="mt-0.5 text-[11px] font-medium text-slate">The ones people reach for most.</p>
+          </div>
+          <a href="{% url 'tools:index' %}" class="inline-flex items-center gap-1 text-[11px] font-bold text-lavender-600 transition hover:text-lavender-700">
+            See all <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+          </a>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {% for tool in featured %}
+            {% if tool.url_name %}{% url tool.url_name as tool_url %}{% else %}{% url 'tools:workspace' tool.slug as tool_url %}{% endif %}
+            <a href="{{ tool_url }}" class="card card-hover group relative flex flex-col overflow-hidden p-4">
+              <div class="flex items-start justify-between gap-3">
+                <span class="icon-tile tone-{{ tool.tone }} h-10 w-10 rounded-xl"><i data-lucide="{{ tool.icon }}" class="h-[18px] w-[18px]"></i></span>
+                <span class="tool-arrow !h-7 !w-7"><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+              </div>
+              <h3 class="mt-3 text-[13px] font-extrabold text-ink">{{ tool.name }}</h3>
+              <p class="mt-1 line-clamp-2 text-[10.5px] leading-5 text-slate">{{ tool.description }}</p>
+              <div class="mt-3 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.1em] text-slate/45">
+                {{ tool.category_label }} <span class="h-0.5 w-0.5 rounded-full bg-slate/30"></span> Open tool
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- Recent activity -->
+      <section class="card overflow-hidden">
+        <div class="flex items-center justify-between gap-3 border-b border-line/80 px-4 py-3.5 sm:px-5">
+          <div>
+            <h2 class="text-[14px] font-extrabold tracking-[-0.03em] text-ink">Recent activity</h2>
+            <p class="mt-0.5 text-[10px] font-medium text-slate">Your last few little wins.</p>
+          </div>
+          <a href="{% url 'history:index' %}" class="btn btn-ghost btn-sm">View all <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+        </div>
+        <div class="divide-y divide-line/60">
+          {% for activity in activities %}
+            <a href="{% url 'history:index' %}" class="flex items-center gap-3 px-4 py-3 transition hover:bg-[#FBFCFF] sm:px-5">
+              <span class="icon-tile-sm tone-{{ activity.tool_tone }} h-9 w-9 shrink-0"><i data-lucide="{{ activity.tool_icon }}" class="h-4 w-4"></i></span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <p class="truncate text-[11.5px] font-bold text-ink">{{ activity.tool_name }}</p>
+                  <span class="hidden shrink-0 rounded-full bg-mist px-1.5 py-0.5 text-[8px] font-bold text-slate sm:inline">{{ activity.category_label }}</span>
+                </div>
+                <p class="mt-0.5 truncate text-[10px] font-medium text-slate">{{ activity.prompt }}</p>
+              </div>
+              <div class="hidden shrink-0 text-right sm:block">
+                <p class="text-[9.5px] font-bold text-slate/70">{{ activity.date }}</p>
+                <p class="text-[9px] font-medium text-slate/45">{{ activity.time }}</p>
+              </div>
+              <span class="status-pill shrink-0 {% if activity.status == 'Completed' %}status-completed{% elif activity.status == 'Processing' %}status-processing{% else %}status-failed{% endif %}">
+                <span class="status-dot bg-current"></span>
+                <span class="hidden xs:inline">{{ activity.status }}</span>
+              </span>
+              <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-slate/30"></i>
+            </a>
+          {% endfor %}
+        </div>
+        <div class="border-t border-line/70 bg-[#FCFDFF] px-4 py-2.5 text-center sm:px-5">
+          <p class="text-[9.5px] font-medium text-slate/60">Tip: every task is saved automatically in <a href="{% url 'history:index' %}" class="font-bold text-lavender-600 hover:text-lavender-700">History</a>.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right rail -->
+    <aside class="space-y-4">
+      <section class="card p-4.5" style="padding: 1.15rem 1.25rem;">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="icon-tile-sm h-9 w-9" style="background: linear-gradient(140deg,#FFF5E6,#FFE7C2); color:#D48A1B;">
+              <i data-lucide="flame" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <p class="text-[12.5px] font-extrabold text-ink">{{ streak }}-day streak</p>
+              <p class="text-[9.5px] font-medium text-slate">A little every day adds up.</p>
+            </div>
+          </div>
+          <span class="badge badge-mint">On a roll</span>
+        </div>
+
+        <div class="mt-5 flex h-[104px] items-end justify-between gap-2">
+          {% for day in week %}
+            <div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+              <div class="group relative flex w-full flex-1 items-end justify-center">
+                <div class="w-full max-w-[22px] rounded-t-[5px] {% if day.today %}bg-gradient-to-t from-lavender-500 to-sky-400 shadow-[0_4px_12px_-4px_rgba(139,124,246,0.6)]{% else %}bg-lavender-100{% endif %} transition-all duration-300 hover:opacity-80" style="height: {{ day.height }}%;"></div>
+                {% if day.today %}<span class="absolute -top-5 rounded-md bg-ink px-1.5 py-0.5 text-[7.5px] font-bold text-white">{{ day.value }} tasks</span>{% endif %}
+              </div>
+              <span class="text-[8.5px] font-bold {% if day.today %}text-lavender-600{% else %}text-slate/45{% endif %}">{{ day.day }}</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="mt-4 flex items-center justify-between border-t border-line/70 pt-3">
+          <div>
+            <p class="text-[14px] font-extrabold text-ink">24 <span class="text-[9.5px] font-semibold text-slate">tasks</span></p>
+            <p class="text-[9px] font-medium text-slate/60">this week</p>
+          </div>
+          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-extrabold text-emerald-600">
+            <i data-lucide="trending-up" class="h-2.5 w-2.5"></i> +12% vs last week
+          </span>
+        </div>
+      </section>
+
+      <section class="card overflow-hidden">
+        <div class="flex items-center justify-between border-b border-line/80 px-4 py-3.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sparkles" class="h-4 w-4 text-lavender-500"></i>
+            <h2 class="text-[13px] font-extrabold tracking-[-0.03em] text-ink">Recommended for you</h2>
+          </div>
+        </div>
+        <div class="divide-y divide-line/60">
+          {% for tool in recommended %}
+            {% if tool.url_name %}{% url tool.url_name as rec_url %}{% else %}{% url 'tools:workspace' tool.slug as rec_url %}{% endif %}
+            <a href="{{ rec_url }}" class="group flex items-center gap-3 px-4 py-3 transition hover:bg-[#FBFCFF]">
+              <span class="icon-tile-sm tone-{{ tool.tone }}"><i data-lucide="{{ tool.icon }}" class="h-4 w-4"></i></span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[11px] font-bold text-ink">{{ tool.name }}</p>
+                <p class="truncate text-[9px] font-medium text-slate">{{ tool.tagline }}</p>
+              </div>
+              <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 text-slate/30 transition group-hover:text-lavender-500"></i>
+            </a>
+          {% endfor %}
+        </div>
+        <a href="{% url 'tools:index' %}" class="flex items-center justify-center gap-1 border-t border-line/70 px-4 py-2.5 text-[10px] font-bold text-lavender-600 hover:bg-lavender-25">
+          Explore all tools <i data-lucide="arrow-right" class="h-3 w-3"></i>
+        </a>
+      </section>
+
+      <section class="relative overflow-hidden rounded-3xl border border-white/60 p-4.5 text-white shadow-card" style="padding: 1.15rem 1.25rem; background: linear-gradient(135deg, #8B7CF6 0%, #7D8CF2 55%, #55B8F5 120%);">
+        <img src="{% static 'images/bloom.svg' %}" alt="" class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 opacity-50">
+        <div class="relative">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[8px] font-extrabold uppercase tracking-[0.12em] text-white/85">
+            <i data-lucide="lightbulb" class="h-2.5 w-2.5"></i> Little idea
+          </span>
+          <p class="mt-3 text-[13px] font-extrabold leading-5">Chain your tools together.</p>
+          <p class="mt-1.5 text-[10.5px] leading-5 text-white/75">Summarize a PDF, then turn the summary into a 60-second audio brief. Less busywork, more listening.</p>
+          <a href="{% url 'tools:workspace' 'ai-summarizer' %}" class="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-2.5 py-1.5 text-[9.5px] font-bold text-white backdrop-blur transition hover:bg-white/25">
+            Try it now <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
+          </a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}

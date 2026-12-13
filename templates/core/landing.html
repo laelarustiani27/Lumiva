@@ -1,0 +1,606 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Lumiva — Create More. Explore More.{% endblock %}
+{% block meta_description %}Lumiva is an all-in-one creative workspace with ten thoughtful AI tools for writing, images, audio, translation and study. Bright, calm and made for making.{% endblock %}
+
+{% block body %}
+{% include "partials/public_nav.html" %}
+
+<main class="overflow-hidden">
+  <!-- ================= HERO ================= -->
+  <section class="relative scroll-mt-24 overflow-hidden pb-10 pt-14 sm:pt-20 lg:pb-16 lg:pt-24">
+    <div class="pointer-events-none absolute -left-40 -top-32 h-[460px] w-[460px] rounded-full bg-lavender-200/45 blur-[110px]"></div>
+    <div class="pointer-events-none absolute -right-32 top-10 h-[520px] w-[520px] rounded-full bg-sky-200/50 blur-[120px]"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[720px] hero-grid"></div>
+
+    <div class="container-lv relative">
+      <div class="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-4">
+        <!-- Copy -->
+        <div class="relative z-10 max-w-[600px] animate-fade-up">
+          <div class="eyebrow-pill">
+            <span class="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-lavender-500 to-sky-400 text-white">
+              <i data-lucide="sparkles" class="h-2.5 w-2.5"></i>
+            </span>
+            Your all-in-one AI creative workspace
+            <span class="h-1 w-1 rounded-full bg-lavender-300"></span>
+            <span class="text-slate">10 tools</span>
+          </div>
+
+          <h1 class="hero-title mt-6">
+            Create More.<br>
+            <span class="gradient-text">Explore More.</span>
+          </h1>
+
+          <p class="mt-6 max-w-[510px] text-[15px] leading-7 text-slate sm:text-[16.5px] sm:leading-8">
+            Lumiva gathers ten thoughtful AI tools in one bright, uncluttered
+            workspace — so you can write, translate, summarize, design and turn
+            any idea into something you're proud to share.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#features" class="btn btn-primary btn-lg">
+              <i data-lucide="sparkles" class="h-4 w-4"></i>
+              Explore features
+            </a>
+            {% if lumiva_authenticated %}
+              <a href="{% url 'dashboard:overview' %}" class="btn btn-outline btn-lg">
+                Open workspace
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+            {% else %}
+              <a href="{% url 'accounts:register' %}" class="btn btn-outline btn-lg">
+                Start creating
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+            {% endif %}
+          </div>
+
+          <div class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-4">
+            <div class="flex -space-x-2.5">
+              <span class="hero-proof-avatar bg-gradient-to-br from-[#8B7CF6] to-[#6C5CE0]">AP</span>
+              <span class="hero-proof-avatar bg-gradient-to-br from-[#55B8F5] to-[#2383C4]">NR</span>
+              <span class="hero-proof-avatar bg-gradient-to-br from-[#6DD3B8] to-[#2A9E85]">KM</span>
+              <span class="hero-proof-avatar bg-gradient-to-br from-[#F0A375] to-[#D97847]">JS</span>
+              <span class="hero-proof-avatar bg-white text-[9px] text-lavender-700">+12k</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-0.5 text-[#F4B740]">
+                <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+                <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+                <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+                <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+                <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+                <span class="ml-1.5 text-[10px] font-extrabold text-ink">4.9 / 5</span>
+              </div>
+              <p class="mt-1 text-[10.5px] font-medium text-slate">Loved by 12,000+ students, creators &amp; small teams</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero art -->
+        <div class="hero-stage relative select-none" aria-hidden="true">
+          <div class="absolute inset-0 grid place-items-center">
+            <div class="absolute h-[74%] w-[74%] rounded-full bg-gradient-to-br from-lavender-100/80 via-white/20 to-sky-100/80 blur-2xl"></div>
+            <img src="{% static 'images/bloom.svg' %}" alt="" class="w-[88%] max-w-[600px] animate-float-slow drop-shadow-2xl">
+            <div class="orbit-ring inset-[10%]"></div>
+            <div class="orbit-ring inset-[2%] opacity-60"></div>
+            <div class="stage-orb right-[5%] top-[5%] h-14 w-14"></div>
+            <div class="stage-orb-sky bottom-[8%] left-[8%] h-8 w-8"></div>
+            <div class="stage-orb bottom-[20%] right-[10%] h-5 w-5 opacity-80"></div>
+          </div>
+
+          <!-- Main app mockup -->
+          <div class="hero-app-card glass-card rounded-[28px] p-2.5">
+            <div class="rounded-[21px] border border-white/80 bg-white/95 p-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="grid h-7 w-7 place-items-center rounded-[9px] bg-gradient-to-br from-lavender-500 to-sky-400 text-white">
+                    <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span class="text-[12px] font-extrabold tracking-[-0.04em] text-ink">lumiva</span>
+                  <span class="rounded-full bg-lavender-50 px-1.5 py-0.5 text-[7px] font-extrabold uppercase tracking-wider text-lavender-700">studio</span>
+                </div>
+                <div class="flex gap-1">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#FFC9D6]"></span>
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#FFE5B4]"></span>
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#C4EEDD]"></span>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-end justify-between">
+                <div>
+                  <p class="text-[8px] font-extrabold uppercase tracking-[0.17em] text-lavender-600">Good morning, Alya</p>
+                  <p class="mt-1 text-[15px] font-extrabold leading-tight tracking-[-0.035em] text-ink">What will you create today?</p>
+                </div>
+                <img src="{% static 'images/creator-portrait.jpg' %}" alt="" class="h-7 w-7 rounded-full border-2 border-white object-cover shadow-sm">
+              </div>
+
+              <div class="mt-3 flex items-center gap-2 rounded-xl border border-line bg-canvas/80 p-2">
+                <i data-lucide="wand-sparkles" class="h-3.5 w-3.5 shrink-0 text-lavender-500"></i>
+                <span class="truncate text-[8.5px] font-medium text-slate">A soft, dreamy poster for my study playlist…</span>
+                <span class="ml-auto grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-sm">
+                  <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
+                </span>
+              </div>
+
+              <div class="mt-2.5 grid grid-cols-4 gap-1.5">
+                <div class="rounded-xl border border-line/70 bg-white p-2">
+                  <span class="grid h-5 w-5 place-items-center rounded-md tone-lavender"><i data-lucide="repeat-2" class="h-2.5 w-2.5"></i></span>
+                  <p class="mt-1.5 text-[7.5px] font-bold text-ink">Rephrase</p>
+                </div>
+                <div class="rounded-xl border border-line/70 bg-white p-2">
+                  <span class="grid h-5 w-5 place-items-center rounded-md tone-sky"><i data-lucide="languages" class="h-2.5 w-2.5"></i></span>
+                  <p class="mt-1.5 text-[7.5px] font-bold text-ink">Translate</p>
+                </div>
+                <div class="rounded-xl border border-line/70 bg-white p-2">
+                  <span class="grid h-5 w-5 place-items-center rounded-md tone-mint"><i data-lucide="align-left" class="h-2.5 w-2.5"></i></span>
+                  <p class="mt-1.5 text-[7.5px] font-bold text-ink">Summarize</p>
+                </div>
+                <div class="rounded-xl border border-line/70 bg-white p-2">
+                  <span class="grid h-5 w-5 place-items-center rounded-md tone-rose"><i data-lucide="image-plus" class="h-2.5 w-2.5"></i></span>
+                  <p class="mt-1.5 text-[7.5px] font-bold text-ink">Image</p>
+                </div>
+              </div>
+
+              <div class="mt-2.5 rounded-xl border border-lavender-100/80 bg-lavender-25 p-2.5">
+                <div class="flex gap-2">
+                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-lavender-500 to-sky-400 text-white">
+                    <i data-lucide="sparkles" class="h-2.5 w-2.5"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-[8px] font-extrabold text-ink">Lumiva AI</p>
+                    <p class="mt-0.5 text-[8.5px] leading-4 text-slate">Here are three calm ways to start — a moodboard, a mini script, or a 20-minute study plan.</p>
+                  </div>
+                  <span class="ml-auto mt-1 flex shrink-0 gap-0.5">
+                    <span class="h-1 w-1 rounded-full bg-lavender-400 animate-typing"></span>
+                    <span class="h-1 w-1 rounded-full bg-lavender-400 animate-typing" style="animation-delay:.15s"></span>
+                    <span class="h-1 w-1 rounded-full bg-lavender-400 animate-typing" style="animation-delay:.3s"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating cards -->
+          <div class="float-card float-a w-[172px]">
+            <div class="flex items-center justify-between">
+              <span class="icon-tile-sm tone-lavender"><i data-lucide="languages" class="h-3.5 w-3.5"></i></span>
+              <span class="text-[7px] font-extrabold uppercase tracking-[0.14em] text-slate/60">Translator</span>
+            </div>
+            <div class="mt-2.5 flex items-center gap-1.5 text-[10.5px] font-extrabold text-ink">
+              <span>Halo</span>
+              <i data-lucide="arrow-right" class="h-3 w-3 text-lavender-400"></i>
+              <span class="text-lavender-700">Hello</span>
+            </div>
+            <p class="mt-1 text-[8px] font-medium text-slate">24 languages · instant</p>
+          </div>
+
+          <div class="float-card float-b w-[150px] p-2.5">
+            <div class="canvas-art relative h-[74px] rounded-xl">
+              <span class="canvas-art-cloud left-2 top-3 h-5 w-12"></span>
+              <span class="canvas-art-cloud bottom-2 right-1 h-4 w-10"></span>
+              <img src="{% static 'images/bloom.svg' %}" alt="" class="absolute left-1/2 top-1/2 h-[62px] w-[62px] -translate-x-1/2 -translate-y-1/2">
+              <span class="absolute right-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-white/75 text-lavender-600 backdrop-blur">
+                <i data-lucide="sparkles" class="h-2.5 w-2.5"></i>
+              </span>
+            </div>
+            <p class="mt-2 text-[9px] font-extrabold text-ink">Dreamy island</p>
+            <p class="text-[7.5px] font-medium text-slate">Generated in 4.8s</p>
+          </div>
+
+          <div class="float-card float-c w-[174px]">
+            <div class="flex items-center gap-2">
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-sky-600 text-white shadow-[0_6px_14px_-6px_rgba(46,162,232,0.8)]">
+                <i data-lucide="play" class="ml-0.5 h-3 w-3 fill-current"></i>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between">
+                  <p class="text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate/60">Text to audio</p>
+                  <p class="text-[7.5px] font-bold text-slate">0:24</p>
+                </div>
+                <div class="waveform mt-1 h-5 gap-[2px]">
+                  <span class="h-2"></span><span class="h-4"></span><span class="h-3"></span><span class="h-5"></span><span class="h-2.5"></span><span class="h-4"></span><span class="h-3.5"></span><span class="h-1.5"></span><span class="h-4.5"></span><span class="h-3"></span><span class="h-5"></span><span class="h-2"></span><span class="h-3.5"></span><span class="h-4"></span><span class="h-2.5"></span><span class="h-3"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-d w-[164px]">
+            <div class="flex items-center gap-2.5">
+              <span class="icon-tile-sm tone-mint"><i data-lucide="spell-check-2" class="h-3.5 w-3.5"></i></span>
+              <div>
+                <p class="text-[10px] font-extrabold text-ink">2,480 words</p>
+                <p class="text-[8px] font-medium text-slate">polished today</p>
+              </div>
+              <span class="ml-auto rounded-full bg-emerald-50 px-1.5 py-0.5 text-[7px] font-extrabold text-emerald-600">+3 fixes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOL MARQUEE ================= -->
+  <section class="border-y border-line/70 bg-white/55 py-5">
+    <div class="container-lv">
+      <div class="mb-4 flex items-center justify-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.2em] text-slate/45">
+        <span class="h-px w-8 bg-line"></span>
+        Ten tools, one workspace
+        <span class="h-px w-8 bg-line"></span>
+      </div>
+      <div class="marquee-mask overflow-hidden">
+        <div class="marquee-track">
+          {% for pass in "12" %}
+            {% for tool in all_tools %}
+              <span class="tool-rail-item">
+                <span class="{% if tool.tone == 'lavender' %}text-lavender-500{% elif tool.tone == 'rose' %}text-rose-400{% elif tool.tone == 'mint' %}text-emerald-500{% elif tool.tone == 'amber' %}text-amber-500{% elif tool.tone == 'peach' %}text-orange-400{% else %}text-sky-500{% endif %}">
+                  <i data-lucide="{{ tool.icon }}" class="h-3.5 w-3.5"></i>
+                </span>
+                {{ tool.name }}
+              </span>
+              <span class="text-[8px] text-lavender-300">✦</span>
+            {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features" class="scroll-mt-24 py-20 lg:py-28">
+    <div class="container-lv">
+      <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <span class="eyebrow"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i> Featured tools</span>
+          <h2 class="section-title mt-4">A whole studio,<br class="hidden sm:block"> in one bright place.</h2>
+          <p class="muted mt-4 max-w-xl">Small, focused tools that each do one thing beautifully — and feel like they belong together.</p>
+        </div>
+        <a href="{% url 'tools:index' %}" class="btn btn-outline shrink-0">
+          Explore all 10 tools
+          <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-4 lg:grid-cols-12">
+        <!-- Chatbot -->
+        <a href="{% url 'chatbot:index' %}" class="card card-hover group relative flex flex-col overflow-hidden p-5 sm:p-6 lg:col-span-7" aria-label="Open AI Chatbot">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="icon-tile tone-lavender"><i data-lucide="sparkles" class="h-5 w-5"></i></span>
+              <div>
+                <p class="text-[9px] font-extrabold uppercase tracking-[0.16em] text-lavender-600">Assistant</p>
+                <h3 class="mt-0.5 text-[18px] font-extrabold">AI Chatbot</h3>
+              </div>
+            </div>
+            <span class="badge badge-lavender">Most loved</span>
+          </div>
+          <p class="mt-3 max-w-md text-[12.5px] leading-6 text-slate">Brainstorm, ask, untangle a tricky topic or simply think out loud with a patient AI companion.</p>
+
+          <div class="mt-5 flex-1 rounded-2xl border border-lavender-100/70 bg-gradient-to-br from-lavender-25 to-sky-50/60 p-3.5">
+            <div class="ml-auto max-w-[76%] rounded-2xl rounded-tr-md border border-lavender-100 bg-white px-3 py-2 text-[10.5px] font-medium leading-5 text-ink shadow-sm">
+              Help me plan a calm study week around three deadlines.
+            </div>
+            <div class="mt-2.5 flex max-w-[90%] gap-2">
+              <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-lavender-500 to-sky-400 text-white">
+                <i data-lucide="sparkles" class="h-3 w-3"></i>
+              </span>
+              <div class="rounded-2xl rounded-tl-md border border-line/80 bg-white p-3 shadow-sm">
+                <p class="text-[10.5px] leading-5 text-ink">Let's make it realistic, not perfect. Here's a gentle shape for the week:</p>
+                <div class="mt-2 space-y-1.5">
+                  <div class="flex items-center gap-2 rounded-lg bg-emerald-50/80 px-2 py-1.5 text-[9.5px] font-semibold text-emerald-700"><i data-lucide="check" class="h-3 w-3"></i> Mon–Tue · one deep-work block each</div>
+                  <div class="flex items-center gap-2 rounded-lg bg-lavender-50 px-2 py-1.5 text-[9.5px] font-semibold text-lavender-700"><i data-lucide="sun" class="h-3 w-3"></i> Wed · review + a 20-minute walk</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-lavender-700">Start a chat</span>
+            <span class="tool-arrow"><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+          </div>
+        </a>
+
+        <!-- Text to image -->
+        <a href="{% url 'tools:workspace' 'text-to-image' %}" class="card card-hover group relative flex flex-col overflow-hidden lg:col-span-5" aria-label="Open Text to Image">
+          <div class="p-5 pb-0 sm:p-6 sm:pb-0">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="icon-tile tone-rose"><i data-lucide="image-plus" class="h-5 w-5"></i></span>
+                <div>
+                  <p class="text-[9px] font-extrabold uppercase tracking-[0.16em] text-rose-400">Media</p>
+                  <h3 class="mt-0.5 text-[18px] font-extrabold">Text to Image</h3>
+                </div>
+              </div>
+              <span class="badge badge-neutral">Popular</span>
+            </div>
+            <p class="mt-3 text-[12.5px] leading-6 text-slate">Describe it, then watch a moodboard-worthy visual bloom in seconds.</p>
+          </div>
+          <div class="canvas-art relative mt-5 min-h-[168px] flex-1 rounded-b-3xl rounded-t-[1.4rem] border-t border-white/60">
+            <span class="canvas-art-cloud left-6 top-5 h-8 w-24"></span>
+            <span class="canvas-art-cloud right-4 top-10 h-6 w-16"></span>
+            <img src="{% static 'images/bloom.svg' %}" alt="" class="absolute left-1/2 top-1/2 h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 transition-transform duration-700 group-hover:scale-105">
+            <span class="absolute left-3 top-3 rounded-full bg-white/80 px-2.5 py-1 text-[8px] font-bold text-slate backdrop-blur">dreamy · pastel</span>
+            <span class="absolute bottom-3 right-3 rounded-full bg-white/85 p-2 text-lavender-600 shadow-sm backdrop-blur"><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+          </div>
+        </a>
+
+        <!-- Translator -->
+        <a href="{% url 'tools:workspace' 'translator' %}" class="card card-hover group flex flex-col p-5 lg:col-span-4">
+          <div class="flex items-center justify-between">
+            <span class="icon-tile tone-lavender"><i data-lucide="languages" class="h-5 w-5"></i></span>
+            <span class="tool-arrow"><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+          </div>
+          <h3 class="mt-4 text-[16px] font-extrabold">Translator</h3>
+          <p class="mt-1.5 text-[12px] leading-5 text-slate">Keep your tone, change the language. 24+ languages, no awkward robot speak.</p>
+          <div class="mt-4 flex items-center gap-2 rounded-xl border border-line bg-canvas/70 p-2.5 text-[10px]">
+            <span class="flex-1 rounded-lg bg-white px-2 py-1.5 font-bold text-ink shadow-sm">Halo, dunia</span>
+            <i data-lucide="arrow-left-right" class="h-3.5 w-3.5 shrink-0 text-lavender-500"></i>
+            <span class="flex-1 rounded-lg bg-lavender-50 px-2 py-1.5 font-bold text-lavender-700">Hello, world</span>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-line/70 pt-3 text-[10px] font-bold text-slate/60">
+            <span>Indonesian → English</span><span>12s</span>
+          </div>
+        </a>
+
+        <!-- Summarizer -->
+        <a href="{% url 'tools:workspace' 'ai-summarizer' %}" class="card card-hover group flex flex-col p-5 lg:col-span-4">
+          <div class="flex items-center justify-between">
+            <span class="icon-tile tone-sky"><i data-lucide="align-left" class="h-5 w-5"></i></span>
+            <span class="tool-arrow"><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+          </div>
+          <h3 class="mt-4 text-[16px] font-extrabold">AI Summarizer</h3>
+          <p class="mt-1.5 text-[12px] leading-5 text-slate">Long PDFs, articles and lecture notes become clear, useful key points.</p>
+          <div class="mt-4 space-y-1.5 rounded-xl border border-line bg-canvas/70 p-3">
+            <div class="h-1.5 w-full rounded-full bg-slate-200/80"></div>
+            <div class="h-1.5 w-11/12 rounded-full bg-slate-200/70"></div>
+            <div class="h-1.5 w-4/5 rounded-full bg-slate-200/60"></div>
+            <div class="mt-2 flex items-center gap-1.5 text-[9px] font-bold text-lavender-600"><i data-lucide="sparkles" class="h-3 w-3"></i> 2,480 words → 312 words</div>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-line/70 pt-3 text-[10px] font-bold text-slate/60">
+            <span>Short summary</span><span>8s</span>
+          </div>
+        </a>
+
+        <!-- Audio -->
+        <a href="{% url 'tools:workspace' 'audio-to-text' %}" class="card card-hover group flex flex-col p-5 lg:col-span-4">
+          <div class="flex items-center justify-between">
+            <span class="icon-tile tone-mint"><i data-lucide="mic" class="h-5 w-5"></i></span>
+            <span class="tool-arrow"><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+          </div>
+          <h3 class="mt-4 text-[16px] font-extrabold">Audio to Text</h3>
+          <p class="mt-1.5 text-[12px] leading-5 text-slate">Lectures, interviews and voice notes — transcribed cleanly and ready to search.</p>
+          <div class="mt-4 flex items-center gap-3 rounded-xl border border-line bg-canvas/70 p-3">
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-white"><i data-lucide="play" class="ml-0.5 h-2.5 w-2.5 fill-current"></i></span>
+            <div class="waveform h-6 flex-1 gap-[2px] text-emerald-500/80">
+              <span class="h-1.5"></span><span class="h-3"></span><span class="h-2"></span><span class="h-4"></span><span class="h-2.5"></span><span class="h-5"></span><span class="h-3"></span><span class="h-1.5"></span><span class="h-4"></span><span class="h-2"></span><span class="h-4.5"></span><span class="h-3"></span><span class="h-2.5"></span><span class="h-3.5"></span><span class="h-1.5"></span>
+            </div>
+            <span class="text-[9px] font-bold text-slate">42:08</span>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-line/70 pt-3 text-[10px] font-bold text-slate/60">
+            <span>English · 128 kbps</span><span>96% clear</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY LUMIVA ================= -->
+  <section id="why" class="scroll-mt-24 pb-20 lg:pb-28">
+    <div class="container-lv">
+      <div class="why-panel relative overflow-hidden rounded-[32px] border border-line px-5 py-10 sm:px-8 lg:rounded-[40px] lg:px-12 lg:py-14">
+        <div class="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-lavender-200/40 blur-3xl"></div>
+        <div class="pointer-events-none absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-sky-200/40 blur-3xl"></div>
+
+        <div class="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <span class="eyebrow"><i data-lucide="heart" class="h-3.5 w-3.5"></i> Why Lumiva</span>
+            <h2 class="section-title mt-4">A calmer way<br>to make things.</h2>
+            <p class="mt-4 max-w-lg text-[14px] leading-7 text-slate">
+              Most creative tools ask for more: more tabs, more setup, more noise.
+              Lumiva goes the other way — fewer decisions, softer edges, and a
+              clear place for every idea.
+            </p>
+
+            <div class="mt-7 space-y-4">
+              <div class="flex gap-3.5">
+                <span class="icon-tile-sm tone-lavender shrink-0"><i data-lucide="layout-grid" class="h-4 w-4"></i></span>
+                <div>
+                  <p class="text-[13px] font-extrabold text-ink">One home for every idea</p>
+                  <p class="mt-1 text-[12px] leading-5 text-slate">Ten tools that share the same taste, shortcuts and history. No tab chaos.</p>
+                </div>
+              </div>
+              <div class="flex gap-3.5">
+                <span class="icon-tile-sm tone-sky shrink-0"><i data-lucide="feather" class="h-4 w-4"></i></span>
+                <div>
+                  <p class="text-[13px] font-extrabold text-ink">Designed to feel light</p>
+                  <p class="mt-1 text-[12px] leading-5 text-slate">Gentle contrast, generous whitespace and motion that never gets in the way.</p>
+                </div>
+              </div>
+              <div class="flex gap-3.5">
+                <span class="icon-tile-sm tone-mint shrink-0"><i data-lucide="shield-check" class="h-4 w-4"></i></span>
+                <div>
+                  <p class="text-[13px] font-extrabold text-ink">Private by default</p>
+                  <p class="mt-1 text-[12px] leading-5 text-slate">Your drafts stay yours. Delete any task or file in a tap, any time.</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary mt-8">
+              Make Lumiva yours
+              <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+          </div>
+
+          <div class="why-stage" aria-hidden="true">
+            <div class="absolute inset-[12%] orbit-ring"></div>
+            <div class="absolute inset-[24%] orbit-ring border-sky-300/30"></div>
+            <div class="absolute inset-[4%] rounded-full bg-gradient-to-br from-white/70 to-sky-100/40 blur-2xl"></div>
+
+            <div class="why-core">
+              <span class="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-glow">
+                <i data-lucide="sparkles" class="h-7 w-7"></i>
+              </span>
+              <p class="mt-2 text-[9px] font-extrabold uppercase tracking-[0.14em] text-slate/60">10 tools · 1 home</p>
+            </div>
+
+            <div class="why-chip left-0 top-[8%] animate-float">
+              <span class="icon-tile-sm tone-lavender h-7 w-7 rounded-lg"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i></span>
+              AI Chatbot
+            </div>
+            <div class="why-chip right-0 top-[15%] animate-float" style="animation-delay:.8s">
+              <span class="icon-tile-sm tone-sky h-7 w-7 rounded-lg"><i data-lucide="languages" class="h-3.5 w-3.5"></i></span>
+              Translator
+            </div>
+            <div class="why-chip bottom-[17%] right-[2%] animate-float" style="animation-delay:.4s">
+              <span class="icon-tile-sm tone-rose h-7 w-7 rounded-lg"><i data-lucide="image-plus" class="h-3.5 w-3.5"></i></span>
+              Text to Image
+            </div>
+            <div class="why-chip bottom-[6%] left-[4%] animate-float" style="animation-delay:1.2s">
+              <span class="icon-tile-sm tone-mint h-7 w-7 rounded-lg"><i data-lucide="align-left" class="h-3.5 w-3.5"></i></span>
+              Summarizer
+            </div>
+            <div class="why-chip left-[8%] bottom-[35%] hidden animate-float sm:flex" style="animation-delay:.6s">
+              <span class="icon-tile-sm tone-peach h-7 w-7 rounded-lg"><i data-lucide="mic" class="h-3.5 w-3.5"></i></span>
+              Audio to Text
+            </div>
+            <img src="{% static 'images/bloom.svg' %}" alt="" class="absolute left-1/2 top-1/2 h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 opacity-[0.12]">
+          </div>
+        </div>
+
+        <div class="relative mt-10 grid grid-cols-2 gap-y-6 border-t border-white/80 pt-7 sm:grid-cols-4 sm:divide-x sm:divide-line/70">
+          <div class="px-2 sm:px-5">
+            <p class="text-[28px] font-extrabold tracking-[-0.05em] text-ink">10</p>
+            <p class="mt-1 text-[10.5px] font-semibold text-slate">AI tools, thoughtfully made</p>
+          </div>
+          <div class="px-2 sm:px-5">
+            <p class="text-[28px] font-extrabold tracking-[-0.05em] text-ink">24<span class="text-lavender-500">+</span></p>
+            <p class="mt-1 text-[10.5px] font-semibold text-slate">Languages, with more coming</p>
+          </div>
+          <div class="px-2 sm:px-5">
+            <p class="text-[28px] font-extrabold tracking-[-0.05em] text-ink">12k<span class="text-lavender-500">+</span></p>
+            <p class="mt-1 text-[10.5px] font-semibold text-slate">Students, creators &amp; teams</p>
+          </div>
+          <div class="px-2 sm:px-5">
+            <p class="text-[28px] font-extrabold tracking-[-0.05em] text-ink">4.9<span class="text-slate/30">/5</span></p>
+            <p class="mt-1 text-[10.5px] font-semibold text-slate">Average workspace love</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT CREATOR ================= -->
+  <section id="about" class="scroll-mt-24 pb-20 lg:pb-28">
+    <div class="container-lv">
+      <div class="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div class="relative mx-auto w-full max-w-[420px]">
+          <div class="absolute -inset-3 -rotate-3 rounded-[2.4rem] bg-gradient-to-br from-lavender-200/70 via-lavender-100/40 to-sky-200/60"></div>
+          <div class="creator-photo relative aspect-[4/5] shadow-lift">
+            <img src="{% static 'images/creator-portrait.jpg' %}" alt="Alya Prameswari, creator of Lumiva">
+            <div class="absolute inset-x-4 bottom-4 z-10 flex items-center justify-between rounded-2xl border border-white/30 bg-white/15 px-3.5 py-2.5 text-white backdrop-blur-md">
+              <div>
+                <p class="text-[11px] font-extrabold">Alya Prameswari</p>
+                <p class="text-[9px] font-medium text-white/75">Creator of Lumiva</p>
+              </div>
+              <span class="grid h-7 w-7 place-items-center rounded-full bg-white/20">
+                <i data-lucide="pen-tool" class="h-3.5 w-3.5"></i>
+              </span>
+            </div>
+          </div>
+          <div class="absolute -left-4 top-8 z-20 flex items-center gap-2 rounded-xl border border-white/80 bg-white/95 px-3 py-2 shadow-float backdrop-blur">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span class="text-[9.5px] font-bold text-ink">Open to collaborate</span>
+          </div>
+          <div class="absolute -right-3 bottom-24 z-20 flex items-center gap-2 rounded-xl border border-white/80 bg-white/95 px-3 py-2 shadow-float backdrop-blur">
+            <span class="icon-tile-sm tone-lavender h-7 w-7 rounded-lg"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i></span>
+            <span class="text-[9.5px] font-bold text-ink">Building Lumiva</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow"><i data-lucide="pen-tool" class="h-3.5 w-3.5"></i> The human behind Lumiva</span>
+          <h2 class="section-title mt-4">Hi, I'm Alya — designer, developer,<br class="hidden lg:block"> and professional idea-collector.</h2>
+          <p class="mt-5 text-[14.5px] leading-7 text-slate">
+            Lumiva started as a folder of half-finished ideas and a very full browser
+            tab bar. I wanted a softer, simpler place to make things — so I designed
+            and built one. Every corner of this workspace is shaped by the way real
+            students and creators actually work: in bursts, between classes, usually
+            with coffee nearby.
+          </p>
+          <p class="mt-4 text-[14.5px] leading-7 text-slate">
+            I'm an Informatics student and front-end developer based in Jakarta,
+            happiest somewhere between a moodboard and a working prototype.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="chip cursor-default hover:border-line hover:text-slate">Django</span>
+            <span class="chip cursor-default hover:border-line hover:text-slate">Tailwind CSS</span>
+            <span class="chip cursor-default hover:border-line hover:text-slate">Figma</span>
+            <span class="chip cursor-default hover:border-line hover:text-slate">Gemini</span>
+            <span class="chip cursor-default hover:border-line hover:text-slate">Interaction design</span>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="{% url 'core:creator' %}" class="btn btn-primary">
+              View full portfolio
+              <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+            <a href="mailto:hello@lumiva.app" class="btn btn-outline">
+              <i data-lucide="mail" class="h-4 w-4"></i>
+              Say hello
+            </a>
+          </div>
+
+          <div class="mt-7 flex items-center gap-3 border-t border-line pt-5 text-[11px] font-semibold text-slate">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="h-3.5 w-3.5 text-lavender-500"></i> Jakarta, Indonesia</span>
+            <span class="h-3 w-px bg-line"></span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="graduation-cap" class="h-3.5 w-3.5 text-lavender-500"></i> Informatics student</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="pb-20 lg:pb-28">
+    <div class="container-lv">
+      <div class="relative overflow-hidden rounded-[32px] px-6 py-14 sm:px-10 lg:rounded-[40px] lg:px-16 lg:py-20" style="background: linear-gradient(125deg, #8070F0 0%, #8B7CF6 36%, #6E9CF5 72%, #55B8F5 112%);">
+        <div class="pointer-events-none absolute inset-0 opacity-30" style="background-image: radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(ellipse at 70% 50%, #000 10%, transparent 70%);"></div>
+        <img src="{% static 'images/bloom.svg' %}" alt="" class="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] opacity-55 sm:-right-10 sm:-top-16 lg:right-0 lg:top-1/2 lg:h-[480px] lg:w-[480px] lg:-translate-y-1/2">
+        <div class="relative max-w-2xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-[10.5px] font-bold text-white backdrop-blur">
+            <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+            Your brightest ideas are waiting
+          </span>
+          <h2 class="mt-5 text-[clamp(2rem,4.4vw,3.4rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-white">
+            Create more.<br>Worry less.
+          </h2>
+          <p class="mt-4 max-w-lg text-[14px] leading-7 text-white/80">
+            One calm workspace for ten clever tools, a growing library of your work,
+            and a little more room to think. Come make something with us.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            {% if lumiva_authenticated %}
+              <a href="{% url 'dashboard:overview' %}" class="btn btn-lg bg-white text-ink shadow-lg hover:-translate-y-0.5 hover:bg-white">
+                Open your workspace
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+            {% else %}
+              <a href="{% url 'accounts:register' %}" class="btn btn-lg bg-white text-ink shadow-lg hover:-translate-y-0.5 hover:bg-white">
+                Start creating free
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+            {% endif %}
+            <a href="{% url 'accounts:login' %}" class="btn btn-lg border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20">
+              I already have an account
+            </a>
+          </div>
+          <p class="mt-4 text-[10.5px] font-medium text-white/65">No credit card. No clutter. Just a brighter way to work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include "partials/public_footer.html" %}
+{% endblock %}

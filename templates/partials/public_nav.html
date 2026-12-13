@@ -1,0 +1,54 @@
+{% load static %}
+<header class="site-nav sticky top-0 z-50" data-site-nav>
+  <div class="container-lv flex h-[76px] items-center justify-between gap-5">
+    <a href="{% url 'core:landing' %}" class="flex items-center gap-2.5" aria-label="Lumiva home">
+      {% include "partials/logo.html" %}
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+      <a href="{% url 'core:landing' %}" class="public-nav-link {% if active_public == 'home' %}!text-ink{% endif %}">Home</a>
+      <a href="{% url 'core:landing' %}#features" class="public-nav-link">Features</a>
+      <a href="{% url 'core:landing' %}#about" class="public-nav-link">About</a>
+      <a href="{% url 'core:landing' %}#contact" class="public-nav-link">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      {% if lumiva_authenticated %}
+        <a href="{% url 'dashboard:overview' %}" class="btn btn-primary hidden sm:inline-flex">
+          Open workspace
+          <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        </a>
+        <a href="{% url 'profile' %}" class="ml-1 hidden h-9 w-9 overflow-hidden rounded-full border-2 border-white shadow-card sm:block" aria-label="Open profile">
+          <img src="{{ lumiva_user.avatar_url }}" alt="{{ lumiva_user.name }}" class="h-full w-full object-cover">
+        </a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn btn-ghost hidden sm:inline-flex">Log in</a>
+        <a href="{% url 'accounts:register' %}" class="btn btn-primary hidden sm:inline-flex">
+          Get started
+          <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        </a>
+      {% endif %}
+
+      <button type="button" class="icon-btn md:hidden" data-public-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="public-mobile-menu">
+        <i data-lucide="menu" class="h-5 w-5" data-menu-icon></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="public-mobile-menu" class="hidden border-t border-line bg-white/95 backdrop-blur-xl md:hidden">
+    <div class="container-lv space-y-1 py-4">
+      <a href="{% url 'core:landing' %}" class="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-bold text-ink hover:bg-mist">Home <i data-lucide="arrow-up-right" class="h-4 w-4 text-slate"></i></a>
+      <a href="{% url 'core:landing' %}#features" class="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-bold text-ink hover:bg-mist">Features <i data-lucide="arrow-up-right" class="h-4 w-4 text-slate"></i></a>
+      <a href="{% url 'core:landing' %}#about" class="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-bold text-ink hover:bg-mist">About <i data-lucide="arrow-up-right" class="h-4 w-4 text-slate"></i></a>
+      <a href="{% url 'core:landing' %}#contact" class="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-bold text-ink hover:bg-mist">Contact <i data-lucide="arrow-up-right" class="h-4 w-4 text-slate"></i></a>
+      <div class="grid grid-cols-2 gap-2 pt-3">
+        {% if lumiva_authenticated %}
+          <a href="{% url 'dashboard:overview' %}" class="btn btn-primary col-span-2">Open workspace</a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn btn-outline">Log in</a>
+          <a href="{% url 'accounts:register' %}" class="btn btn-primary">Get started</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>

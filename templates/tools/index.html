@@ -1,0 +1,110 @@
+{% extends "base_app.html" %}
+{% load static %}
+
+{% block title %}AI Tools — Lumiva{% endblock %}
+
+{% block app_content %}
+<div class="space-y-6">
+  <!-- Page header -->
+  <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <span class="eyebrow"><i data-lucide="grid-2x2" class="h-3.5 w-3.5"></i> Tool library</span>
+      <h1 class="mt-2.5 text-[28px] font-extrabold tracking-[-0.045em] text-ink sm:text-[32px]">Ten tools. One bright workspace.</h1>
+      <p class="mt-1.5 max-w-xl text-[12.5px] leading-6 text-slate">Pick a tool, bring an idea, and let the busywork take care of itself. Everything below is ready to explore.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-[10px] font-bold text-emerald-600">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> All 10 tools ready
+      </span>
+      <a href="{% url 'chatbot:index' %}" class="btn btn-outline">
+        <i data-lucide="sparkles" class="h-4 w-4 text-lavender-500"></i>
+        Ask the chatbot
+      </a>
+    </div>
+  </section>
+
+  <!-- Search & filters -->
+  <section class="card p-3.5 sm:p-4">
+    <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+      <div class="flex flex-1 items-center gap-2">
+        <label class="search-field h-11 flex-1 border-line bg-white" for="tool-search">
+          <i data-lucide="search" class="h-4 w-4 shrink-0 text-slate/55"></i>
+          <input id="tool-search" type="search" placeholder="Search by name, task or category…" value="{{ query }}" autocomplete="off" data-tool-search>
+          <button type="button" class="icon-btn-sm hidden shrink-0" data-tools-clear aria-label="Clear search">
+            <i data-lucide="x" class="h-3.5 w-3.5"></i>
+          </button>
+        </label>
+        <span class="hidden shrink-0 items-center gap-1.5 rounded-xl border border-line bg-canvas px-3 py-2.5 text-[10px] font-bold text-slate sm:flex">
+          <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5 text-slate/60"></i>
+          Filters
+        </span>
+      </div>
+      <p class="text-[10.5px] font-semibold text-slate/60 lg:ml-auto" data-tool-count>Showing {{ tools|length }} of {{ tools|length }} tools</p>
+    </div>
+
+    <div class="mt-3 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+      {% for category in categories %}
+        <button type="button" class="chip shrink-0 {% if category.slug == active_category %}is-active{% endif %}" data-tool-filter="{{ category.slug }}">
+          <i data-lucide="{{ category.icon }}" class="h-3.5 w-3.5"></i>
+          {{ category.name }}
+          <span class="rounded-full {% if category.slug == active_category %}bg-white/70 text-lavender-600{% else %}bg-mist text-slate/55{% endif %} px-1.5 py-0.5 text-[8.5px] font-extrabold">{{ category.count }}</span>
+        </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Tool grid -->
+  <section>
+    <div class="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3" data-tools-grid>
+      {% for tool in tools %}
+        {% include "partials/tool_card.html" with tool=tool %}
+      {% endfor %}
+
+      <a href="{% url 'chatbot:index' %}" class="group flex min-h-[212px] flex-col items-center justify-center rounded-3xl border-[1.5px] border-dashed border-[#DEE3EE] bg-white/45 p-5 text-center transition-all duration-300 hover:border-lavender-300 hover:bg-lavender-25/60">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl border border-dashed border-lavender-200 bg-white text-lavender-500 transition-transform duration-300 group-hover:rotate-6">
+          <i data-lucide="plus" class="h-5 w-5"></i>
+        </span>
+        <p class="mt-3 text-[12.5px] font-extrabold text-ink">Want another tool?</p>
+        <p class="mt-1 max-w-[210px] text-[10.5px] leading-5 text-slate">Tell the chatbot what you'd love to make and we'll keep it in mind.</p>
+        <span class="mt-2 text-[10px] font-bold text-lavender-600">Suggest an idea →</span>
+      </a>
+    </div>
+
+    <div class="mt-4 hidden" data-tools-empty>
+      <div class="card flex flex-col items-center justify-center px-6 py-14 text-center">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-lavender-50 text-lavender-500">
+          <i data-lucide="search-x" class="h-6 w-6"></i>
+        </span>
+        <p class="mt-4 text-[15px] font-extrabold text-ink">No tools under that rock.</p>
+        <p class="mt-1 max-w-sm text-[11.5px] leading-5 text-slate">Try a shorter search or switch back to all tools — there are ten of them waiting.</p>
+        <button type="button" class="btn btn-outline mt-4" data-tools-clear>Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footnote -->
+  <section class="grid gap-3 sm:grid-cols-3">
+    <div class="flex items-start gap-2.5 rounded-2xl border border-line bg-white/60 p-3.5">
+      <span class="icon-tile-sm tone-mint h-8 w-8 shrink-0"><i data-lucide="shield-check" class="h-3.5 w-3.5"></i></span>
+      <div>
+        <p class="text-[10.5px] font-extrabold text-ink">Yours by default</p>
+        <p class="mt-0.5 text-[9.5px] leading-4 text-slate">Every result lands in your private history.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-2.5 rounded-2xl border border-line bg-white/60 p-3.5">
+      <span class="icon-tile-sm tone-lavender h-8 w-8 shrink-0"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i></span>
+      <div>
+        <p class="text-[10.5px] font-extrabold text-ink">Gemini-ready</p>
+        <p class="mt-0.5 text-[9.5px] leading-4 text-slate">The workspace is prepared for live AI integration.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-2.5 rounded-2xl border border-line bg-white/60 p-3.5">
+      <span class="icon-tile-sm tone-sky h-8 w-8 shrink-0"><i data-lucide="rocket" class="h-3.5 w-3.5"></i></span>
+      <div>
+        <p class="text-[10.5px] font-extrabold text-ink">More on the way</p>
+        <p class="mt-0.5 text-[9.5px] leading-4 text-slate">Voice cloning, video captions and more.</p>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,174 @@
+{# AI Summarizer / Grammar Checker / AI Paraphraser #}
+<section class="workspace-panel">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="eyebrow"><i data-lucide="{{ tool.icon }}" class="h-3.5 w-3.5"></i> Writing</p>
+      <h2 class="mt-1.5 text-[17px] font-extrabold tracking-[-0.035em] text-ink">
+        {% if tool.slug == 'ai-summarizer' %}Make it shorter, keep what matters.
+        {% elif tool.slug == 'grammar-checker' %}A gentle polish, not a rewrite.
+        {% else %}Same idea, fresh outfit.{% endif %}
+      </h2>
+      <p class="mt-1 text-[11px] font-medium text-slate">
+        {% if tool.slug == 'ai-summarizer' %}Paste the long thing. Get back the useful thing.
+        {% elif tool.slug == 'grammar-checker' %}Typos and tangled sentences, quietly tidied.
+        {% else %}Keep your meaning. Change the mood.{% endif %}
+      </p>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm text-[10px]" data-demo-toast="Sample text is already in the editor — tweak it or use it as is.">Use sample</button>
+  </div>
+
+  <div class="mt-5">
+    <div class="field-label mb-2">
+      <label for="text-input">{{ tool.input_label }}</label>
+      <span class="text-[10px] font-semibold text-slate/60"><span data-char-count>0</span> / 10,000</span>
+    </div>
+    <textarea id="text-input" class="textarea min-h-[236px]" data-char-input data-char-target="[data-char-count]" maxlength="10000">
+{% if tool.slug == 'ai-summarizer' %}Artificial intelligence is beginning to change the way education works, but the most meaningful shifts are not about replacing teachers or automating entire classrooms. They are about giving students more personal, on-demand support. Adaptive practice tools can meet learners where they are, offering extra repetition when a concept hasn't clicked and moving faster when it has. Automated feedback can give a student a second pair of eyes at eleven at night, long after office hours have ended.
+
+At the same time, these tools raise real questions. Students may become over-reliant on generated answers, and access to reliable devices and connectivity is still uneven. The most thoughtful implementations treat AI as an assistant rather than an authority: it can suggest, explain and rehearse, while a human stays in charge of judgment, context and care. The opportunity is not to make education faster at all costs, but to make it more attentive to the person doing the learning.{% elif tool.slug == 'grammar-checker' %}Lumiva brings ten thoughtful AI tools together in one calm workspace. Whether you are writing an essay, translating a capiton, or turning a rough idea in to an image, there is a simple place to begin. The workspace is design to get out of your way — no clutter, no confusing menus, and no need to switch between five diffrent tabs. Instead, every tool share the same quiet visual language and the same sense of care.{% else %}Most creative tools ask for more: more tabs, more setup, more noise. Lumiva goes the other way. It brings ten small, focused tools into a single bright workspace, so you can spend less time deciding where to start and more time actually making something. The interface stays calm on purpose, and every result is saved automatically, ready for you to pick up later.{% endif %}</textarea>
+  </div>
+
+  <div class="mt-4">
+    <p class="field-label mb-2">
+      {% if tool.slug == 'ai-summarizer' %}Summary length{% elif tool.slug == 'grammar-checker' %}Writing style{% else %}New tone{% endif %}
+    </p>
+    <div class="flex flex-wrap gap-1.5" data-option-group="single">
+      {% if tool.slug == 'ai-summarizer' %}
+        <button type="button" class="chip is-active py-1.5 text-[10.5px]" data-option-chip>Short</button>
+        <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Balanced</button>
+        <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Detailed</button>
+      {% elif tool.slug == 'grammar-checker' %}
+        <button type="button" class="chip is-active py-1.5 text-[10.5px]" data-option-chip>Keep my voice</button>
+        <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Formal</button>
+        <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Academic</button>
+        <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Friendly</button>
+      {% else %}
+        <button type="button" class="chip is-active py-1.5 text-[10.5px]" data-option-chip><i data-lucide="sun" class="h-3 w-3"></i> Warm</button>
+        <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Professional</button>
+        <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Simple</button>
+        <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Playful</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    {% if tool.slug == 'ai-summarizer' %}
+      <div class="field">
+        <label class="field-label text-[11px]" for="summary-format">Format</label>
+        <select id="summary-format" class="select h-10 text-[12px]">
+          <option>Key points + short summary</option>
+          <option>One paragraph</option>
+          <option>Bullet points only</option>
+        </select>
+      </div>
+      <label class="flex cursor-pointer items-center justify-between self-end rounded-xl border border-line bg-canvas/70 px-3 py-2.5">
+        <span class="flex items-center gap-2 text-[10.5px] font-semibold text-slate"><i data-lucide="quote" class="h-3.5 w-3.5 text-slate/60"></i> Pull out key quotes</span>
+        <span class="switch"><input type="checkbox"><span class="switch-track"></span></span>
+      </label>
+    {% elif tool.slug == 'grammar-checker' %}
+      <div class="field">
+        <label class="field-label text-[11px]" for="grammar-language">Language</label>
+        <select id="grammar-language" class="select h-10 text-[12px]">
+          <option>English (US)</option>
+          <option>English (UK)</option>
+          <option>Indonesian</option>
+        </select>
+      </div>
+      <label class="flex cursor-pointer items-center justify-between self-end rounded-xl border border-line bg-canvas/70 px-3 py-2.5">
+        <span class="flex items-center gap-2 text-[10.5px] font-semibold text-slate"><i data-lucide="list-checks" class="h-3.5 w-3.5 text-slate/60"></i> Explain each change</span>
+        <span class="switch"><input type="checkbox" checked><span class="switch-track"></span></span>
+      </label>
+    {% else %}
+      <div class="field">
+        <label class="field-label text-[11px]" for="paraphrase-length">Length</label>
+        <select id="paraphrase-length" class="select h-10 text-[12px]">
+          <option>Keep similar length</option>
+          <option>Shorter & punchier</option>
+          <option>A little longer</option>
+        </select>
+      </div>
+      <label class="flex cursor-pointer items-center justify-between self-end rounded-xl border border-line bg-canvas/70 px-3 py-2.5">
+        <span class="flex items-center gap-2 text-[10.5px] font-semibold text-slate"><i data-lucide="fingerprint" class="h-3.5 w-3.5 text-slate/60"></i> Keep my voice</span>
+        <span class="switch"><input type="checkbox" checked><span class="switch-track"></span></span>
+      </label>
+    {% endif %}
+  </div>
+
+  <div class="mt-6 flex items-center justify-between gap-3 border-t border-line/70 pt-4">
+    <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/60 sm:flex"><i data-lucide="lock" class="h-3 w-3"></i> Your words stay yours</p>
+    <button type="button" class="btn btn-primary w-full justify-between sm:w-auto" data-generate data-loading-label="Thinking…" data-success="Demo result ready. Your writing voice is intact.">
+      <span>{{ tool.cta }}</span>
+      <i data-lucide="arrow-right" class="h-4 w-4"></i>
+    </button>
+  </div>
+</section>
+
+<section class="workspace-panel relative xl:sticky xl:top-[92px] xl:self-start" data-result>
+  <div class="flex items-center justify-between gap-3 border-b border-line/70 pb-3.5">
+    <div class="flex items-center gap-2">
+      <span class="grid h-7 w-7 place-items-center rounded-lg tone-{{ tool.tone }}"><i data-lucide="{{ tool.icon }}" class="h-3.5 w-3.5"></i></span>
+      <p class="text-[13px] font-extrabold text-ink">Result</p>
+    </div>
+    <span class="badge badge-neutral">Demo preview</span>
+  </div>
+
+  <div data-result-empty class="flex flex-col items-center justify-center px-6 py-20 text-center">
+    <span class="grid h-14 w-14 place-items-center rounded-2xl tone-{{ tool.tone }}"><i data-lucide="{{ tool.icon }}" class="h-6 w-6"></i></span>
+    <p class="mt-4 text-[13px] font-extrabold text-ink">A little room to think.</p>
+    <p class="mt-1 max-w-xs text-[11px] leading-5 text-slate">Your result will appear here — clear, calm and ready to use.</p>
+  </div>
+
+  <div data-result-loading class="hidden flex-col items-center justify-center px-6 py-20 text-center">
+    <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-lavender-100 border-t-lavender-500"></span>
+    <p class="mt-4 text-[12px] font-bold text-ink">Reading between the lines…</p>
+    <div class="mt-4 w-full max-w-xs space-y-2">
+      <div class="h-2.5 w-full animate-pulse rounded-full bg-lavender-50"></div>
+      <div class="h-2.5 w-11/12 animate-pulse rounded-full bg-lavender-50"></div>
+      <div class="h-2.5 w-4/5 animate-pulse rounded-full bg-lavender-50"></div>
+      <div class="h-2.5 w-10/12 animate-pulse rounded-full bg-lavender-50"></div>
+    </div>
+  </div>
+
+  <div data-result-content class="hidden">
+    <div class="flex items-center justify-between gap-2 pt-4">
+      <div class="flex items-center gap-2">
+        <span class="badge badge-mint"><i data-lucide="check" class="h-2.5 w-2.5"></i>
+          {% if tool.slug == 'grammar-checker' %}Polished{% elif tool.slug == 'ai-paraphraser' %}2 versions{% else %}Summary ready{% endif %}
+        </span>
+        <span class="text-[9px] font-semibold text-slate/55">{{ tool.demo_meta }}</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <button type="button" class="icon-btn-sm" data-copy="#result-text" aria-label="Copy result"><i data-lucide="copy" class="h-3.5 w-3.5"></i></button>
+        <button type="button" class="icon-btn-sm" data-demo-toast="Downloads arrive with the live Gemini integration." aria-label="Download result"><i data-lucide="download" class="h-3.5 w-3.5"></i></button>
+      </div>
+    </div>
+
+    <div class="mt-4 rounded-2xl border border-line bg-canvas/60 p-4">
+      <p id="result-text" class="whitespace-pre-line text-[12.5px] leading-6.5 text-ink" style="line-height: 1.7;">{{ tool.demo_result }}</p>
+    </div>
+
+    {% if tool.slug == 'grammar-checker' %}
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        <span class="rounded-md bg-emerald-50 px-1.5 py-1 text-[8.5px] font-bold text-emerald-700">3 grammar fixes</span>
+        <span class="rounded-md bg-sky-50 px-1.5 py-1 text-[8.5px] font-bold text-sky-700">1 punctuation fix</span>
+        <span class="rounded-md bg-lavender-50 px-1.5 py-1 text-[8.5px] font-bold text-lavender-700">2 phrasing ideas</span>
+      </div>
+    {% elif tool.slug == 'ai-summarizer' %}
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        <span class="rounded-md bg-sky-50 px-1.5 py-1 text-[8.5px] font-bold text-sky-700">179 words → 86</span>
+        <span class="rounded-md bg-lavender-50 px-1.5 py-1 text-[8.5px] font-bold text-lavender-700">Short summary</span>
+        <span class="rounded-md bg-emerald-50 px-1.5 py-1 text-[8.5px] font-bold text-emerald-700">Meaning preserved</span>
+      </div>
+    {% else %}
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        <span class="rounded-md bg-lavender-50 px-1.5 py-1 text-[8.5px] font-bold text-lavender-700">Version A · Warm</span>
+        <span class="rounded-md bg-sky-50 px-1.5 py-1 text-[8.5px] font-bold text-sky-700">Version B · Polished</span>
+      </div>
+    {% endif %}
+
+    <div class="mt-4 flex items-center gap-2">
+      <a href="{% url 'chatbot:index' %}" class="btn btn-soft btn-sm flex-1">Refine with chatbot</a>
+      <button type="button" class="btn btn-outline btn-sm" data-demo-toast="Saved to History — this sample is already there.">Save</button>
+    </div>
+  </div>
+</section>

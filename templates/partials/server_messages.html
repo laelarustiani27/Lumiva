@@ -1,0 +1,9 @@
+{% if messages %}
+<script>
+  window.LUMIVA_SERVER_MESSAGES = [
+    {% for message in messages %}
+      { "level": "{{ message.tags|default:'info'|escapejs }}", "text": "{{ message|escapejs }}" }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ];
+</script>
+{% endif %}

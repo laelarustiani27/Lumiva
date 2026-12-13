@@ -1,0 +1,112 @@
+{# Translator workspace #}
+<section class="workspace-panel">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="eyebrow"><i data-lucide="languages" class="h-3.5 w-3.5"></i> Translate</p>
+      <h2 class="mt-1.5 text-[17px] font-extrabold tracking-[-0.035em] text-ink">Write something lovely.</h2>
+      <p class="mt-1 text-[11px] font-medium text-slate">Keep the meaning, change the language.</p>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm text-[10px]" data-demo-toast="Sample text loaded below — try translating it.">Use sample</button>
+  </div>
+
+  <div class="mt-5 grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+    <div class="field">
+      <label class="field-label text-[11px]" for="source-language">From</label>
+      <select id="source-language" class="select h-10 text-[12px]" data-source-language>
+        <option selected>Indonesian</option>
+        <option>English</option>
+        <option>Japanese</option>
+        <option>Korean</option>
+        <option>Arabic</option>
+        <option>Spanish</option>
+        <option>French</option>
+      </select>
+    </div>
+    <button type="button" class="mb-0.5 grid h-10 w-10 place-items-center rounded-xl border border-line bg-white text-slate transition hover:border-lavender-200 hover:text-lavender-600" data-swap-selects aria-label="Swap languages">
+      <i data-lucide="arrow-left-right" class="h-4 w-4"></i>
+    </button>
+    <div class="field">
+      <label class="field-label text-[11px]" for="target-language">To</label>
+      <select id="target-language" class="select h-10 text-[12px]" data-target-language>
+        <option selected>English</option>
+        <option>Indonesian</option>
+        <option>Japanese</option>
+        <option>Korean</option>
+        <option>Arabic</option>
+        <option>Spanish</option>
+        <option>French</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <div class="field-label mb-2">
+      <label for="translate-input">Your text</label>
+      <span class="text-[10px] font-semibold text-slate/60"><span data-char-count>0</span> / 5,000</span>
+    </div>
+    <textarea id="translate-input" class="textarea min-h-[208px]" data-char-input data-char-target="[data-char-count]" placeholder="Type or paste the text you want to translate…" maxlength="5000">Lumiva membantu kreator mengubah ide kecil menjadi karya yang siap dibagikan. Satu ruang kerja yang tenang, sepuluh alat yang dipikirkan dengan baik, dan sedikit keajaiban AI — supaya kamu bisa berhenti berpindah tab dan mulai membuat hal-hal baik.</textarea>
+  </div>
+
+  <div class="mt-4">
+    <p class="field-label mb-2">Tone</p>
+    <div class="flex flex-wrap gap-1.5" data-option-group="single">
+      <button type="button" class="chip is-active py-1.5 text-[10.5px]" data-option-chip>Natural</button>
+      <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Formal</button>
+      <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Casual</button>
+      <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Poetic</button>
+    </div>
+  </div>
+
+  <div class="mt-6 flex items-center justify-between gap-3 border-t border-line/70 pt-4">
+    <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/60 sm:flex"><i data-lucide="lock" class="h-3 w-3"></i> Private by default</p>
+    <button type="button" class="btn btn-primary w-full justify-between sm:w-auto" data-generate data-loading-label="Translating…" data-success="Translation preview ready — Gemini will handle the real thing soon.">
+      <span>Translate</span>
+      <i data-lucide="arrow-right" class="h-4 w-4"></i>
+    </button>
+  </div>
+</section>
+
+<section class="workspace-panel relative xl:sticky xl:top-[92px] xl:self-start" data-result>
+  <div class="flex items-center justify-between gap-3 border-b border-line/70 pb-3.5">
+    <div class="flex items-center gap-2">
+      <span class="grid h-7 w-7 place-items-center rounded-lg bg-lavender-50 text-lavender-600"><i data-lucide="arrow-left-right" class="h-3.5 w-3.5"></i></span>
+      <p class="text-[13px] font-extrabold text-ink">Translation</p>
+    </div>
+    <span class="badge badge-neutral">Demo preview</span>
+  </div>
+
+  <div data-result-empty class="flex flex-col items-center justify-center px-6 py-20 text-center">
+    <span class="grid h-14 w-14 place-items-center rounded-2xl tone-lavender"><i data-lucide="languages" class="h-6 w-6"></i></span>
+    <p class="mt-4 text-[13px] font-extrabold text-ink">Both languages, one calm place.</p>
+    <p class="mt-1 max-w-xs text-[11px] leading-5 text-slate">Your translation will appear here, with the tone and meaning kept intact.</p>
+  </div>
+
+  <div data-result-loading class="hidden flex-col items-center justify-center px-6 py-20 text-center">
+    <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-lavender-100 border-t-lavender-500"></span>
+    <p class="mt-4 text-[12px] font-bold text-ink">Finding the right words…</p>
+    <div class="mt-4 w-full max-w-xs space-y-2">
+      <div class="h-2.5 w-full animate-pulse rounded-full bg-lavender-50"></div>
+      <div class="h-2.5 w-11/12 animate-pulse rounded-full bg-lavender-50"></div>
+      <div class="h-2.5 w-4/5 animate-pulse rounded-full bg-lavender-50"></div>
+    </div>
+  </div>
+
+  <div data-result-content class="hidden">
+    <div class="flex items-center justify-between gap-2 pt-4">
+      <span class="badge badge-lavender"><i data-lucide="sparkles" class="h-2.5 w-2.5"></i> {{ tool.target_language }}</span>
+      <div class="flex items-center gap-1">
+        <button type="button" class="icon-btn-sm" data-copy="#result-text" aria-label="Copy translation"><i data-lucide="copy" class="h-3.5 w-3.5"></i></button>
+        <button type="button" class="icon-btn-sm" data-demo-toast="Downloads arrive with the live Gemini integration." aria-label="Download translation"><i data-lucide="download" class="h-3.5 w-3.5"></i></button>
+      </div>
+    </div>
+    <p id="result-text" class="mt-4 whitespace-pre-line text-[13.5px] leading-7 text-ink">{{ tool.demo_result }}</p>
+    <div class="mt-6 flex items-center gap-2 rounded-xl border border-line bg-canvas/80 px-3 py-2.5 text-[9.5px] font-semibold text-slate">
+      <i data-lucide="info" class="h-3.5 w-3.5 text-sky-500"></i>
+      {{ tool.demo_meta }}
+    </div>
+    <div class="mt-4 flex items-center gap-2">
+      <a href="{% url 'chatbot:index' %}" class="btn btn-soft btn-sm flex-1">Refine with chatbot</a>
+      <button type="button" class="btn btn-outline btn-sm" data-demo-toast="Saved to History — this sample is already there.">Save to history</button>
+    </div>
+  </div>
+</section>

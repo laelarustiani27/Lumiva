@@ -1,0 +1,143 @@
+{# Audio-to-Text / Image-to-Text workspace #}
+<section class="workspace-panel">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="eyebrow"><i data-lucide="{{ tool.icon }}" class="h-3.5 w-3.5"></i> {{ tool.category_label }}</p>
+      <h2 class="mt-1.5 text-[17px] font-extrabold tracking-[-0.035em] text-ink">
+        {% if tool.slug == 'audio-to-text' %}Drop in a recording.{% else %}Show us what's inside.{% endif %}
+      </h2>
+      <p class="mt-1 text-[11px] font-medium text-slate">
+        {% if tool.slug == 'audio-to-text' %}Lectures, interviews, voice notes — we'll catch every word.{% else %}Screenshots, slides, handwritten notes — we'll turn them into text.{% endif %}
+      </p>
+    </div>
+    <span class="badge badge-neutral shrink-0">Up to {% if tool.slug == 'audio-to-text' %}100 MB{% else %}20 MB{% endif %}</span>
+  </div>
+
+  <div class="mt-5 dropzone" data-dropzone role="button" tabindex="0" aria-label="{{ tool.upload_title }}">
+    <input type="file" class="hidden" accept="{{ tool.accept }}" data-upload-input>
+    <div data-upload-empty class="flex w-full flex-col items-center">
+      <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white shadow-sm" style="color:#8b7cf6;">
+        <i data-lucide="{{ tool.icon }}" class="h-5 w-5"></i>
+      </span>
+      <p class="mt-3 text-[12.5px] font-extrabold text-ink">{{ tool.upload_title }}</p>
+      <p class="mt-1 text-[10.5px] font-medium text-slate">{{ tool.upload_hint }}</p>
+      <span class="btn btn-outline btn-sm mt-3 bg-white">
+        <i data-lucide="folder-open" class="h-3.5 w-3.5"></i>
+        Browse files
+      </span>
+      <p class="mt-2 text-[9px] font-medium text-slate/50">or drag and drop it here</p>
+    </div>
+    <div data-upload-file class="hidden w-full items-center gap-3 rounded-xl border border-lavender-100 bg-white p-3 text-left">
+      <span class="icon-tile-sm tone-{{ tool.tone }}"><i data-lucide="{{ tool.icon }}" class="h-4 w-4"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-[11px] font-bold text-ink" data-upload-name>file-name</p>
+        <p class="mt-0.5 text-[9px] font-medium text-slate" data-upload-meta>File type · size</p>
+      </div>
+      <button type="button" class="icon-btn-sm" data-remove-file aria-label="Remove file"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>
+    </div>
+  </div>
+
+  {% if tool.slug == 'audio-to-text' %}
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      <div class="field">
+        <label class="field-label text-[11px]" for="audio-language">Language</label>
+        <select id="audio-language" class="select h-10 text-[12px]">
+          <option>Auto-detect</option>
+          <option>English</option>
+          <option>Indonesian</option>
+          <option>Japanese</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label text-[11px]" for="speakers">Speakers</label>
+        <select id="speakers" class="select h-10 text-[12px]">
+          <option>Single speaker</option>
+          <option>Detect speakers</option>
+          <option>Two speakers</option>
+        </select>
+      </div>
+    </div>
+    <label class="mt-3 flex cursor-pointer items-center justify-between rounded-xl border border-line bg-canvas/70 px-3 py-2.5">
+      <span class="flex items-center gap-2 text-[10.5px] font-semibold text-slate"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-slate/60"></i> Add timestamps</span>
+      <span class="switch"><input type="checkbox" checked><span class="switch-track"></span></span>
+    </label>
+  {% else %}
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      <div class="field">
+        <label class="field-label text-[11px]" for="output-format">Output format</label>
+        <select id="output-format" class="select h-10 text-[12px]">
+          <option>Structured text</option>
+          <option>Plain text</option>
+          <option>Markdown</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label text-[11px]" for="detail-level">Detail level</label>
+        <select id="detail-level" class="select h-10 text-[12px]">
+          <option>Describe everything</option>
+          <option>Just the text</option>
+          <option>Short summary</option>
+        </select>
+      </div>
+    </div>
+    <label class="mt-3 flex cursor-pointer items-center justify-between rounded-xl border border-line bg-canvas/70 px-3 py-2.5">
+      <span class="flex items-center gap-2 text-[10.5px] font-semibold text-slate"><i data-lucide="scan-line" class="h-3.5 w-3.5 text-slate/60"></i> Preserve layout as much as possible</span>
+      <span class="switch"><input type="checkbox" checked><span class="switch-track"></span></span>
+    </label>
+  {% endif %}
+
+  <div class="mt-6 flex items-center justify-between gap-3 border-t border-line/70 pt-4">
+    <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/60 sm:flex"><i data-lucide="lock" class="h-3 w-3"></i> Files are private</p>
+    <button type="button" class="btn btn-primary w-full justify-between sm:w-auto" data-generate data-loading-label="Reading…" data-success="Demo result ready. Your file never left this browser preview.">
+      <span>{{ tool.cta }}</span>
+      <i data-lucide="arrow-right" class="h-4 w-4"></i>
+    </button>
+  </div>
+</section>
+
+<section class="workspace-panel relative xl:sticky xl:top-[92px] xl:self-start" data-result>
+  <div class="flex items-center justify-between gap-3 border-b border-line/70 pb-3.5">
+    <div class="flex items-center gap-2">
+      <span class="grid h-7 w-7 place-items-center rounded-lg tone-{{ tool.tone }}"><i data-lucide="file-text" class="h-3.5 w-3.5"></i></span>
+      <p class="text-[13px] font-extrabold text-ink">Result</p>
+    </div>
+    <span class="badge badge-neutral">Demo preview</span>
+  </div>
+
+  <div data-result-empty class="flex flex-col items-center justify-center px-6 py-20 text-center">
+    <span class="grid h-14 w-14 place-items-center rounded-2xl tone-{{ tool.tone }}"><i data-lucide="{{ tool.icon }}" class="h-6 w-6"></i></span>
+    <p class="mt-4 text-[13px] font-extrabold text-ink">A clean page awaits.</p>
+    <p class="mt-1 max-w-xs text-[11px] leading-5 text-slate">Upload a file and your result will land right here — clear, copyable and saved to history.</p>
+  </div>
+
+  <div data-result-loading class="hidden flex-col items-center justify-center px-6 py-20 text-center">
+    <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-lavender-100 border-t-lavender-500"></span>
+    <p class="mt-4 text-[12px] font-bold text-ink">Listening closely…</p>
+    <div class="mt-4 w-full max-w-xs space-y-2">
+      <div class="h-2.5 w-full animate-pulse rounded-full bg-lavender-50"></div>
+      <div class="h-2.5 w-10/12 animate-pulse rounded-full bg-lavender-50"></div>
+      <div class="h-2.5 w-11/12 animate-pulse rounded-full bg-lavender-50"></div>
+      <div class="h-2.5 w-3/4 animate-pulse rounded-full bg-lavender-50"></div>
+    </div>
+  </div>
+
+  <div data-result-content class="hidden">
+    <div class="flex items-center justify-between gap-2 pt-4">
+      <div class="flex items-center gap-2">
+        <span class="badge badge-mint"><i data-lucide="check" class="h-2.5 w-2.5"></i> Complete</span>
+        <span class="text-[9.5px] font-semibold text-slate/60">{{ tool.demo_meta }}</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <button type="button" class="icon-btn-sm" data-copy="#result-text" aria-label="Copy result"><i data-lucide="copy" class="h-3.5 w-3.5"></i></button>
+        <button type="button" class="icon-btn-sm" data-demo-toast="Downloads arrive with the live Gemini integration." aria-label="Download result"><i data-lucide="download" class="h-3.5 w-3.5"></i></button>
+      </div>
+    </div>
+    <div class="mt-4 rounded-2xl border border-line bg-canvas/60 p-4">
+      <p id="result-text" class="whitespace-pre-line text-[12.5px] leading-6 text-ink">{{ tool.demo_result }}</p>
+    </div>
+    <div class="mt-4 flex items-center gap-2">
+      <a href="{% url 'chatbot:index' %}" class="btn btn-soft btn-sm flex-1">Ask follow-up questions</a>
+      <button type="button" class="btn btn-outline btn-sm" data-demo-toast="Saved to History — this sample is already there.">Save to history</button>
+    </div>
+  </div>
+</section>

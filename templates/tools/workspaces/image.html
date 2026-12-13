@@ -1,0 +1,167 @@
+{% load static %}
+{# Text to Image workspace #}
+<section class="workspace-panel">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="eyebrow"><i data-lucide="image-plus" class="h-3.5 w-3.5"></i> Media</p>
+      <h2 class="mt-1.5 text-[17px] font-extrabold tracking-[-0.035em] text-ink">Describe it. See it bloom.</h2>
+      <p class="mt-1 text-[11px] font-medium text-slate">A sentence or two is plenty. The dreamier, the better.</p>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm text-[10px]" data-demo-toast="A dreamy sample prompt is already waiting in the box.">Surprise me</button>
+  </div>
+
+  <div class="mt-5">
+    <div class="field-label mb-2">
+      <label for="image-prompt">Your prompt</label>
+      <span class="text-[10px] font-semibold text-slate/60"><span data-char-count>0</span> / 1,000</span>
+    </div>
+    <textarea id="image-prompt" class="textarea min-h-[132px]" data-char-input data-char-target="[data-char-count]" maxlength="1000">A dreamy pastel island floating above soft clouds, tiny glass spheres, a winding river of morning light, lavender and sky-blue palette, minimal 3D illustration, calm and premium.</textarea>
+  </div>
+
+  <div class="mt-4">
+    <p class="field-label mb-2">Style</p>
+    <div class="flex flex-wrap gap-1.5" data-option-group="single">
+      <button type="button" class="chip is-active py-1.5 text-[10.5px]" data-option-chip><i data-lucide="sparkles" class="h-3 w-3"></i> Dreamy</button>
+      <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Minimal</button>
+      <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Cinematic</button>
+      <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>3D render</button>
+      <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Editorial</button>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <p class="field-label mb-2">Aspect ratio</p>
+    <div class="grid grid-cols-3 gap-2" data-option-group="single">
+      <button type="button" class="flex flex-col items-center gap-1.5 rounded-xl border border-lavender-200 bg-lavender-25 py-2.5 transition hover:border-lavender-300" data-option-chip>
+        <span class="h-6 w-6 rounded-[5px] border-[1.5px] border-lavender-400"></span>
+        <span class="text-[9px] font-bold text-lavender-700">1:1</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-1.5 rounded-xl border border-line bg-white py-2.5 transition hover:border-lavender-200" data-option-chip>
+        <span class="h-7 w-[22px] rounded-[4px] border-[1.5px] border-slate/30"></span>
+        <span class="text-[9px] font-bold text-slate">4:5</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-1.5 rounded-xl border border-line bg-white py-2.5 transition hover:border-lavender-200" data-option-chip>
+        <span class="h-[18px] w-8 rounded-[4px] border-[1.5px] border-slate/30"></span>
+        <span class="text-[9px] font-bold text-slate">16:9</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    <div class="field">
+      <label class="field-label text-[11px]" for="image-count">Images</label>
+      <select id="image-count" class="select h-10 text-[12px]">
+        <option>4 images</option>
+        <option>2 images</option>
+        <option>1 image</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label text-[11px]" for="image-quality">Quality</label>
+      <select id="image-quality" class="select h-10 text-[12px]">
+        <option>Balanced</option>
+        <option>Fast preview</option>
+        <option>High detail</option>
+      </select>
+    </div>
+  </div>
+
+  <details class="group mt-3 rounded-xl border border-line bg-canvas/60">
+    <summary class="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-[10.5px] font-bold text-slate select-none">
+      <span class="flex items-center gap-2"><i data-lucide="sliders-horizontal" class="h-3.5 w-3.5 text-slate/60"></i> More options</span>
+      <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-slate/50 transition group-open:rotate-180"></i>
+    </summary>
+    <div class="grid gap-3 border-t border-line/70 p-3 sm:grid-cols-2">
+      <div class="field">
+        <label class="field-label text-[10.5px]" for="negative-prompt">Negative prompt</label>
+        <input type="text" id="negative-prompt" class="input h-9 text-[11px]" placeholder="blurry, harsh light, text">
+      </div>
+      <div class="field">
+        <label class="field-label text-[10.5px]" for="seed">Seed</label>
+        <input type="text" id="seed" class="input h-9 text-[11px]" placeholder="Random" value="7241">
+      </div>
+    </div>
+  </details>
+
+  <div class="mt-6 flex items-center justify-between gap-3 border-t border-line/70 pt-4">
+    <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/60 sm:flex"><i data-lucide="sparkles" class="h-3 w-3"></i> 4 variations per prompt</p>
+    <button type="button" class="btn btn-primary w-full justify-between sm:w-auto" data-generate data-loading-label="Painting…" data-success="Four dreamy variations are ready below.">
+      <span>{{ tool.cta }}</span>
+      <i data-lucide="arrow-right" class="h-4 w-4"></i>
+    </button>
+  </div>
+</section>
+
+<section class="workspace-panel relative xl:sticky xl:top-[92px] xl:self-start" data-result>
+  <div class="flex items-center justify-between gap-3 border-b border-line/70 pb-3.5">
+    <div class="flex items-center gap-2">
+      <span class="grid h-7 w-7 place-items-center rounded-lg tone-rose"><i data-lucide="image-plus" class="h-3.5 w-3.5"></i></span>
+      <p class="text-[13px] font-extrabold text-ink">Your canvas</p>
+    </div>
+    <span class="badge badge-neutral">Demo preview</span>
+  </div>
+
+  <div data-result-empty class="flex flex-col items-center justify-center px-6 py-20 text-center">
+    <span class="grid h-14 w-14 place-items-center rounded-2xl tone-rose"><i data-lucide="wand-sparkles" class="h-6 w-6"></i></span>
+    <p class="mt-4 text-[13px] font-extrabold text-ink">Paint with a sentence.</p>
+    <p class="mt-1 max-w-xs text-[11px] leading-5 text-slate">Four little worlds will bloom here once you hit generate.</p>
+  </div>
+
+  <div data-result-loading class="hidden flex-col items-center justify-center px-6 py-20 text-center">
+    <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-rose-100 border-t-rose-400"></span>
+    <p class="mt-4 text-[12px] font-bold text-ink">Mixing lavender and morning light…</p>
+    <div class="mt-5 grid w-full max-w-[280px] grid-cols-2 gap-2">
+      <div class="aspect-square animate-pulse rounded-xl bg-lavender-50"></div>
+      <div class="aspect-square animate-pulse rounded-xl bg-sky-50"></div>
+      <div class="aspect-square animate-pulse rounded-xl bg-rose-50"></div>
+      <div class="aspect-square animate-pulse rounded-xl bg-emerald-50"></div>
+    </div>
+  </div>
+
+  <div data-result-content class="hidden">
+    <div class="flex items-center justify-between gap-2 pt-4">
+      <div class="flex items-center gap-2">
+        <span class="badge badge-mint"><i data-lucide="check" class="h-2.5 w-2.5"></i> 4 variations</span>
+        <span class="text-[9px] font-semibold text-slate/55">{{ tool.demo_result }}</span>
+      </div>
+      <button type="button" class="icon-btn-sm" data-demo-toast="Downloads arrive with the live Gemini integration." aria-label="Download images"><i data-lucide="download" class="h-3.5 w-3.5"></i></button>
+    </div>
+
+    <div class="mt-4 grid grid-cols-2 gap-2.5">
+      <div class="group relative aspect-square overflow-hidden rounded-xl border border-white/70" style="background: linear-gradient(155deg, #E7DFFF 0%, #C9BDFB 45%, #A9D8FA 100%);">
+        <span class="absolute left-3 top-4 h-8 w-20 rounded-full bg-white/55 blur-lg"></span>
+        <span class="absolute bottom-5 right-3 h-6 w-14 rounded-full bg-white/50 blur-md"></span>
+        <img src="{% static 'images/bloom.svg' %}" alt="" class="absolute left-1/2 top-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 transition duration-500 group-hover:scale-105">
+        <span class="absolute bottom-2 left-2 rounded-md bg-white/70 px-1.5 py-0.5 text-[7px] font-bold text-slate backdrop-blur">dreamy · 1:1</span>
+        <button type="button" class="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-white/80 text-slate opacity-0 backdrop-blur transition group-hover:opacity-100" data-demo-toast="Image download is disabled in this UI preview."><i data-lucide="download" class="h-3 w-3"></i></button>
+      </div>
+      <div class="group relative aspect-square overflow-hidden rounded-xl border border-white/70" style="background: radial-gradient(circle at 70% 25%, #FFF3D9 0%, #FFD7C8 35%, #D9C6FF 100%);">
+        <span class="absolute -bottom-6 -left-3 h-24 w-32 rounded-[50%] bg-white/40 blur-md"></span>
+        <span class="absolute -bottom-8 right-0 h-20 w-28 rounded-[50%] bg-[#B9AAFB]/50"></span>
+        <span class="absolute left-1/2 top-[34%] h-10 w-10 -translate-x-1/2 rounded-full bg-white/70 blur-md"></span>
+        <img src="{% static 'images/bloom.svg' %}" alt="" class="absolute left-[58%] top-[40%] h-16 w-16 opacity-70 transition duration-500 group-hover:scale-105">
+        <span class="absolute bottom-2 left-2 rounded-md bg-white/70 px-1.5 py-0.5 text-[7px] font-bold text-slate backdrop-blur">sunset · 1:1</span>
+        <button type="button" class="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-white/80 text-slate opacity-0 backdrop-blur transition group-hover:opacity-100" data-demo-toast="Image download is disabled in this UI preview."><i data-lucide="download" class="h-3 w-3"></i></button>
+      </div>
+      <div class="group relative aspect-square overflow-hidden rounded-xl border border-white/70" style="background: linear-gradient(145deg, #DDF4FF 0%, #C5EAFF 45%, #D8FFF4 100%);">
+        <span class="absolute left-2 top-2 h-14 w-14 rounded-full bg-white/70 blur-md"></span>
+        <span class="absolute bottom-3 left-4 h-10 w-10 rounded-full border border-white/60"></span>
+        <img src="{% static 'images/bloom.svg' %}" alt="" class="absolute bottom-[-12%] right-[-8%] h-[68%] w-[68%] opacity-90 transition duration-500 group-hover:scale-105">
+        <span class="absolute bottom-2 left-2 rounded-md bg-white/70 px-1.5 py-0.5 text-[7px] font-bold text-slate backdrop-blur">cool · 1:1</span>
+        <button type="button" class="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-white/80 text-slate opacity-0 backdrop-blur transition group-hover:opacity-100" data-demo-toast="Image download is disabled in this UI preview."><i data-lucide="download" class="h-3 w-3"></i></button>
+      </div>
+      <div class="group relative aspect-square overflow-hidden rounded-xl border border-white/70" style="background: linear-gradient(150deg, #F4EEFF 0%, #EADFFF 42%, #FFE4EE 100%);">
+        <span class="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/60 bg-white/20 backdrop-blur-sm"></span>
+        <span class="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-white/80 to-white/10 blur-[2px]"></span>
+        <span class="absolute bottom-2 left-2 rounded-md bg-white/70 px-1.5 py-0.5 text-[7px] font-bold text-slate backdrop-blur">glass · 1:1</span>
+        <button type="button" class="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-white/80 text-slate opacity-0 backdrop-blur transition group-hover:opacity-100" data-demo-toast="Image download is disabled in this UI preview."><i data-lucide="download" class="h-3 w-3"></i></button>
+      </div>
+    </div>
+
+    <p id="image-prompt-text" class="mt-3 line-clamp-2 rounded-lg bg-canvas/70 px-2.5 py-2 text-[9px] font-medium leading-4 text-slate">A dreamy pastel island floating above soft clouds, tiny glass spheres, a winding river of morning light, lavender and sky-blue palette, minimal 3D illustration.</p>
+    <div class="mt-3 flex items-center gap-2">
+      <button type="button" class="btn btn-soft btn-sm flex-1" data-generate data-loading-label="Painting…" data-success="A fresh set of variations, just for you."><i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i> Regenerate</button>
+      <button type="button" class="btn btn-outline btn-sm" data-copy="#image-prompt-text"><i data-lucide="copy" class="h-3.5 w-3.5"></i> Copy prompt</button>
+    </div>
+  </div>
+</section>

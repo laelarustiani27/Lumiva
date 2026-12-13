@@ -1,0 +1,131 @@
+{# Text to Audio workspace #}
+<section class="workspace-panel">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="eyebrow"><i data-lucide="audio-lines" class="h-3.5 w-3.5"></i> Audio</p>
+      <h2 class="mt-1.5 text-[17px] font-extrabold tracking-[-0.035em] text-ink">Give your words a voice.</h2>
+      <p class="mt-1 text-[11px] font-medium text-slate">Paste a script and let it read itself to you.</p>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm text-[10px]" data-demo-toast="A sample script is already in the editor.">Use sample</button>
+  </div>
+
+  <div class="mt-5">
+    <div class="field-label mb-2">
+      <label for="tts-input">Your script</label>
+      <span class="text-[10px] font-semibold text-slate/60"><span data-char-count>0</span> / 3,000</span>
+    </div>
+    <textarea id="tts-input" class="textarea min-h-[160px]" data-char-input data-char-target="[data-char-count]" maxlength="3000">Welcome to Lumiva — your all-in-one creative workspace. Ten thoughtful AI tools, one calm place to think, and just enough magic to turn a small idea into something worth sharing. Let's make something good today.</textarea>
+  </div>
+
+  <div class="mt-4">
+    <p class="field-label mb-2">Choose a voice</p>
+    <div class="grid gap-2 sm:grid-cols-3" data-option-group="single">
+      <button type="button" class="flex items-center gap-2.5 rounded-xl border border-lavender-200 bg-lavender-25 p-2.5 text-left transition hover:border-lavender-300" data-option-chip>
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-lavender-400 to-lavender-600 text-[10px] font-extrabold text-white">A</span>
+        <span class="min-w-0">
+          <span class="block text-[10.5px] font-bold text-ink">Aria</span>
+          <span class="block text-[8.5px] font-medium text-slate">Warm · calm</span>
+        </span>
+        <i data-lucide="play" class="ml-auto h-3 w-3 shrink-0 text-lavender-500"></i>
+      </button>
+      <button type="button" class="flex items-center gap-2.5 rounded-xl border border-line bg-white p-2.5 text-left transition hover:border-lavender-200" data-option-chip>
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-sky-600 text-[10px] font-extrabold text-white">N</span>
+        <span class="min-w-0">
+          <span class="block text-[10.5px] font-bold text-ink">Nova</span>
+          <span class="block text-[8.5px] font-medium text-slate">Bright · clear</span>
+        </span>
+        <i data-lucide="play" class="ml-auto h-3 w-3 shrink-0 text-slate/40"></i>
+      </button>
+      <button type="button" class="flex items-center gap-2.5 rounded-xl border border-line bg-white p-2.5 text-left transition hover:border-lavender-200" data-option-chip>
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-[10px] font-extrabold text-white">K</span>
+        <span class="min-w-0">
+          <span class="block text-[10.5px] font-bold text-ink">Kai</span>
+          <span class="block text-[8.5px] font-medium text-slate">Deep · steady</span>
+        </span>
+        <i data-lucide="play" class="ml-auto h-3 w-3 shrink-0 text-slate/40"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+    <div class="field">
+      <label class="field-label text-[11px]" for="emotion">Emotion</label>
+      <select id="emotion" class="select h-10 text-[12px]">
+        <option>Friendly</option>
+        <option>Neutral</option>
+        <option>Excited</option>
+        <option>Calm</option>
+      </select>
+    </div>
+    <div class="field">
+      <div class="field-label text-[11px]">
+        <label for="speed">Speed</label>
+        <span class="text-[10px] font-semibold text-slate/60" data-range-value>1.0×</span>
+      </div>
+      <input type="range" id="speed" min="0.5" max="2" value="1" step="0.1" class="range-lv mt-4" data-range data-suffix="×" data-range-target="[data-range-value]">
+    </div>
+  </div>
+
+  <div class="mt-6 flex items-center justify-between gap-3 border-t border-line/70 pt-4">
+    <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/60 sm:flex"><i data-lucide="volume-2" class="h-3 w-3"></i> Natural-sounding audio</p>
+    <button type="button" class="btn btn-primary w-full justify-between sm:w-auto" data-generate data-loading-label="Recording…" data-success="Demo audio generated. Press play to preview it.">
+      <span>{{ tool.cta }}</span>
+      <i data-lucide="arrow-right" class="h-4 w-4"></i>
+    </button>
+  </div>
+</section>
+
+<section class="workspace-panel relative xl:sticky xl:top-[92px] xl:self-start" data-result>
+  <div class="flex items-center justify-between gap-3 border-b border-line/70 pb-3.5">
+    <div class="flex items-center gap-2">
+      <span class="grid h-7 w-7 place-items-center rounded-lg tone-mint"><i data-lucide="audio-lines" class="h-3.5 w-3.5"></i></span>
+      <p class="text-[13px] font-extrabold text-ink">Audio preview</p>
+    </div>
+    <span class="badge badge-neutral">Demo preview</span>
+  </div>
+
+  <div data-result-empty class="flex flex-col items-center justify-center px-6 py-20 text-center">
+    <span class="grid h-14 w-14 place-items-center rounded-2xl tone-mint"><i data-lucide="audio-lines" class="h-6 w-6"></i></span>
+    <p class="mt-4 text-[13px] font-extrabold text-ink">A voice for your words.</p>
+    <p class="mt-1 max-w-xs text-[11px] leading-5 text-slate">Your generated audio will appear here, ready to play and download.</p>
+  </div>
+
+  <div data-result-loading class="hidden flex-col items-center justify-center px-6 py-20 text-center">
+    <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-emerald-100 border-t-emerald-400"></span>
+    <p class="mt-4 text-[12px] font-bold text-ink">Giving your words a voice…</p>
+    <div class="mt-5 flex h-10 items-center gap-1 text-emerald-300">
+      <span class="h-2 w-1 animate-pulse rounded-full bg-current"></span><span class="h-5 w-1 animate-pulse rounded-full bg-current"></span><span class="h-3 w-1 animate-pulse rounded-full bg-current"></span><span class="h-8 w-1 animate-pulse rounded-full bg-current"></span><span class="h-4 w-1 animate-pulse rounded-full bg-current"></span><span class="h-6 w-1 animate-pulse rounded-full bg-current"></span><span class="h-2 w-1 animate-pulse rounded-full bg-current"></span>
+    </div>
+  </div>
+
+  <div data-result-content class="hidden">
+    <div class="mt-4 overflow-hidden rounded-2xl border border-line" style="background: linear-gradient(135deg, #F4F0FF 0%, #EDF7FF 60%, #E9FBF5 100%);">
+      <div class="flex items-center justify-between border-b border-white/70 px-4 py-3">
+        <span class="badge bg-white/80 text-slate"><i data-lucide="sparkles" class="h-2.5 w-2.5 text-lavender-500"></i> Aria · Friendly</span>
+        <button type="button" class="icon-btn-sm bg-white/70" data-demo-toast="More audio options arrive with the live integration." aria-label="Audio options"><i data-lucide="more-horizontal" class="h-3.5 w-3.5"></i></button>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center gap-3">
+          <button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-glow" data-audio-play aria-label="Play audio preview">
+            <i data-lucide="play" class="ml-0.5 h-4 w-4 fill-current"></i>
+          </button>
+          <div class="min-w-0 flex-1">
+            <div class="waveform h-8 gap-[3px] text-lavender-400">
+              <span class="h-2"></span><span class="h-4"></span><span class="h-3"></span><span class="h-6"></span><span class="h-2.5"></span><span class="h-7"></span><span class="h-4"></span><span class="h-2"></span><span class="h-5"></span><span class="h-3.5"></span><span class="h-6"></span><span class="h-2"></span><span class="h-4.5"></span><span class="h-3"></span><span class="h-5"></span><span class="h-2.5"></span><span class="h-4"></span><span class="h-3"></span><span class="h-6"></span><span class="h-2"></span>
+            </div>
+            <div class="mt-1 flex justify-between text-[8.5px] font-bold text-slate/60">
+              <span>0:00</span><span>0:48</span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 text-[10px] font-medium text-slate">{{ tool.demo_meta }}</p>
+      </div>
+    </div>
+    <div class="mt-4 grid gap-2 sm:grid-cols-2">
+      <button type="button" class="btn btn-soft btn-sm" data-demo-toast="Downloads arrive with the live Gemini integration."><i data-lucide="download" class="h-3.5 w-3.5"></i> Download audio</button>
+      <button type="button" class="btn btn-outline btn-sm" data-copy="#tts-script"><i data-lucide="copy" class="h-3.5 w-3.5"></i> Copy script</button>
+    </div>
+    <p id="tts-script" class="sr-only">Welcome to Lumiva — your all-in-one creative workspace. Ten thoughtful AI tools, one calm place to think, and just enough magic to turn a small idea into something worth sharing. Let's make something good today.</p>
+    <p class="mt-3 flex items-center gap-1.5 text-[9px] font-medium text-slate/55"><i data-lucide="info" class="h-3 w-3"></i> {{ tool.demo_result }} · sample output</p>
+  </div>
+</section>

@@ -1,0 +1,93 @@
+{% load static %}
+<aside id="app-sidebar" class="sidebar fixed inset-y-0 left-0 z-50 flex w-[278px] -translate-x-full flex-col transition-transform duration-300 ease-smooth lg:translate-x-0" aria-label="Workspace sidebar">
+  <div class="flex h-[76px] shrink-0 items-center justify-between px-5">
+    <a href="{% url 'dashboard:overview' %}" class="flex items-center gap-2.5" aria-label="Lumiva dashboard">
+      {% include "partials/logo.html" %}
+    </a>
+    <button type="button" class="icon-btn-sm lg:hidden" data-sidebar-close aria-label="Close sidebar">
+      <i data-lucide="x" class="h-4 w-4"></i>
+    </button>
+  </div>
+
+  <div class="shrink-0 px-4 pb-3">
+    <a href="{% url 'chatbot:index' %}" class="btn btn-primary w-full justify-between rounded-xl px-3.5 py-2.5 text-[12px]">
+      <span class="flex items-center gap-2">
+        <i data-lucide="square-pen" class="h-4 w-4"></i>
+        New chat
+      </span>
+      <span class="grid h-5 w-5 place-items-center rounded-md bg-white/20">
+        <i data-lucide="plus" class="h-3 w-3"></i>
+      </span>
+    </a>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-4 pb-3 pt-1" aria-label="Primary">
+    <p class="nav-label">Workspace</p>
+    <div class="space-y-0.5">
+      <a href="{% url 'dashboard:overview' %}" class="nav-item {% if active == 'overview' %}is-active{% endif %}">
+        <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+        <span>Overview</span>
+        {% if active == 'overview' %}<span class="ml-auto h-1.5 w-1.5 rounded-full bg-lavender-500"></span>{% endif %}
+      </a>
+      <a href="{% url 'chatbot:index' %}" class="nav-item {% if active == 'chatbot' %}is-active{% endif %}">
+        <span class="nav-icon"><i data-lucide="sparkles"></i></span>
+        <span>AI Chatbot</span>
+        <span class="ml-auto rounded-md bg-sky-100 px-1.5 py-0.5 text-[9px] font-extrabold text-sky-700">AI</span>
+      </a>
+      <a href="{% url 'tools:index' %}" class="nav-item {% if active == 'tools' %}is-active{% endif %}">
+        <span class="nav-icon"><i data-lucide="grid-2x2"></i></span>
+        <span>AI Tools</span>
+        <span class="ml-auto text-[10px] font-bold text-slate/50">10</span>
+      </a>
+      <a href="{% url 'history:index' %}" class="nav-item {% if active == 'history' %}is-active{% endif %}">
+        <span class="nav-icon"><i data-lucide="history"></i></span>
+        <span>History</span>
+      </a>
+    </div>
+
+    <p class="nav-label mt-6">Account</p>
+    <div class="space-y-0.5">
+      <a href="{% url 'profile' %}" class="nav-item {% if active == 'profile' %}is-active{% endif %}">
+        <span class="nav-icon"><i data-lucide="user-round"></i></span>
+        <span>My Profile</span>
+      </a>
+      <a href="{% url 'core:creator' %}" class="nav-item {% if active == 'creator' %}is-active{% endif %}">
+        <span class="nav-icon"><i data-lucide="badge-check"></i></span>
+        <span>About Creator</span>
+      </a>
+      <a href="{% url 'settings' %}" class="nav-item {% if active == 'settings' %}is-active{% endif %}">
+        <span class="nav-icon"><i data-lucide="settings"></i></span>
+        <span>Settings</span>
+      </a>
+      <a href="{% url 'accounts:logout' %}" class="nav-item text-slate/80 hover:bg-rose-50/70 hover:text-rose-600">
+        <span class="nav-icon"><i data-lucide="log-out"></i></span>
+        <span>Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="shrink-0 space-y-3 border-t border-line/80 px-4 py-4">
+    <a href="{% url 'tools:index' %}" class="group flex items-center gap-2.5 rounded-xl border border-lavender-100/80 bg-gradient-to-br from-lavender-50 to-sky-50/70 px-3 py-2.5 transition hover:border-lavender-200">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-white text-lavender-600 shadow-sm">
+        <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+      </span>
+      <span class="min-w-0">
+        <span class="block text-[11px] font-extrabold text-ink">10 tools unlocked</span>
+        <span class="block truncate text-[9.5px] font-medium text-slate">Demo preview · Gemini soon</span>
+      </span>
+      <i data-lucide="arrow-up-right" class="ml-auto h-3.5 w-3.5 shrink-0 text-slate/50 transition group-hover:text-lavender-600"></i>
+    </a>
+
+    <a href="{% url 'profile' %}" class="flex items-center gap-2.5 rounded-xl p-1.5 transition hover:bg-white/70">
+      <span class="relative">
+        <img src="{{ lumiva_user.avatar_url }}" alt="" class="h-9 w-9 rounded-full border-2 border-white object-cover shadow-sm">
+        <span class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-400"></span>
+      </span>
+      <span class="min-w-0 flex-1">
+        <span class="block truncate text-[12px] font-bold text-ink">{{ lumiva_user.name }}</span>
+        <span class="block truncate text-[10px] font-medium text-slate">{{ lumiva_user.plan }}</span>
+      </span>
+      <i data-lucide="chevron-right" class="h-4 w-4 text-slate/40"></i>
+    </a>
+  </div>
+</aside>

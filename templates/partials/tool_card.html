@@ -1,0 +1,32 @@
+{% comment %}Reusable tool card. Requires `tool`.{% endcomment %}
+{% if tool.url_name %}{% url tool.url_name as tool_url %}{% else %}{% url 'tools:workspace' tool.slug as tool_url %}{% endif %}
+<a href="{{ tool_url }}"
+   class="tool-card group"
+   data-tool-card
+   data-category="{{ tool.category }}"
+   data-search="{{ tool.name|lower }} {{ tool.tagline|lower }} {{ tool.description|lower }} {{ tool.category_label|lower }}">
+  <div class="flex items-start justify-between gap-3">
+    <span class="icon-tile tone-{{ tool.tone }} transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+      <i data-lucide="{{ tool.icon }}" class="h-5 w-5"></i>
+    </span>
+    {% if tool.badge %}
+      <span class="badge {% if tool.badge == 'Popular' or tool.badge == 'Most loved' %}badge-lavender{% else %}badge-neutral{% endif %}">{{ tool.badge }}</span>
+    {% else %}
+      <span class="grid h-7 w-7 place-items-center rounded-full border border-line text-slate/35 transition group-hover:border-lavender-200 group-hover:bg-lavender-50 group-hover:text-lavender-500">
+        <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+      </span>
+    {% endif %}
+  </div>
+
+  <div class="mt-4 flex items-center gap-1.5 text-[8.5px] font-extrabold uppercase tracking-[0.15em] text-slate/50">
+    <span class="h-1 w-1 rounded-full bg-lavender-300"></span>
+    {{ tool.category_label }}
+  </div>
+  <h3 class="mt-1.5 text-[16px] font-extrabold tracking-[-0.03em] text-ink">{{ tool.name }}</h3>
+  <p class="mt-1.5 line-clamp-2 text-[11.5px] leading-5 text-slate">{{ tool.description }}</p>
+
+  <div class="mt-auto flex items-center justify-between border-t border-line/60 pt-3.5">
+    <span class="text-[10.5px] font-bold text-slate/65 transition group-hover:text-lavender-700">Open tool</span>
+    <span class="tool-arrow !h-7 !w-7"><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+  </div>
+</a>
