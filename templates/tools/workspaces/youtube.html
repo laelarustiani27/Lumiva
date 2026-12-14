@@ -1,0 +1,76 @@
+{# YouTube to Text workspace #}
+<form method="post" class="workspace-panel" data-tool-form>
+  {% csrf_token %}
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="eyebrow"><i data-lucide="youtube" class="h-3.5 w-3.5"></i> {{ tool.category_label }}</p>
+      <h2 class="mt-1.5 text-[17px] font-extrabold tracking-[-0.035em] text-ink">{{ tool.tagline }}</h2>
+      <p class="mt-1 text-[11px] font-medium text-slate">{{ tool.description }}</p>
+    </div>
+  </div>
+
+  <div class="mt-5">
+    <label class="field-label mb-2" for="youtube-url">{{ tool.input_label|default:"Link video YouTube" }}</label>
+    <input id="youtube-url" type="url" name="url" class="input h-11 text-[12.5px]" placeholder="{{ tool.input_placeholder }}" value="{% if result %}{{ result.input_text }}{% elif request.POST.url %}{{ request.POST.url }}{% endif %}" required>
+    <p class="mt-1.5 text-[9.5px] font-medium text-slate/60">Mendukung link `youtube.com/watch?v=...`, `youtu.be/...`, dan `youtube.com/shorts/...`.</p>
+  </div>
+
+  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    <div class="field">
+      <label class="field-label text-[11px]" for="yt-language">Bahasa utama</label>
+      <select id="yt-language" name="language" class="select h-10 text-[12px]">
+        <option value="auto" {% if not request.POST.language or request.POST.language == 'auto' %}selected{% endif %}>Deteksi otomatis</option>
+        {% for code, name in languages %}
+          <option value="{{ code }}" {% if request.POST.language == code %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label text-[11px]" for="yt-mode">Output</label>
+      <select id="yt-mode" name="mode" class="select h-10 text-[12px]">
+        <option value="transcript" {% if not request.POST.mode or request.POST.mode == 'transcript' %}selected{% endif %}>Transkrip lengkap</option>
+        <option value="summary" {% if request.POST.mode == 'summary' %}selected{% endif %}>Ringkasan AI + Transkrip</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-6 flex items-center justify-between gap-3 border-t border-line/70 pt-4">
+    <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/60 sm:flex"><i data-lucide="lock" class="h-3 w-3"></i> Subtitle YouTube + Whisper fallback</p>
+    <button type="submit" class="btn btn-primary w-full justify-between sm:w-auto" data-submit-loading="Mengambil transkrip…">
+      <span>{{ tool.cta }}</span>
+      <i data-lucide="arrow-right" class="h-4 w-4"></i>
+    </button>
+  </div>
+</form>
+
+<section class="workspace-panel relative xl:sticky xl:top-[92px] xl:self-start" data-result>
+  <div class="flex items-center justify-between gap-3 border-b border-line/70 pb-3.5">
+    <div class="flex items-center gap-2">
+      <span class="grid h-7 w-7 place-items-center rounded-lg tone-rose"><i data-lucide="youtube" class="h-3.5 w-3.5"></i></span>
+      <p class="text-[13px] font-extrabold text-ink">Hasil Transkrip</p>
+    </div>
+    <span class="badge {% if result %}badge-mint{% else %}badge-neutral{% endif %}">{% if result %}Selesai{% else %}Siap{% endif %}</span>
+  </div>
+
+  {% if result %}
+    <div data-result-content>
+      <div class="flex items-center justify-between gap-2 pt-4">
+        <span class="badge badge-mint"><i data-lucide="check" class="h-2.5 w-2.5"></i> {{ result.metadata.source }}</span>
+        <button type="button" class="icon-btn-sm" data-copy="#result-text" aria-label="Salin transkrip"><i data-lucide="copy" class="h-3.5 w-3.5"></i></button>
+      </div>
+      <div class="mt-4 max-h-[460px] overflow-y-auto rounded-2xl border border-line bg-canvas/60 p-4">
+        <div id="result-text" class="text-[12.5px] leading-6 text-ink" data-markdown>{{ result.output_text }}</div>
+      </div>
+      <div class="mt-4 flex items-center gap-2">
+        <a href="{% url 'chatbot:index' %}" class="btn btn-soft btn-sm flex-1">Diskusikan di Chatbot</a>
+        <a href="{% url 'history:index' %}" class="btn btn-outline btn-sm">Lihat Riwayat</a>
+      </div>
+    </div>
+  {% else %}
+    <div data-result-empty class="flex flex-col items-center justify-center px-6 py-20 text-center">
+      <span class="grid h-14 w-14 place-items-center rounded-2xl tone-rose"><i data-lucide="youtube" class="h-6 w-6"></i></span>
+      <p class="mt-4 text-[13px] font-extrabold text-ink">Tempel link YouTube di kiri.</p>
+      <p class="mt-1 max-w-xs text-[11px] leading-5 text-slate">Transkrip (dan ringkasan AI jika dipilih) akan muncul di sini dan otomatis tersimpan ke riwayat.</p>
+    </div>
+  {% endif %}
+</section>

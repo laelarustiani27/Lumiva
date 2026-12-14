@@ -1,8 +1,8 @@
-"""Provider router for all text generation — Google Gemini primary."""
+"""Provider router for all text generation — Groq primary, Gemini & Pollinations fallback."""
 
 import logging
 
-from . import gemini, pollinations
+from . import gemini, groq, pollinations
 from .exceptions import AIConfigurationError, AIError, AIProviderError
 from .prompts import LUMIVA_SYSTEM
 
@@ -16,6 +16,22 @@ def chat_completion(
     max_tokens=1600,
 ):
     system_prompt = system_prompt or LUMIVA_SYSTEM
+
+    if groq.is_configured():
+        try:
+            text = groq.chat(
+                messages,
+                system_prompt=system_prompt,
+                temperature=temperature,
+                max_tokens=max_tokens,
+            )
+            logger.info("AI response via Groq (%s chars)", len(text))
+            return text
+        except AIError as exc:
+            logger.warning("Groq failed, trying fallback: %s", exc.message)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Groq unexpected failure, trying fallback: %s", exc)
+
     if gemini.is_configured():
         try:
             text = gemini.chat(
@@ -30,7 +46,7 @@ def chat_completion(
             raise
         except Exception as exc:  # noqa: BLE001
             logger.warning("Gemini failed: %s", exc)
-            raise AIProviderError("Google Gemini sedang tidak dapat dihubungi.") from exc
+            raise AIProviderError("Penyedia AI sedang tidak dapat dihubungi.") from exc
 
     try:
         return pollinations.chat(

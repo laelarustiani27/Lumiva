@@ -12,32 +12,32 @@
     <div class="border-b border-line/70 px-4 py-3.5">
       <div class="flex items-center justify-between">
         <p class="text-[11px] font-extrabold uppercase tracking-[0.13em] text-slate/50">Conversations</p>
-        <span class="rounded-full bg-lavender-50 px-2 py-0.5 text-[9px] font-extrabold text-lavender-700">{{ conversations|length }}</span>
+        <span class="rounded-full bg-lavender-50 px-2 py-0.5 text-[9px] font-extrabold text-lavender-700">{{ sessions|length }}</span>
       </div>
-      <button type="button" class="btn btn-primary btn-sm mt-3 w-full justify-between !py-2" data-demo-toast="A fresh conversation starts in the chat panel — this is a UI preview.">
+      <button type="button" class="btn btn-primary btn-sm mt-3 w-full justify-between !py-2" data-new-chat-url="{% url 'chatbot:new' %}">
         <span class="flex items-center gap-1.5"><i data-lucide="plus" class="h-3.5 w-3.5"></i> New chat</span>
         <kbd class="rounded bg-white/20 px-1.5 py-0.5 text-[8.5px] font-bold">⌘K</kbd>
       </button>
-      <label class="search-field mt-2.5 h-9 border-line bg-canvas/70" data-demo-toast="Conversation search arrives with the live chat backend.">
+      <label class="search-field mt-2.5 h-9 border-line bg-canvas/70">
         <i data-lucide="search" class="h-3.5 w-3.5 shrink-0 text-slate/50"></i>
-        <input type="search" placeholder="Search chats…" class="!text-[11px]">
+        <input type="search" placeholder="Search chats…" class="!text-[11px]" data-chat-search>
       </label>
     </div>
 
     <div class="flex-1 overflow-y-auto px-2.5 py-2.5">
-      <p class="px-2 pb-1.5 text-[8.5px] font-extrabold uppercase tracking-[0.15em] text-slate/40">Today</p>
-      <div class="space-y-1">
-        {% for chat in conversations %}
-          <button type="button" class="group flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-all duration-200 {% if chat.active %}bg-lavender-50 text-lavender-700 ring-1 ring-lavender-100{% else %}text-slate hover:bg-mist/80 hover:text-ink{% endif %}" data-demo-toast="This is a saved conversation preview. Live history arrives with the Gemini integration.">
-            <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg {% if chat.active %}bg-white text-lavender-600 shadow-sm{% else %}bg-mist text-slate/60{% endif %}">
+      <p class="px-2 pb-1.5 text-[8.5px] font-extrabold uppercase tracking-[0.15em] text-slate/40">Recent</p>
+      <div class="space-y-1" data-chat-session-list>
+        {% for item in sessions %}
+          <a href="{{ item.get_absolute_url }}" data-chat-session-item data-title="{{ item.title|lower }}" class="group flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-all duration-200 {% if item.pk == chat_session.pk %}bg-lavender-50 text-lavender-700 ring-1 ring-lavender-100{% else %}text-slate hover:bg-mist/80 hover:text-ink{% endif %}">
+            <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg {% if item.pk == chat_session.pk %}bg-white text-lavender-600 shadow-sm{% else %}bg-mist text-slate/60{% endif %}">
               <i data-lucide="message-square" class="h-3 w-3"></i>
             </span>
             <span class="min-w-0 flex-1">
-              <span class="block truncate text-[11px] font-bold">{{ chat.title }}</span>
-              <span class="mt-0.5 block truncate text-[9px] font-medium {% if chat.active %}text-lavender-600/70{% else %}text-slate/55{% endif %}">{{ chat.preview }}</span>
+              <span class="block truncate text-[11px] font-bold">{{ item.title }}</span>
+              <span class="mt-0.5 block truncate text-[9px] font-medium {% if item.pk == chat_session.pk %}text-lavender-600/70{% else %}text-slate/55{% endif %}">{{ item.preview }}</span>
             </span>
-            <span class="mt-0.5 shrink-0 text-[8px] font-semibold text-slate/40">{{ chat.time }}</span>
-          </button>
+            <span class="mt-0.5 shrink-0 text-[8px] font-semibold text-slate/40">{{ item.updated_at|date:"H:i" }}</span>
+          </a>
         {% endfor %}
       </div>
     </div>
@@ -46,8 +46,8 @@
       <div class="flex items-center gap-2.5 rounded-xl bg-gradient-to-br from-lavender-25 to-sky-50 px-3 py-2.5">
         <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white text-lavender-600 shadow-sm"><i data-lucide="cpu" class="h-3.5 w-3.5"></i></span>
         <div class="min-w-0">
-          <p class="text-[10px] font-extrabold text-ink">Gemini 2.0 · soon</p>
-          <p class="text-[8.5px] font-medium text-slate">Demo replies for now</p>
+          <p class="text-[10px] font-extrabold text-ink">Groq · Live AI</p>
+          <p class="text-[8.5px] font-medium text-slate">Fallback: Gemini &amp; Pollinations</p>
         </div>
       </div>
     </div>
@@ -67,14 +67,13 @@
         <div>
           <p class="flex items-center gap-1.5 text-[13px] font-extrabold tracking-[-0.02em] text-ink">
             Lumiva AI
-            <span class="rounded-full bg-lavender-50 px-1.5 py-0.5 text-[7.5px] font-extrabold uppercase tracking-wider text-lavender-700">Demo</span>
+            <span class="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[7.5px] font-extrabold uppercase tracking-wider text-emerald-700">Live</span>
           </p>
-          <p class="text-[9.5px] font-semibold text-slate/60">A calm thinking partner · always here</p>
+          <p class="text-[9.5px] font-semibold text-slate/60" data-chat-title>{{ chat_session.title }}</p>
         </div>
       </div>
       <div class="flex items-center gap-1">
-        <button type="button" class="icon-btn-sm" data-demo-toast="Starting a fresh conversation is part of the live build." aria-label="New conversation"><i data-lucide="square-pen" class="h-3.5 w-3.5"></i></button>
-        <button type="button" class="icon-btn-sm" data-demo-toast="Chat options arrive with the live integration." aria-label="Chat options"><i data-lucide="more-horizontal" class="h-3.5 w-3.5"></i></button>
+        <button type="button" class="icon-btn-sm" data-new-chat-url="{% url 'chatbot:new' %}" aria-label="New conversation"><i data-lucide="square-pen" class="h-3.5 w-3.5"></i></button>
         <button type="button" class="icon-btn-sm lg:hidden" data-sidebar-toggle aria-label="Open menu"><i data-lucide="menu" class="h-4 w-4"></i></button>
       </div>
     </header>
@@ -82,7 +81,7 @@
     <!-- Messages -->
     <div class="flex-1 overflow-y-auto px-4 py-5 sm:px-6" data-chat-scroll>
       <div class="mx-auto max-w-[680px]">
-        <div data-chat-welcome>
+        <div data-chat-welcome class="{% if chat_messages %}hidden{% endif %}">
           <div class="flex flex-col items-center px-2 py-6 text-center">
             <div class="relative">
               <div class="absolute inset-0 -m-4 rounded-full bg-lavender-100/60 blur-2xl"></div>
@@ -107,35 +106,46 @@
 
           <div class="mt-5 flex items-center justify-center gap-1.5 text-[9px] font-medium text-slate/45">
             <i data-lucide="shield-check" class="h-3 w-3"></i>
-            Private by default. This preview keeps every message in your browser only.
+            Percakapan tersimpan aman di akun Anda.
           </div>
         </div>
 
-        <div class="space-y-4" data-chat-messages></div>
+        <div class="space-y-4" data-chat-messages>
+          {% for msg in chat_messages %}
+            {% if msg.role == 'user' %}
+              <div class="flex justify-end gap-2.5">
+                <div class="chat-bubble-user whitespace-pre-line">{{ msg.content }}</div>
+                <img src="{{ lumiva_user.avatar_url }}" alt="" class="mt-1 h-7 w-7 shrink-0 rounded-full border border-line object-cover" data-chat-avatar>
+              </div>
+            {% else %}
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-sm">
+                  <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+                </span>
+                <div class="chat-bubble-ai" data-markdown>{{ msg.content }}</div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
       </div>
     </div>
 
     <!-- Composer -->
     <div class="shrink-0 border-t border-line/70 bg-[#FCFDFF] px-3 py-3 sm:px-5 sm:py-4">
       <div class="mx-auto max-w-[680px]">
-        <form class="composer" data-chat-form>
+        <form class="composer" data-chat-form data-send-url="{% url 'chatbot:send' chat_session.pk %}" data-csrf="{{ csrf_token }}">
+          {% csrf_token %}
           <div class="flex items-end gap-2 px-1.5 pb-1 pt-1">
-            <button type="button" class="icon-btn-sm mb-1 shrink-0" data-demo-toast="File attachments arrive with the live Gemini integration." aria-label="Attach a file">
-              <i data-lucide="paperclip" class="h-4 w-4"></i>
-            </button>
-            <textarea rows="1" class="max-h-[150px] min-h-[38px] flex-1 resize-none border-0 bg-transparent px-1 py-2 text-[13px] leading-5 text-ink placeholder:text-slate/50 focus:outline-none" placeholder="Ask anything, or think out loud…" data-chat-input aria-label="Message Lumiva AI"></textarea>
+            <textarea rows="1" class="max-h-[150px] min-h-[38px] flex-1 resize-none border-0 bg-transparent px-2 py-2 text-[13px] leading-5 text-ink placeholder:text-slate/50 focus:outline-none" placeholder="Tulis pesan atau tanyakan apa saja…" data-chat-input aria-label="Message Lumiva AI"></textarea>
             <div class="mb-1 flex shrink-0 items-center gap-1">
-              <button type="button" class="icon-btn-sm hidden sm:grid" data-demo-toast="Voice chat arrives with the live integration." aria-label="Use voice input">
-                <i data-lucide="mic" class="h-4 w-4"></i>
-              </button>
-              <button type="submit" class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-[0_8px_18px_-8px_rgba(139,124,246,0.95)] transition hover:brightness-105 active:scale-95" aria-label="Send message">
+              <button type="submit" class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-[0_8px_18px_-8px_rgba(139,124,246,0.95)] transition hover:brightness-105 active:scale-95" aria-label="Send message" data-chat-submit>
                 <i data-lucide="arrow-up" class="h-4 w-4"></i>
               </button>
             </div>
           </div>
         </form>
         <p class="mt-2 text-center text-[9px] font-medium text-slate/45">
-          Demo replies · Lumiva can make mistakes. Gemini 2.0 will power the real conversations soon.
+          Powered by Groq &amp; Gemini · Lumiva dapat membuat kesalahan, periksa kembali informasi penting.
         </p>
       </div>
     </div>

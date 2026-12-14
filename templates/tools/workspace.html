@@ -25,7 +25,7 @@
           <span class="text-[9px] font-extrabold uppercase tracking-[0.16em] text-slate/50">{{ tool.category_label }}</span>
           <span class="h-1 w-1 rounded-full bg-line"></span>
           <span class="inline-flex items-center gap-1 rounded-full bg-lavender-50 px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-[0.08em] text-lavender-700">
-            <i data-lucide="sparkles" class="h-2.5 w-2.5"></i> Demo preview
+            <i data-lucide="sparkles" class="h-2.5 w-2.5"></i> Live AI
           </span>
         </div>
         <h1 class="mt-1 text-[26px] font-extrabold tracking-[-0.045em] text-ink sm:text-[30px]">{{ tool.name }}</h1>
@@ -44,19 +44,20 @@
     </div>
   </section>
 
-  <div class="flex items-start gap-2.5 rounded-xl border border-lavender-100 bg-lavender-25/70 px-3.5 py-2.5">
-    <i data-lucide="info" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-lavender-500"></i>
-    <p class="text-[10px] font-medium leading-5 text-slate">
-      <span class="font-bold text-ink">This is a designed preview.</span>
-      The inputs, states and results are fully interactive for the UI review; live Gemini responses will be connected in the next phase.
-    </p>
-  </div>
+  {% if errors.form %}
+    <div class="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[11px] font-semibold text-rose-700">
+      <i data-lucide="circle-alert" class="mt-0.5 h-4 w-4 shrink-0"></i>
+      <span>{{ errors.form }}</span>
+    </div>
+  {% endif %}
 
   <!-- Workspace -->
   <div class="grid items-start gap-5 xl:grid-cols-2">
     {% if tool.kind == 'translate' %}
       {% include "tools/workspaces/translate.html" %}
-    {% elif tool.kind == 'upload' %}
+    {% elif tool.kind == 'youtube' %}
+      {% include "tools/workspaces/youtube.html" %}
+    {% elif tool.kind == 'upload_audio' or tool.kind == 'image_analysis' or tool.kind == 'upload' %}
       {% include "tools/workspaces/upload.html" %}
     {% elif tool.kind == 'caption' %}
       {% include "tools/workspaces/caption.html" %}

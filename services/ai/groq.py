@@ -1,28 +1,74 @@
-"""Groq provider (fast LLM + Whisper transcription)."""
+"""Groq provider (fast OpenAI-compatible LLM, translation, and Whisper STT)."""
 
 import logging
+import re
+from pathlib import Path
 
+import requests
 from django.conf import settings
 
-from .exceptions import AIConfigurationError, AIProviderError
+from .exceptions import (
+    AIConfigurationError,
+    AIConnectionError,
+    AIProviderError,
+    AIRateLimitError,
+    AIValidationError,
+)
+from .languages import language_name
 
 logger = logging.getLogger("lumiva.ai")
 
+THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+
+
+def _api_keys():
+    keys = list(getattr(settings, "GROQ_API_KEYS", []) or [])
+    single = (getattr(settings, "GROQ_API_KEY", "") or "").strip()
+    if single and single not in keys:
+        keys.insert(0, single)
+    return [k for k in keys if k]
+
 
 def is_configured():
-    return bool(settings.GROQ_API_KEY)
+    return bool(_api_keys())
 
 
-def _client():
-    if not settings.GROQ_API_KEY:
-        raise AIConfigurationError()
-    from groq import Groq
+def _base_url():
+    return (
+        getattr(settings, "GROQ_BASE_URL", "https://api.groq.com/openai/v1")
+        or "https://api.groq.com/openai/v1"
+    ).rstrip("/")
 
-    return Groq(api_key=settings.GROQ_API_KEY)
+
+def _candidate_models():
+    candidates = []
+    primary = (getattr(settings, "GROQ_MODEL", "") or "").strip()
+    fallbacks = getattr(
+        settings,
+        "GROQ_FALLBACK_MODELS",
+        ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"],
+    )
+    for model in [primary, *fallbacks]:
+        clean = (model or "").strip()
+        if clean and clean not in candidates:
+            candidates.append(clean)
+    return candidates or ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+
+
+def _clean_output(text):
+    cleaned = THINK_BLOCK_RE.sub("", text or "").strip()
+    return cleaned
+
+
+def _timeout():
+    return max(int(getattr(settings, "AI_REQUEST_TIMEOUT", 60)), 15)
 
 
 def chat(messages, system_prompt=None, temperature=0.7, max_tokens=1600):
-    client = _client()
+    keys = _api_keys()
+    if not keys:
+        raise AIConfigurationError()
+
     payload = []
     if system_prompt:
         payload.append({"role": "system", "content": system_prompt})
@@ -33,41 +79,161 @@ def chat(messages, system_prompt=None, temperature=0.7, max_tokens=1600):
         }
         for message in messages
     )
-    try:
-        completion = client.chat.completions.create(
-            model=settings.GROQ_MODEL,
-            messages=payload,
-            temperature=temperature,
-            max_tokens=max_tokens,
-        )
-        text = (completion.choices[0].message.content or "").strip()
-        if not text:
-            raise AIProviderError("Groq mengembalikan respons kosong.")
-        return text
-    except AIProviderError:
-        raise
-    except Exception as exc:  # pragma: no cover
-        logger.warning("Groq chat failed: %s", exc)
-        raise AIProviderError("Groq sedang tidak dapat dihubungi.") from exc
+
+    url = f"{_base_url()}/chat/completions"
+    last_error = None
+    saw_rate_limit = False
+
+    for model in _candidate_models():
+        for key_idx, key in enumerate(keys):
+            try:
+                response = requests.post(
+                    url,
+                    headers={
+                        "Authorization": f"Bearer {key}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": model,
+                        "messages": payload,
+                        "temperature": temperature,
+                        "max_tokens": max_tokens,
+                    },
+                    timeout=_timeout(),
+                )
+            except requests.RequestException as exc:
+                last_error = exc
+                logger.warning("Groq connection error (%s, key#%s): %s", model, key_idx + 1, exc)
+                continue
+
+            if response.status_code == 200:
+                try:
+                    data = response.json()
+                    raw = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+                except ValueError as exc:
+                    last_error = exc
+                    continue
+                text = _clean_output(raw)
+                if text:
+                    return text
+                last_error = AIProviderError("Groq mengembalikan respons kosong.")
+                continue
+
+            if response.status_code == 429:
+                saw_rate_limit = True
+                logger.warning("Groq rate limit (%s, key#%s)", model, key_idx + 1)
+                continue
+
+            if response.status_code in {401, 403}:
+                logger.warning("Groq auth error (%s, key#%s): %s", model, key_idx + 1, response.status_code)
+                last_error = AIProviderError("API key Groq tidak valid atau tidak memiliki akses.")
+                continue
+
+            if response.status_code in {404, 400, 500, 502, 503, 504}:
+                logger.warning(
+                    "Groq HTTP %s (%s, key#%s): %s",
+                    response.status_code,
+                    model,
+                    key_idx + 1,
+                    response.text[:160],
+                )
+                last_error = AIProviderError(f"Groq HTTP {response.status_code}")
+                break  # model unavailable/bad request -> try next model
+
+    if saw_rate_limit and last_error is None:
+        raise AIRateLimitError()
+    if isinstance(last_error, requests.RequestException):
+        raise AIConnectionError() from last_error
+    if isinstance(last_error, AIProviderError):
+        raise last_error
+    raise AIProviderError("Groq sedang tidak dapat dihubungi.")
+
+
+def translate_text(text, source="auto", target="en", tone=""):
+    clean_text = (text or "").strip()
+    if not clean_text:
+        return ""
+    if source != "auto" and source == target:
+        return clean_text
+
+    source_label = (
+        language_name(source, "deteksi otomatis")
+        if source != "auto"
+        else "deteksi otomatis"
+    )
+    target_label = language_name(target, "Inggris")
+    tone_instruction = f" Gunakan gaya bahasa {tone}." if tone else ""
+
+    prompt = (
+        f"Terjemahkan teks berikut dari bahasa {source_label} ke bahasa {target_label}.{tone_instruction}\n"
+        "Pertahankan makna asli, konteks, nama diri, angka, dan tanda baca secara akurat "
+        "tanpa mengarang informasi tambahan.\n"
+        "Kembalikan HANYA teks hasil terjemahan tanpa catatan, penjelasan, atau tanda kutip pembungkus.\n\n"
+        f"--- TEKS ASLI ---\n{clean_text}\n--- AKHIR TEKS ---"
+    )
+    translated = chat(
+        [{"role": "user", "content": prompt}],
+        temperature=0.2,
+        max_tokens=3000,
+    )
+    return translated.strip('"').strip()
 
 
 def transcribe(path, language=None):
-    client = _client()
-    try:
-        with open(path, "rb") as handle:
-            result = client.audio.transcriptions.create(
-                file=handle,
-                model="whisper-large-v3-turbo",
-                language=language or None,
-                response_format="text",
-            )
-        text = result if isinstance(result, str) else getattr(result, "text", "")
-        text = (text or "").strip()
-        if not text:
-            raise AIProviderError("Groq tidak menghasilkan transkripsi.")
-        return text
-    except AIProviderError:
-        raise
-    except Exception as exc:  # pragma: no cover
-        logger.warning("Groq transcription failed: %s", exc)
-        raise AIProviderError("Transkripsi via Groq gagal.") from exc
+    keys = _api_keys()
+    if not keys:
+        raise AIConfigurationError()
+
+    file_path = Path(path)
+    if not file_path.exists() or file_path.stat().st_size == 0:
+        raise AIValidationError("File audio kosong dan tidak berisi rekaman.")
+
+    url = f"{_base_url()}/audio/transcriptions"
+    last_error = None
+    saw_rate_limit = False
+
+    for stt_model in ("whisper-large-v3-turbo", "whisper-large-v3"):
+        for key_idx, key in enumerate(keys):
+            try:
+                with open(file_path, "rb") as handle:
+                    data = {"model": stt_model, "response_format": "text"}
+                    if language and language != "auto":
+                        data["language"] = language
+                    response = requests.post(
+                        url,
+                        headers={"Authorization": f"Bearer {key}"},
+                        files={"file": (file_path.name, handle, "application/octet-stream")},
+                        data=data,
+                        timeout=_timeout(),
+                    )
+            except requests.RequestException as exc:
+                last_error = exc
+                logger.warning("Groq STT connection error (%s, key#%s): %s", stt_model, key_idx + 1, exc)
+                continue
+
+            if response.status_code == 200:
+                text = (response.text or "").strip()
+                if text:
+                    return text
+                raise AIValidationError(
+                    "Tidak ada ucapan yang terdengar jelas pada audio."
+                )
+
+            if response.status_code == 429:
+                saw_rate_limit = True
+                logger.warning("Groq STT rate limit (%s, key#%s)", stt_model, key_idx + 1)
+                continue
+
+            if response.status_code in {401, 403}:
+                last_error = AIProviderError("API key Groq tidak valid untuk transkripsi.")
+                continue
+
+            logger.warning("Groq STT HTTP %s (%s): %s", response.status_code, stt_model, response.text[:160])
+            last_error = AIProviderError("Transkripsi via Groq gagal.")
+            break
+
+    if saw_rate_limit and last_error is None:
+        raise AIRateLimitError()
+    if isinstance(last_error, AIProviderError):
+        raise last_error
+    raise AIProviderError("Transkripsi via Groq gagal.")

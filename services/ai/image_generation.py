@@ -34,38 +34,51 @@ EXTENSIONS = {
 def generate_image(prompt, style="realistis", width=1024, height=1024):
     style_text = STYLE_PROMPTS.get(style, STYLE_PROMPTS["realistis"])
     full_prompt = f"{prompt.strip()}. {style_text}. No text, no watermark."
-    seed = random.randint(1, 2_000_000_000)
     url = f"{settings.POLLINATIONS_IMAGE_URL}/{quote(full_prompt, safe='')}"
-    params = {
-        "width": width,
-        "height": height,
-        "seed": seed,
-        "nologo": "true",
-        "enhance": "true",
-    }
     headers = {"User-Agent": "Lumiva/1.0 (creative workspace)"}
-    try:
-        response = requests.get(
-            url,
-            params=params,
-            headers=headers,
-            timeout=settings.AI_REQUEST_TIMEOUT,
-        )
-    except requests.RequestException as exc:
-        logger.warning("Image generation request failed: %s", exc)
-        raise AIProviderError("Generator gambar sedang tidak dapat dihubungi.") from exc
 
-    if response.status_code != 200:
-        logger.warning("Pollinations image HTTP %s", response.status_code)
-        raise AIProviderError("Generator gambar sedang sibuk. Coba lagi.")
+    last_error = None
+    for attempt in range(3):
+        seed = random.randint(1, 2_000_000_000)
+        params = {
+            "width": width,
+            "height": height,
+            "seed": seed,
+            "nologo": "true",
+            "enhance": "true",
+        }
+        try:
+            response = requests.get(
+                url,
+                params=params,
+                headers=headers,
+                timeout=settings.AI_REQUEST_TIMEOUT,
+            )
+        except requests.RequestException as exc:
+            last_error = exc
+            logger.warning("Image generation attempt %s failed: %s", attempt + 1, exc)
+            time.sleep(1.5)
+            continue
 
-    content_type = (response.headers.get("Content-Type") or "").split(";")[0].lower()
-    if not content_type.startswith("image/"):
-        logger.warning("Unexpected image content type: %s", content_type)
-        raise AIProviderError("Generator gambar mengembalikan respons yang tidak valid.")
+        if response.status_code == 200:
+            content_type = (response.headers.get("Content-Type") or "").split(";")[0].lower()
+            if content_type.startswith("image/") and len(response.content) >= 1024:
+                extension = EXTENSIONS.get(content_type, "jpg")
+                return response.content, extension, content_type
+            logger.warning("Unexpected image response (%s, %s bytes)", content_type, len(response.content))
+            last_error = AIProviderError("Generator gambar mengembalikan respons yang tidak valid.")
+        if response.status_code in {402, 429}:
+            logger.warning("Pollinations image rate limit HTTP %s", response.status_code)
+            last_error = AIProviderError(
+                "Batas gratis generator gambar tercapai (1 gambar setiap 45 detik). Tunggu sebentar lalu coba lagi."
+            )
+            break
+        logger.warning("Pollinations image HTTP %s (attempt %s)", response.status_code, attempt + 1)
+        last_error = AIProviderError("Generator gambar sedang sibuk. Coba lagi.")
 
-    if len(response.content) < 1024:
-        raise AIProviderError("Gambar yang dihasilkan terlalu kecil. Coba lagi.")
+        if attempt < 2:
+            time.sleep(1.5)
 
-    extension = EXTENSIONS.get(content_type, "jpg")
-    return response.content, extension, content_type
+    if isinstance(last_error, AIProviderError):
+        raise last_error
+    raise AIProviderError("Generator gambar sedang tidak dapat dihubungi.") from last_error

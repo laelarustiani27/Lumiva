@@ -177,8 +177,22 @@ GEMINI_FALLBACK_MODELS = [
     ).split(",")
     if m.strip()
 ]
+GROQ_BASE_URL = os.environ.get("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_API_KEYS = [
+    k.strip()
+    for k in os.environ.get("GROQ_API_KEYS", GROQ_API_KEY).split(",")
+    if k.strip()
+]
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+GROQ_FALLBACK_MODELS = [
+    m.strip()
+    for m in os.environ.get(
+        "GROQ_FALLBACK_MODELS",
+        "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b",
+    ).split(",")
+    if m.strip()
+]
 
 POLLINATIONS_TEXT_URL = os.environ.get(
     "POLLINATIONS_TEXT_URL", "https://text.pollinations.ai/openai"

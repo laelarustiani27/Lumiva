@@ -13,7 +13,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from services.ai import image_generation, llm, speech, translation, vision
+from services.ai import image_generation, llm, speech, translation, vision, youtube
 from services.ai.exceptions import AIError, AIValidationError
 from services.ai.files import audio_mime_for, image_mime_for
 from services.ai.languages import LANGUAGES, TTS_VOICES
@@ -313,10 +313,29 @@ def _run_caption_tool(tool, request):
     }
 
 
+def _run_youtube_tool(tool, request):
+    url = (request.POST.get("url") or "").strip()
+    language = request.POST.get("language", "auto")
+    mode = request.POST.get("mode", "transcript")
+    data = youtube.transcribe_youtube(url, language=language, mode=mode)
+    return {
+        "input_text": data["url"],
+        "output_text": data["output_text"],
+        "metadata": {
+            "video_id": data["video_id"],
+            "source": data["source"],
+            "language": data["language"],
+            "mode": mode,
+        },
+    }
+
+
 def _process_tool(tool, request):
     kind = tool["kind"]
     if kind == "upload_audio":
         return _run_stt_tool(tool, request)
+    if kind == "youtube":
+        return _run_youtube_tool(tool, request)
     if kind == "tts":
         return _run_tts_tool(tool, request)
     if kind == "translate":

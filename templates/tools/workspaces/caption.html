@@ -1,27 +1,27 @@
 {# Auto Caption workspace #}
-<section class="workspace-panel">
+<form method="post" enctype="multipart/form-data" class="workspace-panel" data-tool-form>
+  {% csrf_token %}
   <div class="flex items-start justify-between gap-3">
     <div>
-      <p class="eyebrow"><i data-lucide="captions" class="h-3.5 w-3.5"></i> Vision</p>
-      <h2 class="mt-1.5 text-[17px] font-extrabold tracking-[-0.035em] text-ink">A caption that sounds like you.</h2>
-      <p class="mt-1 text-[11px] font-medium text-slate">Add a photo, pick a mood, and keep the personality.</p>
+      <p class="eyebrow"><i data-lucide="captions" class="h-3.5 w-3.5"></i> {{ tool.category_label }}</p>
+      <h2 class="mt-1.5 text-[17px] font-extrabold tracking-[-0.035em] text-ink">{{ tool.tagline }}</h2>
+      <p class="mt-1 text-[11px] font-medium text-slate">{{ tool.description }}</p>
     </div>
-    <span class="badge badge-neutral shrink-0">Up to 20 MB</span>
+    <span class="badge badge-neutral shrink-0">Opsional: foto</span>
   </div>
 
-  <div class="mt-5 dropzone" data-dropzone role="button" tabindex="0" aria-label="{{ tool.upload_title }}">
-    <input type="file" class="hidden" accept="{{ tool.accept }}" data-upload-input>
+  <div class="mt-5 dropzone" data-dropzone role="button" tabindex="0" aria-label="Unggah foto opsional">
+    <input type="file" name="image" class="hidden" accept="image/jpeg,image/png,image/webp,image/gif" data-upload-input>
     <div data-upload-empty class="flex w-full flex-col items-center">
       <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white shadow-sm" style="color:#b07b12;">
         <i data-lucide="captions" class="h-5 w-5"></i>
       </span>
-      <p class="mt-3 text-[12.5px] font-extrabold text-ink">{{ tool.upload_title }}</p>
-      <p class="mt-1 text-[10.5px] font-medium text-slate">{{ tool.upload_hint }}</p>
+      <p class="mt-3 text-[12.5px] font-extrabold text-ink">Letakkan foto di sini (opsional)</p>
+      <p class="mt-1 text-[10.5px] font-medium text-slate">JPG, PNG, WEBP · maksimal 10 MB</p>
       <span class="btn btn-outline btn-sm mt-3 bg-white">
         <i data-lucide="folder-open" class="h-3.5 w-3.5"></i>
-        Browse files
+        Pilih foto
       </span>
-      <p class="mt-2 text-[9px] font-medium text-slate/50">or drag and drop it here</p>
     </div>
     <div data-upload-file class="hidden w-full items-center gap-3 rounded-xl border border-amber-100 bg-white p-3 text-left">
       <span class="icon-tile-sm tone-amber"><i data-lucide="image" class="h-4 w-4"></i></span>
@@ -29,99 +29,73 @@
         <p class="truncate text-[11px] font-bold text-ink" data-upload-name>photo.jpg</p>
         <p class="mt-0.5 text-[9px] font-medium text-slate" data-upload-meta>image/jpeg · 1.2 MB</p>
       </div>
-      <button type="button" class="icon-btn-sm" data-remove-file aria-label="Remove file"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>
+      <button type="button" class="icon-btn-sm" data-remove-file aria-label="Hapus foto"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>
     </div>
   </div>
 
   <div class="mt-4">
-    <p class="field-label mb-2">Mood</p>
-    <div class="flex flex-wrap gap-1.5" data-option-group="single">
-      <button type="button" class="chip is-active py-1.5 text-[10.5px]" data-option-chip><i data-lucide="sun" class="h-3 w-3"></i> Warm</button>
-      <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Playful</button>
-      <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Minimal</button>
-      <button type="button" class="chip py-1.5 text-[10.5px]" data-option-chip>Witty</button>
+    <div class="field-label mb-2">
+      <label for="caption-context">{{ tool.input_label|default:"Ceritakan foto atau topiknya" }}</label>
+      <span class="text-[10px] font-semibold text-slate/60"><span data-char-count>0</span> / {{ tool.max_chars|default:2000 }}</span>
     </div>
+    <textarea id="caption-context" name="text" class="textarea min-h-[110px]" data-char-input data-char-target="[data-char-count]" maxlength="{{ tool.max_chars|default:2000 }}" placeholder="{{ tool.input_placeholder }}">{% if request.POST.text %}{{ request.POST.text }}{% endif %}</textarea>
   </div>
 
   <div class="mt-4 grid gap-3 sm:grid-cols-2">
     <div class="field">
-      <label class="field-label text-[11px]" for="platform">Platform</label>
-      <select id="platform" class="select h-10 text-[12px]">
-        <option>Instagram feed</option>
-        <option>Instagram carousel</option>
-        <option>LinkedIn</option>
-        <option>TikTok</option>
+      <label class="field-label text-[11px]" for="caption-style">Gaya caption</label>
+      <select id="caption-style" name="style" class="select h-10 text-[12px]">
+        {% for style_key, style_desc in caption_styles.items %}
+          <option value="{{ style_key }}" {% if request.POST.style == style_key %}selected{% endif %}>{{ style_key|title }}</option>
+        {% endfor %}
       </select>
     </div>
     <div class="field">
-      <label class="field-label text-[11px]" for="variants">Variants</label>
-      <select id="variants" class="select h-10 text-[12px]">
-        <option>3 captions</option>
-        <option>1 perfect caption</option>
-        <option>5 quick options</option>
+      <label class="field-label text-[11px]" for="caption-language">Bahasa</label>
+      <select id="caption-language" name="language" class="select h-10 text-[12px]">
+        <option value="id" {% if not request.POST.language or request.POST.language == 'id' %}selected{% endif %}>Bahasa Indonesia</option>
+        <option value="en" {% if request.POST.language == 'en' %}selected{% endif %}>English</option>
       </select>
     </div>
   </div>
 
-  <label class="mt-3 flex cursor-pointer items-center justify-between rounded-xl border border-line bg-canvas/70 px-3 py-2.5">
-    <span class="flex items-center gap-2 text-[10.5px] font-semibold text-slate"><i data-lucide="hash" class="h-3.5 w-3.5 text-slate/60"></i> Suggest hashtags too</span>
-    <span class="switch"><input type="checkbox" checked><span class="switch-track"></span></span>
-  </label>
-
   <div class="mt-6 flex items-center justify-between gap-3 border-t border-line/70 pt-4">
-    <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/60 sm:flex"><i data-lucide="lock" class="h-3 w-3"></i> Files are private</p>
-    <button type="button" class="btn btn-primary w-full justify-between sm:w-auto" data-generate data-loading-label="Writing…" data-success="Three warm captions, ready to borrow.">
+    <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/60 sm:flex"><i data-lucide="lock" class="h-3 w-3"></i> Tersimpan otomatis ke riwayat</p>
+    <button type="submit" class="btn btn-primary w-full justify-between sm:w-auto" data-submit-loading="Menulis caption…">
       <span>{{ tool.cta }}</span>
       <i data-lucide="arrow-right" class="h-4 w-4"></i>
     </button>
   </div>
-</section>
+</form>
 
 <section class="workspace-panel relative xl:sticky xl:top-[92px] xl:self-start" data-result>
   <div class="flex items-center justify-between gap-3 border-b border-line/70 pb-3.5">
     <div class="flex items-center gap-2">
       <span class="grid h-7 w-7 place-items-center rounded-lg tone-amber"><i data-lucide="captions" class="h-3.5 w-3.5"></i></span>
-      <p class="text-[13px] font-extrabold text-ink">Caption ideas</p>
+      <p class="text-[13px] font-extrabold text-ink">Ide Caption</p>
     </div>
-    <span class="badge badge-neutral">Demo preview</span>
+    <span class="badge {% if result %}badge-mint{% else %}badge-neutral{% endif %}">{% if result %}Selesai{% else %}Siap{% endif %}</span>
   </div>
 
-  <div data-result-empty class="flex flex-col items-center justify-center px-6 py-20 text-center">
-    <span class="grid h-14 w-14 place-items-center rounded-2xl tone-amber"><i data-lucide="captions" class="h-6 w-6"></i></span>
-    <p class="mt-4 text-[13px] font-extrabold text-ink">Say it with a little warmth.</p>
-    <p class="mt-1 max-w-xs text-[11px] leading-5 text-slate">Your captions will land here — short, human and ready to paste.</p>
-  </div>
-
-  <div data-result-loading class="hidden flex-col items-center justify-center px-6 py-20 text-center">
-    <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-amber-100 border-t-amber-400"></span>
-    <p class="mt-4 text-[12px] font-bold text-ink">Finding the right words…</p>
-    <div class="mt-4 w-full max-w-xs space-y-2">
-      <div class="h-2.5 w-full animate-pulse rounded-full bg-amber-50"></div>
-      <div class="h-2.5 w-10/12 animate-pulse rounded-full bg-amber-50"></div>
-      <div class="h-2.5 w-11/12 animate-pulse rounded-full bg-amber-50"></div>
-    </div>
-  </div>
-
-  <div data-result-content class="hidden">
-    <div class="flex items-center justify-between gap-2 pt-4">
-      <span class="badge badge-mint"><i data-lucide="check" class="h-2.5 w-2.5"></i> 3 captions</span>
-      <div class="flex items-center gap-1">
-        <button type="button" class="icon-btn-sm" data-copy="#result-text" aria-label="Copy captions"><i data-lucide="copy" class="h-3.5 w-3.5"></i></button>
-        <button type="button" class="icon-btn-sm" data-demo-toast="Downloads arrive with the live Gemini integration." aria-label="Download captions"><i data-lucide="download" class="h-3.5 w-3.5"></i></button>
+  {% if result %}
+    <div data-result-content>
+      <div class="flex items-center justify-between gap-2 pt-4">
+        <span class="badge badge-mint"><i data-lucide="check" class="h-2.5 w-2.5"></i> Siap dipakai</span>
+        <button type="button" class="icon-btn-sm" data-copy="#result-text" aria-label="Salin caption"><i data-lucide="copy" class="h-3.5 w-3.5"></i></button>
+      </div>
+      <div class="mt-4 rounded-2xl border border-line bg-canvas/60 p-4">
+        <div id="result-text" class="text-[12.5px] leading-6 text-ink" data-markdown>{{ result.output_text }}</div>
+      </div>
+      <div class="mt-4 flex items-center gap-2">
+        <a href="{% url 'chatbot:index' %}" class="btn btn-soft btn-sm flex-1">Sesuaikan di Chatbot</a>
+        <a href="{% url 'history:index' %}" class="btn btn-outline btn-sm">Lihat Riwayat</a>
       </div>
     </div>
-    <div class="mt-4 rounded-2xl border border-line bg-canvas/60 p-4">
-      <p id="result-text" class="whitespace-pre-line text-[12.5px] leading-7 text-ink">{{ tool.demo_result }}</p>
+  {% else %}
+    <div data-result-empty class="flex flex-col items-center justify-center px-6 py-20 text-center">
+      <span class="grid h-14 w-14 place-items-center rounded-2xl tone-amber"><i data-lucide="captions" class="h-6 w-6"></i></span>
+      <p class="mt-4 text-[13px] font-extrabold text-ink">Caption yang terdengar seperti kamu.</p>
+      <p class="mt-1 max-w-xs text-[11px] leading-5 text-slate">Tulis konteks foto atau unggah gambar di sebelah kiri, lalu dapatkan pilihan caption + hashtag.</p>
     </div>
-    <div class="mt-3 flex flex-wrap gap-1.5">
-      <span class="rounded-md bg-amber-50 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700">#slowliving</span>
-      <span class="rounded-md bg-amber-50 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700">#creativestudio</span>
-      <span class="rounded-md bg-amber-50 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700">#madethings</span>
-      <span class="rounded-md bg-amber-50 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700">#designnotes</span>
-    </div>
-    <div class="mt-4 flex items-center gap-2">
-      <a href="{% url 'tools:workspace' 'text-to-image' %}" class="btn btn-soft btn-sm flex-1">Make a matching image</a>
-      <button type="button" class="btn btn-outline btn-sm" data-demo-toast="Saved to History — this sample is already there.">Save</button>
-    </div>
-  </div>
+  {% endif %}
 </section>

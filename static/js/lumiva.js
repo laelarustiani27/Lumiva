@@ -59,6 +59,157 @@
       .replaceAll("'", "&#039;");
   }
 
+  function renderMarkdown(raw) {
+    const text = String(raw || "").replace(/\r\n/g, "\n").trim();
+    if (!text) return "";
+
+    const codeBlocks = [];
+    const withPlaceholders = text.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_m, lang, code) => {
+      const idx = codeBlocks.length;
+      const label = lang ? `<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#78849a;margin-bottom:6px;">${escapeHtml(lang)}</div>` : "";
+      codeBlocks.push(
+        `<pre style="margin:10px 0;padding:12px 14px;border-radius:12px;background:#f4f6fb;border:1px solid #e8ecf4;overflow-x:auto;font-size:12px;line-height:1.55;color:#25304a;">${label}<code>${escapeHtml(code.replace(/\n$/, ""))}</code></pre>`
+      );
+      return `\n@@CODEBLOCK_${idx}@@\n`;
+    });
+
+    const formatInline = (str) => {
+      let s = escapeHtml(str);
+      s = s.replace(/`([^`\n]+)`/g, '<code style="padding:1px 5px;border-radius:6px;background:#f1f4fa;border:1px solid #e8ecf4;font-size:0.9em;color:#5b48d9;">$1</code>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-ink">$1</strong>');
+      s = s.replace(/__([^_]+)__/g, '<strong class="font-bold text-ink">$1</strong>');
+      s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,!?;:)]|$)/g, '$1<em>$2</em>');
+      return s;
+    };
+
+    const lines = withPlaceholders.split("\n");
+    const out = [];
+    let listType = null;
+
+    const closeList = () => {
+      if (listType) {
+        out.push(listType === "ul" ? "</ul>" : "</ol>");
+        listType = null;
+      }
+    };
+
+    const parseTableRow = (rowLine) => {
+      const trimmed = rowLine.trim().replace(/^\|/, "").replace(/\|$/, "");
+      return trimmed.split("|").map((cell) => cell.trim());
+    };
+
+    const isTableSep = (rowLine) =>
+      /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/.test(rowLine.trim());
+
+    for (let i = 0; i < lines.length; i++) {
+      const rawLine = lines[i];
+      const line = rawLine.trim();
+
+      if (!line) {
+        closeList();
+        continue;
+      }
+
+      if (
+        line.includes("|") &&
+        i + 1 < lines.length &&
+        isTableSep(lines[i + 1])
+      ) {
+        closeList();
+        const headers = parseTableRow(line);
+        i += 2; // skip header + separator
+        const rows = [];
+        while (i < lines.length && lines[i].trim().includes("|") && !isTableSep(lines[i])) {
+          rows.push(parseTableRow(lines[i].trim()));
+          i++;
+        }
+        i--; // step back for outer loop increment
+
+        const thHtml = headers
+          .map((h) => `<th style="padding:8px 12px;font-weight:700;color:#25304a;border-bottom:1px solid #e8ecf4;white-space:nowrap;">${formatInline(h)}</th>`)
+          .join("");
+        const bodyHtml = rows
+          .map((cols) => {
+            const tds = headers
+              .map((_, idx) => `<td style="padding:8px 12px;color:#25304a;border-top:1px solid #f0f3f9;">${formatInline(cols[idx] || "")}</td>`)
+              .join("");
+            return `<tr>${tds}</tr>`;
+          })
+          .join("");
+
+        out.push(
+          `<div style="margin:10px 0;overflow-x:auto;border:1px solid #e8ecf4;border-radius:12px;background:#ffffff;">` +
+            `<table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left;">` +
+              `<thead style="background:#f4f6fb;"><tr>${thHtml}</tr></thead>` +
+              `<tbody>${bodyHtml}</tbody>` +
+            `</table>` +
+          `</div>`
+        );
+        continue;
+      }
+
+      const codeMatch = line.match(/^@@CODEBLOCK_(\d+)@@$/);
+      if (codeMatch) {
+        closeList();
+        out.push(codeBlocks[Number(codeMatch[1])] || "");
+        continue;
+      }
+
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
+        closeList();
+        out.push('<hr style="margin:12px 0;border:0;border-top:1px solid #e8ecf4;">');
+        continue;
+      }
+
+      const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
+      if (hMatch) {
+        closeList();
+        const level = hMatch[1].length;
+        const size = level === 1 ? "15px" : level === 2 ? "14px" : "13px";
+        out.push(`<p style="margin:10px 0 4px;font-size:${size};font-weight:800;color:#25304a;letter-spacing:-0.02em;">${formatInline(hMatch[2])}</p>`);
+        continue;
+      }
+
+      const ulMatch = line.match(/^[-*•]\s+(.+)$/);
+      if (ulMatch) {
+        if (listType !== "ul") {
+          closeList();
+          listType = "ul";
+          out.push('<ul style="margin:6px 0 10px;padding-left:18px;list-style-type:disc;">');
+        }
+        out.push(`<li style="margin:3px 0;line-height:1.65;">${formatInline(ulMatch[1])}</li>`);
+        continue;
+      }
+
+      const olMatch = line.match(/^\d+[.)]\s+(.+)$/);
+      if (olMatch) {
+        if (listType !== "ol") {
+          closeList();
+          listType = "ol";
+          out.push('<ol style="margin:6px 0 10px;padding-left:20px;list-style-type:decimal;">');
+        }
+        out.push(`<li style="margin:3px 0;line-height:1.65;">${formatInline(olMatch[1])}</li>`);
+        continue;
+      }
+
+      closeList();
+      out.push(`<p style="margin:6px 0;line-height:1.7;">${formatInline(line)}</p>`);
+    }
+
+    closeList();
+    return out.join("");
+  }
+
+  function initMarkdownBlocks() {
+    $$("[data-markdown]").forEach((node) => {
+      if (node.dataset.mdRendered === "1") return;
+      const raw = node.textContent || "";
+      node.innerHTML = renderMarkdown(raw);
+      node.classList.remove("whitespace-pre-line");
+      node.dataset.mdRendered = "1";
+    });
+  }
+
   /* ---------------------------------------------------------------------
      Server-side flash messages
      --------------------------------------------------------------------- */
@@ -384,6 +535,10 @@
     $$("[data-option-group]").forEach((group) => {
       const chips = $$("[data-option-chip]", group);
       const multi = group.dataset.optionGroup === "multi";
+      const targetName = group.dataset.optionTarget;
+      const hidden = targetName
+        ? group.closest("form")?.querySelector(`[data-option-hidden="${targetName}"]`)
+        : null;
       chips.forEach((chip) => {
         chip.addEventListener("click", () => {
           if (multi) {
@@ -391,6 +546,9 @@
           } else {
             chips.forEach((item) => item.classList.remove("is-active"));
             chip.classList.add("is-active");
+            if (hidden && chip.dataset.value !== undefined) {
+              hidden.value = chip.dataset.value;
+            }
           }
         });
       });
@@ -470,32 +628,12 @@
   }
 
   function initGenerateButtons() {
-    $$("[data-generate]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const result = button.closest("[data-workspace]")?.querySelector("[data-result]");
-        if (!result) return;
-
-        const empty = $("[data-result-empty]", result);
-        const loading = $("[data-result-loading]", result);
-        const content = $("[data-result-content]", result);
-        if (!content || button.disabled) return;
-
-        const original = button.innerHTML;
+    $$("[data-tool-form]").forEach((form) => {
+      form.addEventListener("submit", () => {
+        const button = $("[data-submit-loading]", form);
+        if (!button || button.disabled) return;
         button.disabled = true;
-        button.innerHTML = `<span class="loading-spinner"></span><span>${button.dataset.loadingLabel || "Creating…"}</span>`;
-        empty?.classList.add("hidden");
-        content.classList.add("hidden");
-        loading?.classList.remove("hidden");
-
-        setTimeout(() => {
-          loading?.classList.add("hidden");
-          content.classList.remove("hidden");
-          content.classList.add("animate-fade-up");
-          button.disabled = false;
-          button.innerHTML = original;
-          renderIcons();
-          toast(button.dataset.success || "Demo preview ready. Gemini wiring comes next.", "success");
-        }, 1250);
+        button.innerHTML = `<span class="loading-spinner"></span><span>${button.dataset.submitLoading || "Memproses…"}</span>`;
       });
     });
   }
@@ -748,7 +886,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     Chatbot demo
+     Chatbot (Live AI)
      --------------------------------------------------------------------- */
   function initChat() {
     const form = $("[data-chat-form]");
@@ -757,30 +895,22 @@
     const scroller = $("[data-chat-scroll]");
     if (!form || !input || !stream) return;
 
+    const sendUrl = form.dataset.sendUrl || "";
+    const csrfToken =
+      form.dataset.csrf ||
+      $("[name=csrfmiddlewaretoken]", form)?.value ||
+      "";
+    const submitBtn = $("[data-chat-submit]", form);
+    const titleNode = $("[data-chat-title]");
     const welcome = $("[data-chat-welcome]");
     const avatar = $("[data-chat-avatar]")?.getAttribute("src") || "";
-    let started = false;
+    let started = stream.children.length > 0;
+    let sending = false;
 
     const scroll = () => {
       if (scroller) scroller.scrollTop = scroller.scrollHeight;
     };
-
-    const respond = (message) => {
-      const text = message.toLowerCase();
-      if (/caption|instagram|social/.test(text)) {
-        return "Here are three warm caption directions you can steal:\n\n1. “Soft light, clear mind, and a fresh page. Ready to make something good today.”\n2. “A quiet corner, a coffee, and a hundred little ideas waiting to be built.”\n3. “Design is mostly listening. The rest is making room for what you heard.”\n\nWant me to make them shorter, punchier, or more playful?";
-      }
-      if (/translat/.test(text)) {
-        return "Happy to help with that. Send me the text and the target language — I'll keep the meaning intact and make sure it still sounds natural. For quick trials, the Translator tool is right here in your workspace.";
-      }
-      if (/study|plan|deadline|week/.test(text)) {
-        return "Let's make the week realistic, not perfect. Start with three anchors:\n\n• Mon–Tue: one 90-minute deep-work block each, on the hardest task.\n• Wed: a lighter review block plus a proper break.\n• Thu: one admin sprint for the small stuff that keeps piling up.\n\nLeave Friday deliberately unplanned — that's your buffer. Want me to turn this into a day-by-day checklist?";
-      }
-      if (/email|message|reply/.test(text)) {
-        return "Here's a friendly first draft:\n\n“Hi there — I've been quietly following your work and had a small idea that might be a nice fit. Would you be open to a 15-minute chat sometime next week? Either way, keep making lovely things.”\n\nTell me who it's for and I'll tune the tone.";
-      }
-      return "I'd love to think this through with you. In this UI preview I can show you how the conversation will feel — once Gemini is connected, I'll be able to research, reason and create alongside you properly.\n\nFor now: tell me a little more about what you're making, and I'll suggest a few directions.";
-    };
+    scroll();
 
     const addMessage = (role, text) => {
       const wrapper = document.createElement("div");
@@ -795,7 +925,7 @@
           <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-sm">
             <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
           </span>
-          <div class="chat-bubble-ai whitespace-pre-line">${escapeHtml(text)}</div>`;
+          <div class="chat-bubble-ai">${renderMarkdown(text)}</div>`;
       }
       stream.appendChild(wrapper);
       renderIcons();
@@ -821,9 +951,11 @@
       return node;
     };
 
-    const send = () => {
+    const send = async () => {
       const value = input.value.trim();
-      if (!value) return;
+      if (!value || sending || !sendUrl) return;
+      sending = true;
+      if (submitBtn) submitBtn.disabled = true;
       if (!started) {
         welcome?.classList.add("hidden");
         started = true;
@@ -832,10 +964,32 @@
       input.value = "";
       input.style.height = "auto";
       const typing = addTyping();
-      setTimeout(() => {
+
+      try {
+        const res = await fetch(sendUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": csrfToken,
+          },
+          body: JSON.stringify({ message: value }),
+        });
+        const data = await res.json();
         typing.remove();
-        addMessage("assistant", respond(value));
-      }, 950);
+        if (!res.ok || !data.ok) {
+          toast(data.error || "Gagal mendapatkan balasan AI.", "error");
+        } else {
+          addMessage("assistant", data.message?.content || "");
+          if (titleNode && data.title) titleNode.textContent = data.title;
+        }
+      } catch {
+        typing.remove();
+        toast("Koneksi ke server terputus. Coba lagi.", "error");
+      } finally {
+        sending = false;
+        if (submitBtn) submitBtn.disabled = false;
+        input.focus();
+      }
     };
 
     form.addEventListener("submit", (event) => {
@@ -860,6 +1014,32 @@
         input.value = button.dataset.suggestion || "";
         input.focus();
         input.dispatchEvent(new Event("input"));
+      });
+    });
+
+    $$("[data-new-chat-url]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const url = button.dataset.newChatUrl;
+        if (!url) return;
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "X-CSRFToken": csrfToken },
+          });
+          const data = await res.json();
+          if (data.ok && data.url) window.location.href = data.url;
+        } catch {
+          toast("Gagal membuat percakapan baru.", "error");
+        }
+      });
+    });
+
+    const chatSearch = $("[data-chat-search]");
+    chatSearch?.addEventListener("input", () => {
+      const q = chatSearch.value.trim().toLowerCase();
+      $$("[data-chat-session-item]").forEach((item) => {
+        const title = item.dataset.title || "";
+        item.classList.toggle("hidden", Boolean(q && !title.includes(q)));
       });
     });
   }
@@ -891,6 +1071,7 @@
     initSettingsTabs();
     initBioCounter();
     initAvatarPreview();
+    initMarkdownBlocks();
     initChat();
   }
 

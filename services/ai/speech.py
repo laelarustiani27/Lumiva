@@ -4,7 +4,7 @@ import asyncio
 import logging
 from pathlib import Path
 
-from . import gemini
+from . import gemini, groq
 from .exceptions import AIProviderError, AIValidationError
 from .languages import GTTS_LANG_CODES, TTS_VOICES, tts_voice_for_language
 
@@ -59,7 +59,14 @@ def synthesize_speech(text, voice=None, output_path=None, language_code=None):
 
 
 def transcribe_audio(path, mime_type="audio/mpeg", language_hint="auto"):
-    """Transcribe an audio file using Google Gemini API (never Groq)."""
+    """Transcribe an audio file using Groq Whisper primary with Gemini fallback."""
+    if groq.is_configured():
+        try:
+            return groq.transcribe(path, language=language_hint)
+        except AIValidationError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Groq STT failed, trying Gemini fallback: %s", exc)
     return gemini.transcribe(
         path, mime_type=mime_type, language_hint=language_hint or "auto"
     )
