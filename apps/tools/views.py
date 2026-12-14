@@ -16,7 +16,7 @@ from django.views.decorators.http import require_POST
 from services.ai import image_generation, llm, speech, translation, vision, youtube
 from services.ai.exceptions import AIError, AIValidationError
 from services.ai.files import audio_mime_for, image_mime_for
-from services.ai.languages import LANGUAGES, TTS_VOICES
+from services.ai.languages import LANGUAGES, TTS_VOICES, language_name
 from services.ai.limits import ensure_daily_quota
 from services.ai.prompts import CAPTION_STYLES, TOOL_PROMPTS, caption_prompt
 from services.ai.validation import validate_audio, validate_image, validate_text
@@ -58,7 +58,7 @@ def index(request):
         ]
 
     context = {
-        "page_title": "Tool AI",
+        "page_title": "Alat AI",
         "active": "tools",
         "tools": tools,
         "categories": categories,
@@ -186,19 +186,41 @@ def _run_tts_tool(tool, request):
 def _run_stt_tool(tool, request):
     upload = request.FILES.get("audio")
     extension = validate_audio(upload)
+    source_language = request.POST.get("language") or "auto"
+    target_language = request.POST.get("target_language") or "id"
+    valid_codes = {code for code, _name in LANGUAGES}
+    if source_language != "auto" and source_language not in valid_codes:
+        raise AIValidationError("Bahasa audio tidak dikenali.")
+    if target_language not in valid_codes:
+        raise AIValidationError("Bahasa hasil tidak dikenali.")
+
     path = _temp_upload(upload)
     try:
-        text = speech.transcribe_audio(
+        transcript = speech.transcribe_audio(
             path,
             mime_type=audio_mime_for(path),
-            language_hint=request.POST.get("language") or None,
+            language_hint=source_language,
+        )
+        translation_source = (
+            "auto" if source_language == target_language else source_language
+        )
+        text = translation.translate_text(
+            transcript,
+            source=translation_source,
+            target=target_language,
         )
     finally:
         Path(path).unlink(missing_ok=True)
     return {
         "input_text": f"Audio: {upload.name}",
         "output_text": text,
-        "metadata": {"filename": upload.name, "extension": extension},
+        "metadata": {
+            "filename": upload.name,
+            "extension": extension,
+            "source_language": source_language,
+            "target_language": target_language,
+            "target_language_name": language_name(target_language),
+        },
     }
 
 

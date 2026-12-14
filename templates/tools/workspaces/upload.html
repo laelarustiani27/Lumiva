@@ -27,23 +27,34 @@
     <div data-upload-file class="hidden w-full items-center gap-3 rounded-xl border border-lavender-100 bg-white p-3 text-left">
       <span class="icon-tile-sm tone-{{ tool.tone }}"><i data-lucide="{{ tool.icon }}" class="h-4 w-4"></i></span>
       <div class="min-w-0 flex-1">
-        <p class="truncate text-[11px] font-bold text-ink" data-upload-name>file-name</p>
-        <p class="mt-0.5 text-[9px] font-medium text-slate" data-upload-meta>File type · size</p>
+        <p class="truncate text-[11px] font-bold text-ink" data-upload-name>nama-file</p>
+        <p class="mt-0.5 text-[9px] font-medium text-slate" data-upload-meta>Jenis file · ukuran</p>
       </div>
       <button type="button" class="icon-btn-sm" data-remove-file aria-label="Hapus file"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>
     </div>
   </div>
 
   {% if tool.kind == 'upload_audio' %}
-    <div class="mt-4">
-      <label class="field-label text-[11px]" for="audio-language">Bahasa audio</label>
-      <select id="audio-language" name="language" class="select mt-1.5 h-10 text-[12px]">
-        <option value="auto" {% if not request.POST.language or request.POST.language == 'auto' %}selected{% endif %}>Deteksi otomatis</option>
-        {% for code, name in languages %}
-          <option value="{{ code }}" {% if request.POST.language == code %}selected{% endif %}>{{ name }}</option>
-        {% endfor %}
-      </select>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      <div>
+        <label class="field-label text-[11px]" for="audio-language">Bahasa audio</label>
+        <select id="audio-language" name="language" class="select mt-1.5 h-10 text-[12px]">
+          <option value="auto" {% if not request.POST.language or request.POST.language == 'auto' %}selected{% endif %}>Deteksi otomatis</option>
+          {% for code, name in languages %}
+            <option value="{{ code }}" {% if request.POST.language == code %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="field-label text-[11px]" for="audio-target-language">Bahasa hasil</label>
+        <select id="audio-target-language" name="target_language" class="select mt-1.5 h-10 text-[12px]">
+          {% for code, name in languages %}
+            <option value="{{ code }}" {% if request.POST.target_language == code or not request.POST.target_language and code == 'id' %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
     </div>
+    <p class="mt-2 text-[10px] font-medium text-slate">Seluruh transkrip akan diterjemahkan ke bahasa hasil yang dipilih.</p>
   {% endif %}
 
   <div class="mt-6 flex items-center justify-between gap-3 border-t border-line/70 pt-4">
@@ -67,7 +78,7 @@
   {% if result %}
     <div data-result-content>
       <div class="flex items-center justify-between gap-2 pt-4">
-        <span class="badge badge-mint"><i data-lucide="check" class="h-2.5 w-2.5"></i> Selesai</span>
+        <span class="badge badge-mint"><i data-lucide="check" class="h-2.5 w-2.5"></i> {% if tool.kind == 'upload_audio' %}Diterjemahkan ke {{ result.metadata.target_language_name }}{% else %}Selesai{% endif %}</span>
         <button type="button" class="icon-btn-sm" data-copy="#result-text" aria-label="Salin hasil"><i data-lucide="copy" class="h-3.5 w-3.5"></i></button>
       </div>
       <div class="mt-4 rounded-2xl border border-line bg-canvas/60 p-4">

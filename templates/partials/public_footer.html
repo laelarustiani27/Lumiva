@@ -6,62 +6,62 @@
   <div class="container-lv relative py-14 lg:py-16">
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
       <div class="lg:col-span-4">
-        <a href="{% url 'core:landing' %}" class="inline-flex items-center gap-2.5" aria-label="Lumiva home">
+        <a href="{% url 'core:landing' %}" class="inline-flex items-center gap-2.5" aria-label="Beranda Lumiva">
           {% include "partials/logo.html" %}
         </a>
         <p class="mt-4 max-w-xs text-[13px] leading-6 text-slate">
-          Ten thoughtful AI tools, one bright workspace. Make room for the ideas you actually want to finish.
+          Sepuluh alat AI yang dipikirkan matang, satu ruang kerja cerah. Beri ruang untuk ide yang benar-benar ingin kamu selesaikan.
         </p>
         {% include "partials/socials.html" with socials=creator.socials social_wrap_class="mt-5" %}
       </div>
 
       <div class="lg:col-span-2">
-        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate/60">Product</p>
+        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate/60">Produk</p>
         <ul class="mt-4 space-y-3 text-[12.5px] font-semibold text-slate">
-          <li><a href="{% url 'core:landing' %}#features" class="transition hover:text-ink">Features</a></li>
-          <li><a href="{% url 'tools:index' %}" class="transition hover:text-ink">AI tools</a></li>
-          <li><a href="{% url 'chatbot:index' %}" class="transition hover:text-ink">AI chatbot</a></li>
-          <li><a href="{% url 'tools:workspace' 'translator' %}" class="transition hover:text-ink">Translator</a></li>
+          <li><a href="{% url 'core:landing' %}#features" class="transition hover:text-ink">Fitur</a></li>
+          <li><a href="{% url 'tools:index' %}" class="transition hover:text-ink">Alat AI</a></li>
+          <li><a href="{% url 'chatbot:index' %}" class="transition hover:text-ink">Chatbot AI</a></li>
+          <li><a href="{% url 'tools:workspace' 'translator' %}" class="transition hover:text-ink">Penerjemah</a></li>
         </ul>
       </div>
 
       <div class="lg:col-span-2">
-        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate/60">Company</p>
+        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate/60">Perusahaan</p>
         <ul class="mt-4 space-y-3 text-[12.5px] font-semibold text-slate">
-          <li><a href="{% url 'core:landing' %}#about" class="transition hover:text-ink">About Lumiva</a></li>
-          <li><a href="{% url 'core:creator' %}" class="transition hover:text-ink">The creator</a></li>
-          <li><a href="{% url 'core:landing' %}#why" class="transition hover:text-ink">Why Lumiva</a></li>
-          <li><a href="mailto:hello@lumiva.app" class="transition hover:text-ink">Contact</a></li>
+          <li><a href="{% url 'core:landing' %}#about" class="transition hover:text-ink">Tentang Lumiva</a></li>
+          <li><a href="{% url 'core:creator' %}" class="transition hover:text-ink">Sang kreator</a></li>
+          <li><a href="{% url 'core:landing' %}#why" class="transition hover:text-ink">Kenapa Lumiva</a></li>
+          <li><a href="mailto:hello@lumiva.app" class="transition hover:text-ink">Kontak</a></li>
         </ul>
       </div>
 
       <div class="lg:col-span-4">
-        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate/60">Stay in the loop</p>
-        <p class="mt-4 text-[12.5px] leading-6 text-slate">One short note when something lovely ships. No noise, ever.</p>
+        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate/60">Dapatkan kabar</p>
+        <p class="mt-4 text-[12.5px] leading-6 text-slate">Satu catatan singkat setiap ada yang baru dan menyenangkan. Tanpa kebisingan, selalu.</p>
         <form class="mt-4 flex items-center gap-2" data-newsletter>
           <div class="input-wrap flex-1">
             <i data-lucide="mail" class="field-icon"></i>
-            <input type="email" required class="input h-11 text-[12.5px]" placeholder="you@example.com" aria-label="Email address">
+            <input type="email" required class="input h-11 text-[12.5px]" placeholder="kamu@contoh.com" aria-label="Alamat email">
           </div>
-          <button type="submit" class="btn btn-primary h-11 w-11 rounded-xl p-0" aria-label="Subscribe">
+          <button type="submit" class="btn btn-primary h-11 w-11 rounded-xl p-0" aria-label="Berlangganan">
             <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
           </button>
         </form>
-        <p class="mt-2 text-[10px] text-slate/70">By subscribing you agree to our friendly privacy policy.</p>
+        <p class="mt-2 text-[10px] text-slate/70">Dengan berlangganan, kamu setuju dengan kebijakan privasi kami yang ramah.</p>
       </div>
     </div>
 
     <div class="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-[11px] font-medium text-slate sm:flex-row sm:items-center sm:justify-between">
-      <p>© {% now "Y" %} Lumiva. Made with care in Indonesia.</p>
+      <p>© {% now "Y" %} Lumiva. Dibuat dengan hati di Indonesia.</p>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <span class="inline-flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> All systems calm</span>
+        <span class="inline-flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Semua sistem tenang</span>
         <a href="mailto:hello@lumiva.app" class="transition hover:text-ink">hello@lumiva.app</a>
-        <a href="{% url 'core:creator' %}" class="transition hover:text-ink">Creator portfolio</a>
+        <a href="{% url 'core:creator' %}" class="transition hover:text-ink">Tentang kreator</a>
       </div>
     </div>
 
     <div class="pointer-events-none mt-10 select-none overflow-hidden" aria-hidden="true">
-      <p class="font-extrabold leading-[0.72] tracking-[-0.07em] text-lavender-500/[0.06]" style="font-size: clamp(4rem, 13vw, 11rem);">create more.</p>
+      <p class="font-extrabold leading-[0.72] tracking-[-0.07em] text-lavender-500/[0.06]" style="font-size: clamp(4rem, 13vw, 11rem);">berkarya lebih.</p>
     </div>
   </div>
 </footer>

@@ -1,22 +1,22 @@
 {% extends "accounts/auth_base.html" %}
 
-{% block title %}Create account — Lumiva{% endblock %}
-{% block meta_description %}Create your free Lumiva account and bring ten AI creative tools into one bright workspace.{% endblock %}
+{% block title %}Buat akun — Lumiva{% endblock %}
+{% block meta_description %}Buat akun Lumiva gratis dan satukan sepuluh alat kreatif AI dalam satu ruang kerja cerah.{% endblock %}
 
-{% block auth_eyebrow %}Make it yours{% endblock %}
-{% block auth_title %}Make room for<br>more ideas.{% endblock %}
-{% block auth_copy %}Set up your calm corner in under a minute. Ten tools, your history, and every bright idea in one thoughtfully designed place.{% endblock %}
+{% block auth_eyebrow %}Jadikan milikmu{% endblock %}
+{% block auth_title %}Beri ruang untuk<br>lebih banyak ide.{% endblock %}
+{% block auth_copy %}Siapkan sudut tenangmu dalam waktu kurang dari satu menit. Sepuluh alat, riwayatmu, dan setiap ide cerah di satu tempat yang dirancang dengan penuh perhatian.{% endblock %}
 
 {% block auth_switch %}
-  Already have an account?
-  <a href="{% url 'accounts:login' %}" class="ml-1 font-bold text-lavender-600 transition hover:text-lavender-700">Sign in</a>
+  Sudah punya akun?
+  <a href="{% url 'accounts:login' %}" class="ml-1 font-bold text-lavender-600 transition hover:text-lavender-700">Masuk</a>
 {% endblock %}
 
 {% block auth_form %}
   <div>
-    <span class="eyebrow"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i> Join Lumiva</span>
-    <h2 class="mt-3 text-[32px] font-extrabold leading-[1.08] tracking-[-0.045em] text-ink sm:text-[36px]">Create your calm corner.</h2>
-    <p class="mt-2.5 text-[13px] leading-6 text-slate">A free account, ten tools, and a much tidier desk. Let's make something good.</p>
+    <span class="eyebrow"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i> Bergabung dengan Lumiva</span>
+    <h2 class="mt-3 text-[32px] font-extrabold leading-[1.08] tracking-[-0.045em] text-ink sm:text-[36px]">Ciptakan sudut tenangmu.</h2>
+    <p class="mt-2.5 text-[13px] leading-6 text-slate">Akun gratis, sepuluh alat, dan meja yang jauh lebih rapi. Mari buat sesuatu yang bagus.</p>
   </div>
 
   <form method="post" class="mt-6 space-y-4" novalidate data-register-form>
@@ -24,7 +24,7 @@
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="field">
-        <label class="field-label" for="full_name">Full name</label>
+        <label class="field-label" for="full_name">Nama lengkap</label>
         <div class="input-wrap">
           <i data-lucide="user-round" class="field-icon"></i>
           <input type="text" id="full_name" name="full_name" value="{{ form.full_name|default:'' }}" class="input {% if errors.full_name %}input-error{% endif %}" placeholder="Alya Prameswari" autocomplete="name" required>
@@ -33,7 +33,7 @@
       </div>
 
       <div class="field">
-        <label class="field-label" for="username">Username</label>
+        <label class="field-label" for="username">Nama pengguna</label>
         <div class="input-wrap">
           <i data-lucide="at-sign" class="field-icon"></i>
           <input type="text" id="username" name="username" value="{{ form.username|default:'' }}" class="input {% if errors.username %}input-error{% endif %}" placeholder="alya" autocomplete="username" required>
@@ -43,7 +43,7 @@
     </div>
 
     <div class="field">
-      <label class="field-label" for="email">Email address</label>
+      <label class="field-label" for="email">Alamat email</label>
       <div class="input-wrap">
         <i data-lucide="mail" class="field-icon"></i>
         <input type="email" id="email" name="email" value="{{ form.email|default:'' }}" class="input {% if errors.email %}input-error{% endif %}" placeholder="you@example.com" autocomplete="email" required>
@@ -53,11 +53,11 @@
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="field">
-        <label class="field-label" for="password">Password</label>
+        <label class="field-label" for="password">Kata sandi</label>
         <div class="input-wrap">
           <i data-lucide="lock-keyhole" class="field-icon"></i>
-          <input type="password" id="password" name="password" class="input pr-11 {% if errors.password %}input-error{% endif %}" placeholder="8+ characters" autocomplete="new-password" required data-password-input data-strength-input>
-          <button type="button" class="input-action" data-password-toggle aria-label="Show password">
+          <input type="password" id="password" name="password" class="input pr-11 {% if errors.password %}input-error{% endif %}" placeholder="8+ karakter" autocomplete="new-password" required data-password-input data-strength-input>
+          <button type="button" class="input-action" data-password-toggle aria-label="Tampilkan kata sandi">
             <i data-lucide="eye" class="h-4 w-4" data-eye-icon></i>
           </button>
         </div>
@@ -67,16 +67,16 @@
           <span class="h-1 flex-1 rounded-full bg-line"></span>
           <span class="h-1 flex-1 rounded-full bg-line"></span>
         </div>
-        <p class="text-[10px] font-medium text-slate/70" data-strength-label>Use 8+ characters with a number or symbol.</p>
+        <p class="text-[10px] font-medium text-slate/70" data-strength-label>Gunakan 8+ karakter dengan angka atau simbol.</p>
         {% if errors.password %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.password }}</p>{% endif %}
       </div>
 
       <div class="field">
-        <label class="field-label" for="confirm_password">Confirm password</label>
+        <label class="field-label" for="confirm_password">Konfirmasi kata sandi</label>
         <div class="input-wrap">
           <i data-lucide="shield-check" class="field-icon"></i>
-          <input type="password" id="confirm_password" name="confirm_password" class="input pr-11 {% if errors.confirm_password %}input-error{% endif %}" placeholder="Repeat password" autocomplete="new-password" required>
-          <button type="button" class="input-action" data-password-toggle aria-label="Show password">
+          <input type="password" id="confirm_password" name="confirm_password" class="input pr-11 {% if errors.confirm_password %}input-error{% endif %}" placeholder="Ulangi kata sandi" autocomplete="new-password" required>
+          <button type="button" class="input-action" data-password-toggle aria-label="Tampilkan kata sandi">
             <i data-lucide="eye" class="h-4 w-4" data-eye-icon></i>
           </button>
         </div>
@@ -88,26 +88,26 @@
       <label class="flex cursor-pointer items-start gap-2.5 text-[11.5px] leading-5 text-slate">
         <input type="checkbox" name="terms" class="check mt-0.5" {% if request.POST.terms %}checked{% endif %}>
         <span>
-          I agree to Lumiva's
-          <a href="#" class="font-bold text-lavender-600 hover:text-lavender-700" data-demo-toast="Terms are part of the final product — this UI preview doesn't include the legal pages yet.">Terms of Service</a>
-          and
-          <a href="#" class="font-bold text-lavender-600 hover:text-lavender-700" data-demo-toast="Privacy details will be added before launch.">Privacy Policy</a>.
+          Saya menyetujui
+          <a href="#" class="font-bold text-lavender-600 hover:text-lavender-700" data-demo-toast="Ketentuan layanan adalah bagian dari produk final — pratinjau UI ini belum menyertakan halaman legal.">Ketentuan Layanan</a>
+          dan
+          <a href="#" class="font-bold text-lavender-600 hover:text-lavender-700" data-demo-toast="Detail privasi akan ditambahkan sebelum peluncuran.">Kebijakan Privasi</a> Lumiva.
         </span>
       </label>
       {% if errors.terms %}<p class="mt-1 text-[10.5px] font-medium text-rose-500">{{ errors.terms }}</p>{% endif %}
     </div>
 
     <button type="submit" class="btn btn-primary btn-lg w-full justify-between">
-      <span>Create my account</span>
+      <span>Buat akun saya</span>
       <i data-lucide="arrow-right" class="h-4 w-4"></i>
     </button>
 
     <p class="text-center text-[10px] leading-5 text-slate/60">
-      This is a UI preview. Demo accounts live in your browser session — no database, no credit card, no noise.
+      Ini pratinjau UI. Akun demo tersimpan di sesi browser-mu — tanpa database, tanpa kartu kredit, tanpa gangguan.
     </p>
   </form>
 
   <p class="mt-5 text-center text-[11px] font-medium text-slate/60">
-    Prefer to look around first? <a href="{% url 'core:landing' %}" class="font-bold text-slate/80 transition hover:text-ink">Back to home</a>
+    Ingin melihat-lihat dulu? <a href="{% url 'core:landing' %}" class="font-bold text-slate/80 transition hover:text-ink">Kembali ke beranda</a>
   </p>
 {% endblock %}

@@ -34,7 +34,7 @@
     node.innerHTML = `
       <span class="icon-tile-sm ${style.tile} mt-0.5"><i data-lucide="${style.icon}" class="h-4 w-4"></i></span>
       <p class="flex-1 pt-0.5 text-[12px] font-semibold leading-5 text-ink">${escapeHtml(message)}</p>
-      <button type="button" class="icon-btn-sm -mr-1 mt-0.5" aria-label="Dismiss">
+      <button type="button" class="icon-btn-sm -mr-1 mt-0.5" aria-label="Tutup">
         <i data-lucide="x" class="h-3.5 w-3.5"></i>
       </button>`;
     root.appendChild(node);
@@ -337,7 +337,7 @@
     if (markRead) {
       markRead.addEventListener("click", () => {
         $("[data-notification-dot]")?.remove();
-        toast("All caught up. Notifications marked as read.", "info");
+        toast("Semua sudah dibaca. Notifikasi ditandai selesai.", "info");
       });
     }
   }
@@ -353,7 +353,7 @@
         if (!input) return;
         const showing = input.type === "text";
         input.type = showing ? "password" : "text";
-        button.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+        button.setAttribute("aria-label", showing ? "Tampilkan kata sandi" : "Sembunyikan kata sandi");
         button.innerHTML = `<i data-lucide="${showing ? "eye" : "eye-off"}" class="h-4 w-4"></i>`;
         renderIcons();
       });
@@ -369,11 +369,11 @@
       if (!bars.length) return;
 
       const labels = [
-        "Use 8+ characters with a number or symbol.",
-        "A little short — add a few more characters.",
-        "Getting there. Add a number or symbol.",
-        "Nice and sturdy. One more special touch?",
-        "Beautifully strong password.",
+        "Gunakan 8+ karakter dengan angka atau simbol.",
+        "Masih agak pendek — tambahkan beberapa karakter lagi.",
+        "Hampir cukup. Tambahkan angka atau simbol.",
+        "Sudah cukup kuat. Beri satu sentuhan khusus lagi?",
+        "Kata sandi sangat kuat.",
       ];
       const colours = ["bg-line", "bg-rose-300", "bg-amber-300", "bg-sky-400", "bg-emerald-400"];
 
@@ -415,7 +415,7 @@
           password.value = button.dataset.demoPassword || "lumiva123";
           password.dispatchEvent(new Event("input", { bubbles: true }));
         }
-        toast("Demo credentials filled in. Ready when you are.", "info");
+        toast("Kredensial demo sudah diisi. Siap saat kamu siap.", "info");
         password?.focus();
       });
     });
@@ -430,7 +430,7 @@
       if (!trigger) return;
       const href = trigger.getAttribute("href");
       if (!href || href === "#") event.preventDefault();
-      toast(trigger.dataset.demoToast || "This is a UI preview — the action isn't connected yet.", "info");
+      toast(trigger.dataset.demoToast || "Ini pratinjau UI — aksi ini belum terhubung.", "info");
     });
   }
 
@@ -443,7 +443,7 @@
           input.reportValidity();
           return;
         }
-        toast("You're on the list. One bright note, now and then.", "success");
+        toast("Kamu sudah masuk daftar. Kabar baik, sesekali saja.", "success");
         form.reset();
       });
     });
@@ -493,7 +493,7 @@
         card.style.display = match ? "" : "none";
         if (match) visible += 1;
       });
-      if (count) count.textContent = `Showing ${visible} of ${cards.length} tools`;
+      if (count) count.textContent = `Menampilkan ${visible} dari ${cards.length} alat`;
       if (empty) empty.classList.toggle("hidden", visible !== 0);
     };
 
@@ -648,7 +648,7 @@
 
         try {
           await navigator.clipboard.writeText(text);
-          toast("Copied to clipboard.", "success");
+          toast("Disalin ke papan klip.", "success");
         } catch {
           const area = document.createElement("textarea");
           area.value = text;
@@ -658,7 +658,7 @@
           area.select();
           document.execCommand("copy");
           area.remove();
-          toast("Copied to clipboard.", "success");
+          toast("Disalin ke papan klip.", "success");
         }
       });
     });
@@ -684,7 +684,7 @@
         const temp = source.value;
         source.value = target.value;
         target.value = temp;
-        toast("Languages swapped.", "info");
+        toast("Bahasa ditukar.", "info");
       });
     });
 
@@ -694,7 +694,7 @@
         button.dataset.playing = String(!playing);
         button.innerHTML = `<i data-lucide="${playing ? "play" : "pause"}" class="h-4 w-4 ${playing ? "ml-0.5" : ""} fill-current"></i>`;
         renderIcons();
-        toast(playing ? "Preview paused." : "Playing the demo audio preview.", "info");
+        toast(playing ? "Pratinjau dijeda." : "Memutar pratinjau audio demo.", "info");
       });
     });
   }
@@ -726,7 +726,7 @@
         if (match) visible += 1;
       });
       const total = rows.filter((row) => row.dataset.removed !== "true").length;
-      if (count) count.textContent = `${visible} of ${total} activities`;
+      if (count) count.textContent = `${visible} dari ${total} aktivitas`;
       if (empty) empty.classList.toggle("hidden", visible !== 0);
     };
 
@@ -735,7 +735,7 @@
     status?.addEventListener("change", apply);
 
     $("[data-history-export]")?.addEventListener("click", () => {
-      toast("Export started. Your activity report will be ready shortly.", "info");
+      toast("Ekspor dimulai. Laporan aktivitasmu akan segera siap.", "info");
     });
 
     // Detail modal
@@ -804,7 +804,7 @@
           row.remove();
           apply();
         }, 240);
-        toast("Activity removed from your history.", "info");
+        toast("Aktivitas dihapus dari riwayatmu.", "info");
       });
     });
 
@@ -866,11 +866,11 @@
       const file = input.files?.[0];
       if (!file) return;
       if (!file.type.startsWith("image/")) {
-        toast("Please choose a JPG, PNG or WEBP image.", "error");
+        toast("Pilih gambar JPG, PNG, atau WEBP.", "error");
         return;
       }
       if (file.size > 5 * 1024 * 1024) {
-        toast("That image is a little too big — 5 MB max.", "warning");
+        toast("Gambarnya sedikit terlalu besar — maksimal 5 MB.", "warning");
         return;
       }
       if (filename) filename.textContent = file.name;
@@ -878,7 +878,7 @@
         const reader = new FileReader();
         reader.onload = (event) => {
           preview.src = event.target.result;
-          toast("New photo ready. Save your profile to keep it.", "info");
+          toast("Foto baru siap. Simpan profil untuk menyimpannya.", "info");
         };
         reader.readAsDataURL(file);
       }

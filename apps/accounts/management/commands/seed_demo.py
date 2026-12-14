@@ -4,11 +4,7 @@ Usage:
     python manage.py seed_demo
 """
 
-from pathlib import Path
-
-from django.conf import settings
 from django.contrib.auth.models import User
-from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
 
 from apps.accounts.data import DEMO_EMAIL, DEMO_PASSWORD, DEMO_USERNAME
@@ -37,7 +33,7 @@ class Command(BaseCommand):
 
         profile, _ = Profile.objects.get_or_create(user=user)
         profile.full_name = "Alya Prameswari"
-        profile.role = "Creative technologist"
+        profile.role = "Teknolog kreatif"
         profile.bio = (
             "Design-minded developer yang mengubah ide kecil sehari-hari menjadi "
             "pengalaman digital yang tenang dan berguna. Sedang membangun Lumiva."
@@ -45,14 +41,9 @@ class Command(BaseCommand):
         profile.location = "Jakarta, Indonesia"
         profile.timezone = "Asia/Jakarta"
 
-        if not profile.avatar:
-            source = Path(settings.BASE_DIR) / "static" / "images" / "creator-portrait.jpg"
-            if source.exists():
-                profile.avatar.save(
-                    "demo-alya.jpg",
-                    ContentFile(source.read_bytes()),
-                    save=False,
-                )
+        if profile.avatar and "demo-alya" in profile.avatar.name:
+            profile.avatar.delete(save=False)
+            profile.avatar = ""
         profile.save()
 
         preferences, _ = UserPreference.objects.get_or_create(user=user)

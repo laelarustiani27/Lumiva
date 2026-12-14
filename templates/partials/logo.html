@@ -1,8 +1,6 @@
+{% load static %}
 {% comment %}Lumiva brand mark. Pass logo_light=True for light text.{% endcomment %}
 <span class="logo-mark" aria-hidden="true">
-  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 6.5C21.3 17.4 24.8 20.9 35.5 22.2C24.8 23.5 21.3 27 20 37.5C18.7 27 15.2 23.5 4.5 22.2C15.2 20.9 18.7 17.4 20 6.5Z" fill="white"/>
-    <circle cx="29.6" cy="10.4" r="1.9" fill="white" fill-opacity="0.7"/>
-  </svg>
+  <img src="{% static 'images/lumiva.png' %}" alt="">
 </span>
 <span class="logo-word {% if logo_light %}text-white{% endif %}">lumiva</span>

@@ -16,7 +16,7 @@ Built with Django, Tailwind CSS and vanilla JavaScript.
 
 | Area | What is inside |
 | --- | --- |
-| Public | Landing page, creator portfolio, sign in, sign up |
+| Public | Landing page, creator page, sign in, sign up |
 | Workspace | Overview dashboard, AI tools library, 10 tool workspaces, AI chatbot |
 | Personal | Profile, history, settings (account, appearance, language, notifications, security) |
 
@@ -82,6 +82,46 @@ npm run check       # python manage.py check
 Tailwind scans templates and JavaScript, so after editing markup run
 `npm run css:build` (or keep `css:watch` running).
 
+### Docker
+
+The repository ships with a production-style Docker setup: Gunicorn + WhiteNoise
+for the Django app and MySQL 8 for the database.
+
+```powershell
+# 1. (Optional) create local configuration; Docker has safe defaults
+Copy-Item .env.example .env
+
+# 2. Build and start the app + database
+docker compose up --build -d
+
+# 3. Follow logs
+docker compose logs -f web
+
+# 4. Open http://localhost:8000
+```
+
+The demo account is created automatically on first boot
+(`alya@lumiva.app` / `lumiva123`). Set `SEED_DEMO=0` in `.env` to skip it.
+
+Useful commands:
+
+```powershell
+docker compose ps
+docker compose exec web python manage.py createsuperuser
+docker compose exec db mysql -ulumiva -plumiva lumiva
+docker compose down            # stop, keep MySQL + media data
+docker compose down -v         # stop and delete all Docker data
+```
+
+Data persistence:
+
+- `mysql_data` volume — MySQL database
+- `media_data` volume — uploaded images/audio
+
+The container runs with `DJANGO_DEBUG=0`, so static files are collected and
+served by WhiteNoise. Media files are served by Django from the mounted volume;
+for high-traffic deployments put nginx/CDN in front.
+
 ---
 
 ## Routes
@@ -89,7 +129,7 @@ Tailwind scans templates and JavaScript, so after editing markup run
 | Route | Page |
 | --- | --- |
 | `/` | Landing page |
-| `/about-creator/` | Creator portfolio / about the maker |
+| `/about-creator/` | About the creator (Laela Rustiani) |
 | `/accounts/login/` | Sign in |
 | `/accounts/register/` | Create account |
 | `/dashboard/` | Workspace overview |
@@ -117,7 +157,7 @@ is present.
 Lumiva/
 ├─ config/                  # settings, URLs, WSGI/ASGI
 ├─ apps/
-│  ├─ core/                 # landing + creator portfolio
+│  ├─ core/                 # landing + creator page
 │  ├─ accounts/             # demo auth, profile, settings, context processors
 │  ├─ dashboard/            # workspace overview
 │  ├─ tools/                # catalogue, library, workspaces, history

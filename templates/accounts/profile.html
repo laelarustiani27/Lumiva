@@ -1,7 +1,7 @@
 {% extends "base_app.html" %}
 {% load static %}
 
-{% block title %}My profile — Lumiva{% endblock %}
+{% block title %}Profil saya — Lumiva{% endblock %}
 
 {% block app_content %}
 <div class="space-y-6">
@@ -9,9 +9,9 @@
   <section class="card overflow-hidden">
     <div class="relative h-32 sm:h-40" style="background: linear-gradient(120deg, #E9E1FF 0%, #DCEBFF 48%, #C9F0E8 100%);">
       <div class="pointer-events-none absolute inset-0 opacity-60" style="background-image: radial-gradient(rgba(255,255,255,.7) 1px, transparent 1px); background-size: 18px 18px;"></div>
-      <img src="{% static 'images/bloom.svg' %}" alt="" class="pointer-events-none absolute -right-8 -top-10 h-48 w-48 opacity-70 sm:right-8">
-      <button type="button" class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-lg border border-white/60 bg-white/70 px-2.5 py-1.5 text-[9.5px] font-bold text-slate backdrop-blur transition hover:bg-white" data-demo-toast="Cover photos arrive with the live profile backend.">
-        <i data-lucide="image-plus" class="h-3 w-3"></i> Change cover
+      <img src="{% static 'images/lumiva.png' %}" alt="" class="pointer-events-none absolute -right-8 -top-10 h-48 w-48 opacity-70 sm:right-8">
+      <button type="button" class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-lg border border-white/60 bg-white/70 px-2.5 py-1.5 text-[9.5px] font-bold text-slate backdrop-blur transition hover:bg-white" data-demo-toast="Foto sampul akan hadir bersama backend profil langsung.">
+        <i data-lucide="image-plus" class="h-3 w-3"></i> Ganti sampul
       </button>
     </div>
 
@@ -22,7 +22,7 @@
             <div class="h-[92px] w-[92px] overflow-hidden rounded-[26px] border-4 border-white bg-canvas shadow-lift sm:h-[108px] sm:w-[108px]">
               <img src="{{ lumiva_user.avatar_url }}" alt="{{ lumiva_user.name }}" class="h-full w-full object-cover" data-avatar-preview>
             </div>
-            <label class="absolute -bottom-1 -right-1 grid h-8 w-8 cursor-pointer place-items-center rounded-full border-2 border-white bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-md transition hover:brightness-105" title="Change photo">
+            <label class="absolute -bottom-1 -right-1 grid h-8 w-8 cursor-pointer place-items-center rounded-full border-2 border-white bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-md transition hover:brightness-105" title="Ganti foto">
               <i data-lucide="camera" class="h-3.5 w-3.5"></i>
               <input type="file" accept="image/*" class="hidden" form="profile-form" name="avatar" data-avatar-input>
             </label>
@@ -30,7 +30,7 @@
           <div class="min-w-0 pb-1">
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-[22px] font-extrabold tracking-[-0.045em] text-ink sm:text-[26px]">{{ lumiva_user.name }}</h1>
-              <span class="badge badge-lavender"><i data-lucide="badge-check" class="h-2.5 w-2.5"></i> Creator</span>
+              <span class="badge badge-lavender"><i data-lucide="badge-check" class="h-2.5 w-2.5"></i> Kreator</span>
             </div>
             <p class="mt-1 text-[11.5px] font-semibold text-slate">@{{ lumiva_user.username }} <span class="text-slate/30">·</span> {{ lumiva_user.role }}</p>
           </div>
@@ -39,11 +39,11 @@
         <div class="flex flex-wrap items-center gap-2">
           <a href="{% url 'core:creator' %}" class="btn btn-outline">
             <i data-lucide="external-link" class="h-4 w-4"></i>
-            View portfolio
+            Lihat portofolio
           </a>
           <button type="submit" form="profile-form" class="btn btn-primary">
             <i data-lucide="save" class="h-4 w-4"></i>
-            Save changes
+            Simpan perubahan
           </button>
         </div>
       </div>
@@ -52,7 +52,7 @@
         <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="h-3 w-3 text-lavender-500"></i> {{ lumiva_user.location }}</span>
         <span class="inline-flex items-center gap-1.5"><i data-lucide="mail" class="h-3 w-3 text-lavender-500"></i> {{ lumiva_user.email }}</span>
         <span class="inline-flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3 w-3 text-lavender-500"></i> {{ lumiva_user.timezone }}</span>
-        <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-3 w-3 text-lavender-500"></i> Joined {{ lumiva_user.joined }}</span>
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-3 w-3 text-lavender-500"></i> Bergabung {{ lumiva_user.joined }}</span>
       </div>
 
       <div class="mt-4 grid grid-cols-3 gap-2.5">
@@ -72,8 +72,8 @@
       <section class="card p-5 sm:p-6">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h2 class="text-[15px] font-extrabold tracking-[-0.03em] text-ink">Profile details</h2>
-            <p class="mt-0.5 text-[10.5px] font-medium text-slate">How you show up across your workspace and portfolio.</p>
+            <h2 class="text-[15px] font-extrabold tracking-[-0.03em] text-ink">Detail profil</h2>
+            <p class="mt-0.5 text-[10.5px] font-medium text-slate">Bagaimana kamu tampil di ruang kerja dan portofoliomu.</p>
           </div>
           <span class="icon-tile-sm tone-lavender h-8 w-8"><i data-lucide="user-round" class="h-3.5 w-3.5"></i></span>
         </div>
@@ -84,12 +84,12 @@
 
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="field">
-              <label class="field-label" for="name">Full name</label>
+              <label class="field-label" for="name">Nama lengkap</label>
               <input type="text" id="name" name="name" value="{{ lumiva_user.name }}" class="input {% if errors.name %}input-error{% endif %}" autocomplete="name" required>
               {% if errors.name %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.name }}</p>{% endif %}
             </div>
             <div class="field">
-              <label class="field-label" for="username">Username</label>
+              <label class="field-label" for="username">Nama pengguna</label>
               <div class="input-wrap">
                 <i data-lucide="at-sign" class="field-icon"></i>
                 <input type="text" id="username" name="username" value="{{ lumiva_user.username }}" class="input {% if errors.username %}input-error{% endif %}" autocomplete="username" required>
@@ -100,7 +100,7 @@
 
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="field">
-              <label class="field-label" for="email">Email address</label>
+              <label class="field-label" for="email">Alamat email</label>
               <div class="input-wrap">
                 <i data-lucide="mail" class="field-icon"></i>
                 <input type="email" id="email" name="email" value="{{ lumiva_user.email }}" class="input {% if errors.email %}input-error{% endif %}" autocomplete="email" required>
@@ -108,7 +108,7 @@
               {% if errors.email %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.email }}</p>{% endif %}
             </div>
             <div class="field">
-              <label class="field-label" for="timezone">Timezone</label>
+              <label class="field-label" for="timezone">Zona waktu</label>
               <select id="timezone" name="timezone" class="select">
                 <option {% if lumiva_user.timezone == 'Asia/Jakarta (GMT+7)' %}selected{% endif %}>Asia/Jakarta (GMT+7)</option>
                 <option {% if lumiva_user.timezone == 'Asia/Makassar (GMT+8)' %}selected{% endif %}>Asia/Makassar (GMT+8)</option>
@@ -121,10 +121,10 @@
 
           <div class="field">
             <div class="field-label">
-              <label for="bio">Short bio</label>
+              <label for="bio">Bio singkat</label>
               <span class="text-[10px] font-semibold text-slate/60" data-bio-count>0 / 240</span>
             </div>
-            <textarea id="bio" name="bio" rows="3" maxlength="240" class="textarea min-h-[90px]" data-bio-input placeholder="A line or two about what you make…">{{ lumiva_user.bio }}</textarea>
+            <textarea id="bio" name="bio" rows="3" maxlength="240" class="textarea min-h-[90px]" data-bio-input placeholder="Satu-dua baris tentang apa yang kamu buat…">{{ lumiva_user.bio }}</textarea>
             {% if errors.bio %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.bio }}</p>{% endif %}
           </div>
 
@@ -132,22 +132,22 @@
             <div class="flex items-center gap-2.5">
               <span class="icon-tile-sm tone-sky h-8 w-8 shrink-0"><i data-lucide="image-up" class="h-3.5 w-3.5"></i></span>
               <div class="min-w-0">
-                <p class="text-[10.5px] font-extrabold text-ink">Profile photo</p>
-                <p class="truncate text-[9.5px] font-medium text-slate" data-avatar-filename>JPG, PNG or WEBP · up to 5 MB</p>
+                <p class="text-[10.5px] font-extrabold text-ink">Foto profil</p>
+                <p class="truncate text-[9.5px] font-medium text-slate" data-avatar-filename>JPG, PNG, atau WEBP · maks 5 MB</p>
               </div>
             </div>
             <label class="btn btn-outline btn-sm shrink-0 cursor-pointer bg-white">
-              <i data-lucide="upload" class="h-3.5 w-3.5"></i> Choose photo
+              <i data-lucide="upload" class="h-3.5 w-3.5"></i> Pilih foto
               <input type="file" accept="image/*" class="hidden" form="profile-form" name="avatar" data-avatar-input>
             </label>
           </div>
           {% if errors.avatar %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.avatar }}</p>{% endif %}
 
           <div class="flex items-center justify-end gap-2 border-t border-line/70 pt-4">
-            <a href="{% url 'profile' %}" class="btn btn-ghost">Cancel</a>
+            <a href="{% url 'profile' %}" class="btn btn-ghost">Batal</a>
             <button type="submit" class="btn btn-primary">
               <i data-lucide="check" class="h-4 w-4"></i>
-              Save profile
+              Simpan profil
             </button>
           </div>
         </form>
@@ -157,8 +157,8 @@
       <section class="card p-5 sm:p-6">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h2 class="text-[15px] font-extrabold tracking-[-0.03em] text-ink">Password &amp; security</h2>
-            <p class="mt-0.5 text-[10.5px] font-medium text-slate">A quiet, boring password is a very good thing.</p>
+            <h2 class="text-[15px] font-extrabold tracking-[-0.03em] text-ink">Kata sandi &amp; keamanan</h2>
+            <p class="mt-0.5 text-[10.5px] font-medium text-slate">Kata sandi yang tenang dan membosankan itu hal yang sangat bagus.</p>
           </div>
           <span class="icon-tile-sm tone-mint h-8 w-8"><i data-lucide="lock-keyhole" class="h-3.5 w-3.5"></i></span>
         </div>
@@ -168,31 +168,31 @@
           <input type="hidden" name="form" value="password">
 
           <div class="field">
-            <label class="field-label" for="current_password">Current password</label>
+            <label class="field-label" for="current_password">Kata sandi saat ini</label>
             <div class="input-wrap">
               <i data-lucide="key-round" class="field-icon"></i>
-              <input type="password" id="current_password" name="current_password" class="input pr-11 {% if errors.current_password %}input-error{% endif %}" placeholder="Your current password" autocomplete="current-password">
-              <button type="button" class="input-action" data-password-toggle aria-label="Show password"><i data-lucide="eye" class="h-4 w-4" data-eye-icon></i></button>
+              <input type="password" id="current_password" name="current_password" class="input pr-11 {% if errors.current_password %}input-error{% endif %}" placeholder="Kata sandi kamu saat ini" autocomplete="current-password">
+              <button type="button" class="input-action" data-password-toggle aria-label="Tampilkan kata sandi"><i data-lucide="eye" class="h-4 w-4" data-eye-icon></i></button>
             </div>
             {% if errors.current_password %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.current_password }}</p>{% endif %}
           </div>
 
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="field">
-              <label class="field-label" for="new_password">New password</label>
+              <label class="field-label" for="new_password">Kata sandi baru</label>
               <div class="input-wrap">
                 <i data-lucide="lock-keyhole" class="field-icon"></i>
-                <input type="password" id="new_password" name="new_password" class="input pr-11 {% if errors.new_password %}input-error{% endif %}" placeholder="8+ characters" autocomplete="new-password">
-                <button type="button" class="input-action" data-password-toggle aria-label="Show password"><i data-lucide="eye" class="h-4 w-4" data-eye-icon></i></button>
+                <input type="password" id="new_password" name="new_password" class="input pr-11 {% if errors.new_password %}input-error{% endif %}" placeholder="Minimal 8 karakter" autocomplete="new-password">
+                <button type="button" class="input-action" data-password-toggle aria-label="Tampilkan kata sandi"><i data-lucide="eye" class="h-4 w-4" data-eye-icon></i></button>
               </div>
               {% if errors.new_password %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.new_password }}</p>{% endif %}
             </div>
             <div class="field">
-              <label class="field-label" for="confirm_password">Confirm new password</label>
+              <label class="field-label" for="confirm_password">Konfirmasi kata sandi baru</label>
               <div class="input-wrap">
                 <i data-lucide="shield-check" class="field-icon"></i>
-                <input type="password" id="confirm_password" name="confirm_password" class="input pr-11 {% if errors.confirm_password %}input-error{% endif %}" placeholder="Repeat new password" autocomplete="new-password">
-                <button type="button" class="input-action" data-password-toggle aria-label="Show password"><i data-lucide="eye" class="h-4 w-4" data-eye-icon></i></button>
+                <input type="password" id="confirm_password" name="confirm_password" class="input pr-11 {% if errors.confirm_password %}input-error{% endif %}" placeholder="Ulangi kata sandi baru" autocomplete="new-password">
+                <button type="button" class="input-action" data-password-toggle aria-label="Tampilkan kata sandi"><i data-lucide="eye" class="h-4 w-4" data-eye-icon></i></button>
               </div>
               {% if errors.confirm_password %}<p class="text-[10.5px] font-medium text-rose-500">{{ errors.confirm_password }}</p>{% endif %}
             </div>
@@ -201,7 +201,7 @@
           <div class="flex items-center justify-end border-t border-line/70 pt-4">
             <button type="submit" class="btn btn-outline">
               <i data-lucide="shield-check" class="h-4 w-4"></i>
-              Update password
+              Perbarui kata sandi
             </button>
           </div>
         </form>
@@ -212,41 +212,41 @@
     <aside class="space-y-4">
       <section class="card p-4">
         <div class="flex items-center justify-between">
-          <h2 class="text-[12.5px] font-extrabold text-ink">Your plan</h2>
+          <h2 class="text-[12.5px] font-extrabold text-ink">Paket kamu</h2>
           <span class="badge badge-lavender">{{ lumiva_user.plan }}</span>
         </div>
-        <p class="mt-2 text-[10.5px] leading-5 text-slate">All ten tools, unlimited history and a very tidy desk. No credit card needed in this preview.</p>
+        <p class="mt-2 text-[10.5px] leading-5 text-slate">Sepuluh alat, riwayat tanpa batas, dan meja yang sangat rapi. Tanpa kartu kredit di pratinjau ini.</p>
         <div class="mt-3 space-y-2">
-          <div class="flex items-center gap-2 text-[10px] font-semibold text-slate"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-emerald-500"></i> 10 AI tools included</div>
-          <div class="flex items-center gap-2 text-[10px] font-semibold text-slate"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-emerald-500"></i> Unlimited history</div>
-          <div class="flex items-center gap-2 text-[10px] font-semibold text-slate"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-emerald-500"></i> Private by default</div>
+          <div class="flex items-center gap-2 text-[10px] font-semibold text-slate"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-emerald-500"></i> 10 alat AI sudah termasuk</div>
+          <div class="flex items-center gap-2 text-[10px] font-semibold text-slate"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-emerald-500"></i> Riwayat tanpa batas</div>
+          <div class="flex items-center gap-2 text-[10px] font-semibold text-slate"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-emerald-500"></i> Privat secara bawaan</div>
         </div>
-        <button type="button" class="btn btn-soft btn-sm mt-3 w-full" data-demo-toast="Upgrade flows are part of the final product — not this UI preview.">Explore paid plans</button>
+        <button type="button" class="btn btn-soft btn-sm mt-3 w-full" data-demo-toast="Alur upgrade adalah bagian dari produk final — bukan pratinjau UI ini.">Jelajahi paket berbayar</button>
       </section>
 
       <section class="card p-4">
         <div class="flex items-center gap-2">
           <i data-lucide="sparkles" class="h-4 w-4 text-lavender-500"></i>
-          <h2 class="text-[12.5px] font-extrabold text-ink">A little profile tip</h2>
+          <h2 class="text-[12.5px] font-extrabold text-ink">Sedikit tips profil</h2>
         </div>
-        <p class="mt-2 text-[10.5px] leading-5 text-slate">Your bio appears on your public creator page. Keep it short, warm, and written in your own voice — that's the part people remember.</p>
+        <p class="mt-2 text-[10.5px] leading-5 text-slate">Bio kamu tampil di halaman kreator publikmu. Buat singkat, hangat, dan dengan gaya bahasamu sendiri — itulah bagian yang orang ingat.</p>
         <a href="{% url 'core:creator' %}" class="mt-2.5 inline-flex items-center gap-1 text-[10px] font-bold text-lavender-600 hover:text-lavender-700">
-          Preview public page <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
+          Pratinjau halaman publik <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
         </a>
       </section>
 
       <section class="card p-4">
         <div class="flex items-center gap-2">
           <i data-lucide="shield-check" class="h-4 w-4 text-emerald-500"></i>
-          <h2 class="text-[12.5px] font-extrabold text-ink">Privacy</h2>
+          <h2 class="text-[12.5px] font-extrabold text-ink">Privasi</h2>
         </div>
         <div class="mt-3 space-y-2">
           <div class="flex items-center justify-between rounded-lg border border-line bg-canvas/60 px-2.5 py-2">
-            <span class="text-[10px] font-semibold text-slate">Public profile</span>
+            <span class="text-[10px] font-semibold text-slate">Profil publik</span>
             <span class="switch"><input type="checkbox" checked><span class="switch-track"></span></span>
           </div>
           <div class="flex items-center justify-between rounded-lg border border-line bg-canvas/60 px-2.5 py-2">
-            <span class="text-[10px] font-semibold text-slate">Show in directory</span>
+            <span class="text-[10px] font-semibold text-slate">Tampilkan di direktori</span>
             <span class="switch"><input type="checkbox"><span class="switch-track"></span></span>
           </div>
         </div>

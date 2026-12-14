@@ -10,22 +10,22 @@ DEFAULT_USER = {
     "name": "Alya Prameswari",
     "username": "alya",
     "email": DEMO_EMAIL,
-    "role": "Creative technologist",
+    "role": "Teknolog kreatif",
     "bio": (
-        "Design-minded developer turning small, everyday ideas into calm and "
-        "useful digital experiences. Currently building Lumiva."
+        "Developer berjiwa desain yang mengubah ide kecil sehari-hari menjadi "
+        "pengalaman digital yang tenang dan berguna. Sedang membangun Lumiva."
     ),
     "location": "Jakarta, Indonesia",
     "timezone": "Asia/Jakarta (GMT+7)",
-    "language": "English (United States)",
-    "joined": "March 2025",
-    "plan": "Free plan",
+    "language": "Bahasa Indonesia",
+    "joined": "Maret 2025",
+    "plan": "Paket gratis",
     "avatar": "",
 }
 
 DEFAULT_PREFERENCES = {
-    "interface_language": "English",
-    "ai_language": "English",
+    "interface_language": "Bahasa Indonesia",
+    "ai_language": "Bahasa Indonesia",
     "date_format": "DD MMM YYYY",
     "density": "comfortable",
     "accent": "lavender",

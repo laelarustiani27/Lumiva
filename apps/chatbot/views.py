@@ -80,7 +80,7 @@ def index(request):
 
     preference, _ = UserPreference.objects.get_or_create(user=request.user)
     context = {
-        "page_title": "AI Chatbot",
+        "page_title": "Chatbot AI",
         "active": "chatbot",
         "sessions": sessions,
         "chat_session": active,

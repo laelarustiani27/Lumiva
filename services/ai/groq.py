@@ -64,6 +64,11 @@ def _timeout():
     return max(int(getattr(settings, "AI_REQUEST_TIMEOUT", 60)), 15)
 
 
+def _whisper_language_code(language):
+    """Convert UI language tags to the ISO-639-1 codes expected by Whisper."""
+    return language.split("-", 1)[0].lower()
+
+
 def chat(messages, system_prompt=None, temperature=0.7, max_tokens=1600):
     keys = _api_keys()
     if not keys:
@@ -165,7 +170,12 @@ def translate_text(text, source="auto", target="en", tone=""):
     tone_instruction = f" Gunakan gaya bahasa {tone}." if tone else ""
 
     prompt = (
-        f"Terjemahkan teks berikut dari bahasa {source_label} ke bahasa {target_label}.{tone_instruction}\n"
+        f"Terjemahkan SELURUH teks berikut dari bahasa {source_label} ke bahasa "
+        f"{target_label} (kode {target}).{tone_instruction}\n"
+        f"Seluruh hasil wajib menggunakan bahasa {target_label}. Teks sumber mungkin "
+        "berisi beberapa bahasa; terjemahkan semua kalimat dan frasa, termasuk bagian "
+        "yang sudah berbahasa Inggris. Jangan sisakan kalimat dalam bahasa Inggris "
+        "kecuali bahasa tujuan memang Inggris.\n"
         "Pertahankan makna asli, konteks, nama diri, angka, dan tanda baca secara akurat "
         "tanpa mengarang informasi tambahan.\n"
         "Kembalikan HANYA teks hasil terjemahan tanpa catatan, penjelasan, atau tanda kutip pembungkus.\n\n"
@@ -173,6 +183,11 @@ def translate_text(text, source="auto", target="en", tone=""):
     )
     translated = chat(
         [{"role": "user", "content": prompt}],
+        system_prompt=(
+            "Anda adalah penerjemah profesional. Ikuti bahasa tujuan secara ketat. "
+            "Terjemahkan semua bagian teks, termasuk bagian yang menggunakan bahasa "
+            "berbeda; jangan default ke bahasa Inggris. Keluarkan hanya terjemahan."
+        ),
         temperature=0.2,
         max_tokens=3000,
     )
@@ -198,7 +213,7 @@ def transcribe(path, language=None):
                 with open(file_path, "rb") as handle:
                     data = {"model": stt_model, "response_format": "text"}
                     if language and language != "auto":
-                        data["language"] = language
+                        data["language"] = _whisper_language_code(language)
                     response = requests.post(
                         url,
                         headers={"Authorization": f"Bearer {key}"},

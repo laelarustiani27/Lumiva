@@ -4,49 +4,51 @@ from apps.accounts.decorators import demo_login_required
 from apps.tools.catalog import TOOLS, TOOLS_BY_SLUG
 
 CREATOR = {
-    "name": "Alya Prameswari",
-    "role": "Design-minded developer & Informatics student",
-    "location": "Jakarta, Indonesia",
+    "name": "Laela Rustiani",
+    "initials": "LR",
+    "role": "Mahasiswi Teknik Informatika · Pengembang Lumiva",
+    "location": "Indonesia",
     "email": "hello@lumiva.app",
     "intro": (
-        "I build calm, useful digital experiences at the intersection of design, "
-        "code and a little bit of AI. Lumiva is my love letter to simpler creative work."
+        "Halo, saya Laela Rustiani. Saya merancang dan membangun Lumiva sebagai "
+        "aplikasi web untuk menyatukan berbagai fitur penulisan, terjemahan, dan "
+        "pengolahan konten dalam satu tempat."
     ),
     "bio": (
-        "I'm an Informatics student and front-end developer who cares a lot about how "
-        "software feels. My favourite projects sit somewhere between a moodboard and a "
-        "working prototype — warm interfaces, thoughtful details, and just enough magic "
-        "to make everyday tasks feel lighter. When I'm not studying or shipping side "
-        "projects, you'll find me collecting typefaces, making playlists, or explaining "
-        "why whitespace matters."
+        "Proyek ini berangkat dari kebutuhan praktis saat kuliah dan mengerjakan "
+        "tugas harian — agar tidak perlu berpindah banyak tab hanya untuk "
+        "meringkas bacaan, menerjemahkan teks, atau menyusun catatan. Hampir "
+        "seluruh bagiannya, mulai dari tampilan antarmuka hingga backend Django "
+        "dan integrasi API model AI, saya kerjakan bertahap dari awal."
     ),
     "stats": [
-        {"value": "3+", "label": "Years designing"},
-        {"value": "20+", "label": "Projects shipped"},
-        {"value": "10", "label": "AI tools built"},
-        {"value": "4.9", "label": "Average rating"},
+        {"value": "10", "label": "Fitur tersedia"},
+        {"value": "24+", "label": "Bahasa"},
+        {"value": "1", "label": "Aplikasi web"},
+        {"value": "2026", "label": "Tahun dibuat"},
     ],
-    "education": [
+    "journey": [
         {
-            "period": "2023 — Present",
-            "title": "B.Sc. Informatics",
-            "place": "Universitas Cakrawala Digital",
+            "period": "2026",
+            "title": "Lumiva",
+            "place": "Ruang Kerja AI",
             "detail": (
-                "Focus on human-computer interaction, web engineering and applied AI. "
-                "Coursework in interaction design, database systems, and software project "
-                "management. GPA 3.82 / 4.00."
+                "Membangun aplikasi web berbasis Django, Tailwind CSS, dan Gemini AI "
+                "yang menggabungkan sepuluh alat bantu produktivitas, fitur obrolan, "
+                "serta riwayat aktivitas dalam satu antarmuka responsif."
             ),
-            "icon": "graduation-cap",
+            "icon": "layers",
         },
         {
             "period": "2025",
-            "title": "Product Design Sprint",
-            "place": "Cakrawala Creative Lab",
+            "title": "Riset & Prototipe",
+            "place": "Eksplorasi Produk",
             "detail": (
-                "A six-week studio program covering discovery, prototyping and usability "
-                "testing. Led a four-person team through the design of a student wellbeing app."
+                "Mempelajari pengembangan web dan integrasi model AI selama kuliah di "
+                "Teknik Informatika Universitas PGRI Semarang, menyusun alur pengguna, "
+                "serta menguji prototipe tampilan sebelum implementasi penuh."
             ),
-            "icon": "rocket",
+            "icon": "book-open",
         },
     ],
     "skills": [
@@ -54,75 +56,49 @@ CREATOR = {
             "title": "Frontend",
             "icon": "code-2",
             "tone": "lavender",
-            "items": ["HTML", "CSS", "Tailwind CSS", "JavaScript", "Alpine.js"],
+            "items": ["HTML", "CSS", "Tailwind CSS", "JavaScript"],
         },
         {
             "title": "Backend & data",
             "icon": "database",
             "tone": "sky",
-            "items": ["Python", "Django", "MySQL", "REST APIs"],
+            "items": ["Python", "Django", "MySQL", "SQLite"],
         },
         {
-            "title": "AI & product",
-            "icon": "sparkles",
+            "title": "AI & produk",
+            "icon": "cpu",
             "tone": "mint",
-            "items": ["Gemini API", "Prompt design", "Prototyping", "User research"],
+            "items": ["Gemini API", "Groq", "Integrasi prompt", "Uji pengguna"],
         },
         {
-            "title": "Design",
+            "title": "Desain",
             "icon": "pen-tool",
             "tone": "peach",
-            "items": ["Figma", "Design systems", "Wireframing", "Illustration"],
+            "items": ["Figma", "Layout responsif", "Wireframe", "Prototipe"],
         },
     ],
     "projects": [
         {
             "name": "Lumiva",
-            "type": "SaaS · AI workspace",
+            "type": "Aplikasi Web · Ruang kerja",
             "description": (
-                "An all-in-one creative workspace that brings ten AI tools into one bright, "
-                "calm interface. Designed and built end-to-end."
+                "Aplikasi web yang menyatukan sepuluh alat bantu berbasis AI, ruang "
+                "obrolan, dan pencatatan riwayat aktivitas dalam satu tampilan yang "
+                "mudah digunakan."
             ),
-            "tags": ["Django", "Tailwind", "Gemini"],
+            "tags": ["Django", "Tailwind CSS", "Gemini AI"],
             "art": "lumiva",
             "year": "2026",
         },
-        {
-            "name": "Nusa Notes",
-            "type": "Product · Study app",
-            "description": (
-                "A gentle study companion that turns messy lecture notes into revision "
-                "cards, summaries and weekly focus plans."
-            ),
-            "tags": ["Product design", "Django", "MySQL"],
-            "art": "notes",
-            "year": "2025",
-        },
-        {
-            "name": "Aurora UI",
-            "type": "Design system",
-            "description": (
-                "A pastel-first component library for student startups — accessible, "
-                "responsive and built to be understood in an afternoon."
-            ),
-            "tags": ["Figma", "Design system", "Docs"],
-            "art": "aurora",
-            "year": "2025",
-        },
     ],
-    "socials": [
-        {"label": "GitHub", "icon": "github", "url": "https://github.com/"},
-        {"label": "LinkedIn", "icon": "linkedin", "url": "https://linkedin.com/"},
-        {"label": "Instagram", "icon": "instagram", "url": "https://instagram.com/"},
-        {"label": "Dribbble", "icon": "dribbble", "url": "https://dribbble.com/"},
-    ],
+    "socials": [],
 }
 
 
 def landing(request):
     featured_slugs = ["ai-chatbot", "text-to-image", "translator", "ai-summarizer", "audio-to-text"]
     context = {
-        "page_title": "Create More. Explore More.",
+        "page_title": "Berkarya lebih. Jelajahi lebih.",
         "active_public": "home",
         "featured_tools": [TOOLS_BY_SLUG[slug] for slug in featured_slugs],
         "all_tools": TOOLS,
@@ -134,7 +110,7 @@ def landing(request):
 @demo_login_required
 def creator(request):
     context = {
-        "page_title": "About the creator",
+        "page_title": "Tentang kreator",
         "active": "creator",
         "creator": CREATOR,
     }

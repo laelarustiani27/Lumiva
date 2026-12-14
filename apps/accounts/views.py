@@ -1,4 +1,4 @@
-import re
+﻿import re
 from pathlib import Path
 
 from django.conf import settings
@@ -66,9 +66,9 @@ def login_view(request):
         next_url = request.POST.get("next", "")
 
         if not identifier:
-            errors.append("Masukkan username atau alamat email kamu.")
+            errors.append("Masukkan nama pengguna atau alamat email kamu.")
         if not password:
-            errors.append("Masukkan password kamu.")
+            errors.append("Masukkan kata sandi kamu.")
 
         if not errors:
             account = _find_user(identifier)
@@ -78,7 +78,7 @@ def login_view(request):
                 else None
             )
             if user is None:
-                errors.append("Username/email atau password tidak cocok.")
+                errors.append("Nama pengguna/email atau kata sandi tidak cocok.")
             elif not user.is_active:
                 errors.append("Akun ini sedang dinonaktifkan.")
             else:
@@ -126,20 +126,20 @@ def register_view(request):
         if not USERNAME_RE.match(form["username"]):
             errors["username"] = "Gunakan 3–30 huruf, angka, titik, atau garis bawah."
         elif User.objects.filter(username__iexact=form["username"]).exists():
-            errors["username"] = "Username ini sudah dipakai."
+            errors["username"] = "Nama pengguna ini sudah dipakai."
         if not EMAIL_RE.match(form["email"]):
             errors["email"] = "Masukkan alamat email yang valid."
         elif User.objects.filter(email__iexact=form["email"]).exists():
             errors["email"] = "Email ini sudah terdaftar. Coba masuk."
         if not password:
-            errors["password"] = "Buat password terlebih dahulu."
+            errors["password"] = "Buat kata sandi terlebih dahulu."
         else:
             try:
                 validate_password(password)
             except ValidationError as exc:
                 errors["password"] = " ".join(exc.messages)
         if password and password != confirm:
-            errors["confirm_password"] = "Konfirmasi password belum sama."
+            errors["confirm_password"] = "Konfirmasi kata sandi belum sama."
         if not terms:
             errors["terms"] = "Setujui ketentuan layanan untuk melanjutkan."
 
@@ -203,7 +203,7 @@ def profile_view(request):
                 .exclude(pk=request.user.pk)
                 .exists()
             ):
-                errors["username"] = "Username ini sudah dipakai."
+                errors["username"] = "Nama pengguna ini sudah dipakai."
             if not EMAIL_RE.match(email):
                 errors["email"] = "Masukkan alamat email yang valid."
             elif (
@@ -248,22 +248,22 @@ def profile_view(request):
             confirm = request.POST.get("confirm_password") or ""
 
             if not request.user.check_password(current):
-                errors["current_password"] = "Password saat ini tidak cocok."
+                errors["current_password"] = "Kata sandi saat ini tidak cocok."
             if not new:
-                errors["new_password"] = "Masukkan password baru."
+                errors["new_password"] = "Masukkan kata sandi baru."
             else:
                 try:
                     validate_password(new, user=request.user)
                 except ValidationError as exc:
                     errors["new_password"] = " ".join(exc.messages)
             if new and new != confirm:
-                errors["confirm_password"] = "Konfirmasi password belum sama."
+                errors["confirm_password"] = "Konfirmasi kata sandi belum sama."
 
             if not errors:
                 request.user.set_password(new)
                 request.user.save()
                 update_session_auth_hash(request, request.user)
-                messages.success(request, "Password berhasil diganti.")
+                messages.success(request, "Kata sandi berhasil diganti.")
                 return redirect("profile")
 
     from apps.chatbot.models import ChatSession
@@ -368,21 +368,21 @@ def settings_view(request):
             new = request.POST.get("new_password") or ""
             confirm = request.POST.get("confirm_password") or ""
             if not request.user.check_password(current):
-                errors["current_password"] = "Password saat ini tidak cocok."
+                errors["current_password"] = "Kata sandi saat ini tidak cocok."
             if not new:
-                errors["new_password"] = "Masukkan password baru."
+                errors["new_password"] = "Masukkan kata sandi baru."
             else:
                 try:
                     validate_password(new, user=request.user)
                 except ValidationError as exc:
                     errors["new_password"] = " ".join(exc.messages)
             if new and new != confirm:
-                errors["confirm_password"] = "Konfirmasi password belum sama."
+                errors["confirm_password"] = "Konfirmasi kata sandi belum sama."
             if not errors:
                 request.user.set_password(new)
                 request.user.save()
                 update_session_auth_hash(request, request.user)
-                messages.success(request, "Password berhasil diganti.")
+                messages.success(request, "Kata sandi berhasil diganti.")
                 return redirect(f"{reverse('settings')}?tab=security")
 
     context = {

@@ -12,64 +12,64 @@
     <div class="pointer-events-none absolute -right-16 bottom-0 h-96 w-96 rounded-full bg-sky-200/30 blur-3xl"></div>
 
     <div class="relative z-10">
-      <a href="{% url 'core:landing' %}" class="inline-flex items-center gap-2.5" aria-label="Lumiva home">
+      <a href="{% url 'core:landing' %}" class="inline-flex items-center gap-2.5" aria-label="Beranda Lumiva">
         {% include "partials/logo.html" with logo_light=True %}
       </a>
 
       <div class="mt-14 max-w-[470px]">
         <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/90 backdrop-blur">
           <i data-lucide="sparkles" class="h-3 w-3"></i>
-          {% block auth_eyebrow %}Your creative workspace{% endblock %}
+          {% block auth_eyebrow %}Ruang kerja kreatifmu{% endblock %}
         </span>
         <h1 class="mt-5 text-[clamp(2.1rem,3.6vw,3.15rem)] font-extrabold leading-[1.04] tracking-[-0.05em] text-white">
-          {% block auth_title %}Your ideas have<br>a new home.{% endblock %}
+          {% block auth_title %}Idemu punya<br>rumah baru.{% endblock %}
         </h1>
         <p class="mt-4 max-w-md text-[13.5px] leading-6 text-white/75">
-          {% block auth_copy %}Ten thoughtful AI tools, one bright workspace, and a little more room to think. Welcome back to making things you love.{% endblock %}
+          {% block auth_copy %}Sepuluh alat AI yang penuh perhatian, satu ruang kerja cerah, dan sedikit lebih banyak ruang untuk berpikir. Selamat kembali berkarya atas hal yang kamu cintai.{% endblock %}
         </p>
       </div>
     </div>
 
     <div class="relative z-10 mx-auto w-full max-w-[470px] py-6">
       <div class="relative h-[310px]">
-        <img src="{% static 'images/bloom.svg' %}" alt="" class="absolute -bottom-12 -right-10 h-[300px] w-[300px] opacity-90 drop-shadow-2xl">
+        <img src="{% static 'images/lumiva.png' %}" alt="" class="absolute -bottom-12 -right-10 h-[300px] w-[300px] opacity-90 drop-shadow-2xl">
         <div class="absolute left-0 top-0 w-[228px] rounded-2xl border border-white/70 bg-white p-3.5 shadow-float">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="grid h-6 w-6 place-items-center rounded-lg bg-gradient-to-br from-lavender-500 to-sky-400 text-white"><i data-lucide="sparkles" class="h-3 w-3"></i></span>
+              <span class="grid h-6 w-6 place-items-center rounded-lg bg-gradient-to-br from-lavender-500 to-sky-400"><img src="{% static 'images/lumiva.png' %}" alt="" class="h-full w-full object-contain"></span>
               <span class="text-[10px] font-extrabold text-ink">Lumiva AI</span>
             </div>
             <span class="flex gap-0.5"><span class="h-1 w-1 rounded-full bg-emerald-400"></span><span class="h-1 w-1 rounded-full bg-emerald-300"></span><span class="h-1 w-1 rounded-full bg-emerald-200"></span></span>
           </div>
           <div class="mt-3 rounded-xl bg-canvas p-2.5">
-            <p class="text-[8.5px] font-medium leading-4 text-slate">A calm, 30-day content plan for a small creative studio…</p>
+            <p class="text-[8.5px] font-medium leading-4 text-slate">Rencana konten 30 hari yang tenang untuk studio kreatif kecil…</p>
           </div>
           <div class="mt-2 flex items-center gap-2">
             <span class="icon-tile-sm tone-lavender h-6 w-6 rounded-md"><i data-lucide="calendar-days" class="h-3 w-3"></i></span>
             <span class="icon-tile-sm tone-sky h-6 w-6 rounded-md"><i data-lucide="pen-line" class="h-3 w-3"></i></span>
             <span class="icon-tile-sm tone-rose h-6 w-6 rounded-md"><i data-lucide="image-plus" class="h-3 w-3"></i></span>
-            <span class="text-[8px] font-bold text-slate/60">Ready to make</span>
+            <span class="text-[8px] font-bold text-slate/60">Siap dibuat</span>
           </div>
         </div>
 
         <div class="absolute right-0 top-[30%] w-[168px] rounded-2xl border border-white/30 bg-white/15 p-3.5 text-white backdrop-blur-md">
           <div class="flex items-center justify-between">
-            <span class="text-[8px] font-extrabold uppercase tracking-[0.14em] text-white/60">Translator</span>
+            <span class="text-[8px] font-extrabold uppercase tracking-[0.14em] text-white/60">Penerjemah</span>
             <i data-lucide="languages" class="h-3.5 w-3.5 text-white/80"></i>
           </div>
           <div class="mt-2.5 flex items-center gap-1.5 text-[10px] font-bold">
             <span>Halo</span><i data-lucide="arrow-right" class="h-3 w-3 text-white/60"></i><span>Hello</span>
           </div>
-          <p class="mt-1 text-[7.5px] text-white/60">24 languages · instant</p>
+          <p class="mt-1 text-[7.5px] text-white/60">24 bahasa · instan</p>
         </div>
 
         <div class="absolute bottom-0 left-[16%] flex w-[235px] items-center gap-2.5 rounded-2xl border border-white/70 bg-white p-3 shadow-float">
           <span class="icon-tile-sm tone-mint shrink-0"><i data-lucide="check" class="h-4 w-4"></i></span>
           <div class="min-w-0">
-            <p class="text-[9.5px] font-extrabold text-ink">Summary complete</p>
-            <p class="truncate text-[8px] font-medium text-slate">2,480 words → 312 words · 8s</p>
+            <p class="text-[9.5px] font-extrabold text-ink">Ringkasan selesai</p>
+            <p class="truncate text-[8px] font-medium text-slate">2.480 kata → 312 kata · 8 dtk</p>
           </div>
-          <span class="ml-auto text-[8px] font-bold text-emerald-600">Done</span>
+          <span class="ml-auto text-[8px] font-bold text-emerald-600">Selesai</span>
         </div>
       </div>
     </div>
@@ -82,12 +82,14 @@
         <i data-lucide="star" class="h-3 w-3 fill-current"></i>
         <i data-lucide="star" class="h-3 w-3 fill-current"></i>
       </div>
-      <p class="mt-2.5 text-[12px] leading-6 text-white/85">“Lumiva replaced five tabs and a lot of guesswork. It feels like someone finally tidied my desk — without touching my ideas.”</p>
+      <p class="mt-2.5 text-[12px] leading-6 text-white/85">“Lumiva menggantikan lima tab dan banyak tebak-tebakan. Rasanya seperti ada yang akhirnya merapikan meja saya — tanpa mengusik ide-ide saya.”</p>
       <div class="mt-3 flex items-center gap-2.5">
-        <img src="{% static 'images/creator-portrait.jpg' %}" alt="" class="h-8 w-8 rounded-full border border-white/30 object-cover">
+        <span class="grid h-8 w-8 place-items-center rounded-full border border-white/30 bg-gradient-to-br from-lavender-500 to-sky-400 text-[9px] font-extrabold text-white">
+          LR
+        </span>
         <div>
-          <p class="text-[10px] font-bold text-white">Alya Prameswari</p>
-          <p class="text-[8.5px] text-white/55">Creator of Lumiva</p>
+          <p class="text-[10px] font-bold text-white">Laela Rustiani</p>
+          <p class="text-[8.5px] text-white/55">Pembuat Lumiva</p>
         </div>
       </div>
     </div>
@@ -96,7 +98,7 @@
   <!-- Form panel -->
   <section class="flex min-h-screen flex-col">
     <header class="flex items-center justify-between px-5 py-5 sm:px-8">
-      <a href="{% url 'core:landing' %}" class="flex items-center gap-2.5 lg:hidden" aria-label="Lumiva home">
+      <a href="{% url 'core:landing' %}" class="flex items-center gap-2.5 lg:hidden" aria-label="Beranda Lumiva">
         {% include "partials/logo.html" %}
       </a>
       <div class="ml-auto text-[12px] font-semibold text-slate">
@@ -111,9 +113,9 @@
     </div>
 
     <footer class="flex flex-wrap items-center justify-between gap-2 px-5 py-5 text-[10px] font-medium text-slate/60 sm:px-8">
-      <p>© {% now "Y" %} Lumiva · Create more. Explore more.</p>
+      <p>© {% now "Y" %} Lumiva · Ciptakan lebih banyak. Jelajahi lebih banyak.</p>
       <a href="{% url 'core:landing' %}" class="inline-flex items-center gap-1 transition hover:text-ink">
-        <i data-lucide="arrow-left" class="h-3 w-3"></i> Back to home
+        <i data-lucide="arrow-left" class="h-3 w-3"></i> Kembali ke beranda
       </a>
     </footer>
   </section>

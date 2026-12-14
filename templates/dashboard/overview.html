@@ -1,7 +1,7 @@
 {% extends "base_app.html" %}
 {% load static %}
 
-{% block title %}Overview — Lumiva{% endblock %}
+{% block title %}Ringkasan — Lumiva{% endblock %}
 
 {% block app_content %}
 <div class="space-y-6">
@@ -11,22 +11,22 @@
       <div class="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.17em] text-slate/50">
         <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-3 w-3"></i> {{ today_label }}</span>
         <span class="h-1 w-1 rounded-full bg-line"></span>
-        <span class="text-lavender-600">Free plan</span>
+        <span class="text-lavender-600">Paket gratis</span>
       </div>
       <h1 class="mt-2.5 text-[26px] font-extrabold tracking-[-0.045em] text-ink sm:text-[30px]">
         {{ greeting }}, {{ lumiva_user.first_name }}
         <span class="inline-block align-middle text-[22px]">✨</span>
       </h1>
-      <p class="mt-1.5 text-[12.5px] font-medium text-slate">A fresh page, a warm coffee, and ten tools ready when you are.</p>
+      <p class="mt-1.5 text-[12.5px] font-medium text-slate">Halaman baru, kopi hangat, dan sepuluh alat siap saat Anda siap.</p>
     </div>
     <div class="flex flex-wrap items-center gap-2.5">
       <a href="{% url 'history:index' %}" class="btn btn-outline">
         <i data-lucide="history" class="h-4 w-4"></i>
-        View history
+        Lihat riwayat
       </a>
       <a href="{% url 'chatbot:index' %}" class="btn btn-primary">
         <i data-lucide="sparkles" class="h-4 w-4"></i>
-        New chat
+        Chat baru
       </a>
     </div>
   </section>
@@ -70,8 +70,8 @@
       <section>
         <div class="mb-3.5 flex items-end justify-between gap-3">
           <div>
-            <h2 class="text-[16px] font-extrabold tracking-[-0.035em] text-ink">Quick access</h2>
-            <p class="mt-0.5 text-[11px] font-medium text-slate">Start something small. It usually turns into something good.</p>
+            <h2 class="text-[16px] font-extrabold tracking-[-0.035em] text-ink">Akses cepat</h2>
+            <p class="mt-0.5 text-[11px] font-medium text-slate">Mulai dari hal kecil. Biasanya berakhir jadi sesuatu yang baik.</p>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -93,11 +93,11 @@
       <section>
         <div class="mb-3.5 flex items-end justify-between gap-3">
           <div>
-            <h2 class="text-[16px] font-extrabold tracking-[-0.035em] text-ink">Featured tools</h2>
-            <p class="mt-0.5 text-[11px] font-medium text-slate">The ones people reach for most.</p>
+            <h2 class="text-[16px] font-extrabold tracking-[-0.035em] text-ink">Alat unggulan</h2>
+            <p class="mt-0.5 text-[11px] font-medium text-slate">Yang paling sering dipakai orang.</p>
           </div>
           <a href="{% url 'tools:index' %}" class="inline-flex items-center gap-1 text-[11px] font-bold text-lavender-600 transition hover:text-lavender-700">
-            See all <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            Lihat semua <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
           </a>
         </div>
         <div class="grid gap-3 sm:grid-cols-2">
@@ -111,7 +111,7 @@
               <h3 class="mt-3 text-[13px] font-extrabold text-ink">{{ tool.name }}</h3>
               <p class="mt-1 line-clamp-2 text-[10.5px] leading-5 text-slate">{{ tool.description }}</p>
               <div class="mt-3 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.1em] text-slate/45">
-                {{ tool.category_label }} <span class="h-0.5 w-0.5 rounded-full bg-slate/30"></span> Open tool
+                {{ tool.category_label }} <span class="h-0.5 w-0.5 rounded-full bg-slate/30"></span> Buka alat
               </div>
             </a>
           {% endfor %}
@@ -122,10 +122,10 @@
       <section class="card overflow-hidden">
         <div class="flex items-center justify-between gap-3 border-b border-line/80 px-4 py-3.5 sm:px-5">
           <div>
-            <h2 class="text-[14px] font-extrabold tracking-[-0.03em] text-ink">Recent activity</h2>
-            <p class="mt-0.5 text-[10px] font-medium text-slate">Your last few little wins.</p>
+            <h2 class="text-[14px] font-extrabold tracking-[-0.03em] text-ink">Aktivitas terbaru</h2>
+            <p class="mt-0.5 text-[10px] font-medium text-slate">Beberapa pencapaian kecil terakhir Anda.</p>
           </div>
-          <a href="{% url 'history:index' %}" class="btn btn-ghost btn-sm">View all <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+          <a href="{% url 'history:index' %}" class="btn btn-ghost btn-sm">Lihat semua <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
         </div>
         <div class="divide-y divide-line/60">
           {% for activity in activities %}
@@ -151,7 +151,7 @@
           {% endfor %}
         </div>
         <div class="border-t border-line/70 bg-[#FCFDFF] px-4 py-2.5 text-center sm:px-5">
-          <p class="text-[9.5px] font-medium text-slate/60">Tip: every task is saved automatically in <a href="{% url 'history:index' %}" class="font-bold text-lavender-600 hover:text-lavender-700">History</a>.</p>
+          <p class="text-[9.5px] font-medium text-slate/60">Tips: setiap tugas tersimpan otomatis di <a href="{% url 'history:index' %}" class="font-bold text-lavender-600 hover:text-lavender-700">Riwayat</a>.</p>
         </div>
       </section>
     </div>
@@ -165,11 +165,11 @@
               <i data-lucide="flame" class="h-4 w-4"></i>
             </span>
             <div>
-              <p class="text-[12.5px] font-extrabold text-ink">{{ streak }}-day streak</p>
-              <p class="text-[9.5px] font-medium text-slate">A little every day adds up.</p>
+              <p class="text-[12.5px] font-extrabold text-ink">{{ streak }} hari beruntun</p>
+              <p class="text-[9.5px] font-medium text-slate">Sedikit demi sedikit setiap hari.</p>
             </div>
           </div>
-          <span class="badge badge-mint">On a roll</span>
+          <span class="badge badge-mint">Semangat terus</span>
         </div>
 
         <div class="mt-5 flex h-[104px] items-end justify-between gap-2">
@@ -177,7 +177,7 @@
             <div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
               <div class="group relative flex w-full flex-1 items-end justify-center">
                 <div class="w-full max-w-[22px] rounded-t-[5px] {% if day.today %}bg-gradient-to-t from-lavender-500 to-sky-400 shadow-[0_4px_12px_-4px_rgba(139,124,246,0.6)]{% else %}bg-lavender-100{% endif %} transition-all duration-300 hover:opacity-80" style="height: {{ day.height }}%;"></div>
-                {% if day.today %}<span class="absolute -top-5 rounded-md bg-ink px-1.5 py-0.5 text-[7.5px] font-bold text-white">{{ day.value }} tasks</span>{% endif %}
+                {% if day.today %}<span class="absolute -top-5 rounded-md bg-ink px-1.5 py-0.5 text-[7.5px] font-bold text-white">{{ day.value }} tugas</span>{% endif %}
               </div>
               <span class="text-[8.5px] font-bold {% if day.today %}text-lavender-600{% else %}text-slate/45{% endif %}">{{ day.day }}</span>
             </div>
@@ -186,11 +186,11 @@
 
         <div class="mt-4 flex items-center justify-between border-t border-line/70 pt-3">
           <div>
-            <p class="text-[14px] font-extrabold text-ink">24 <span class="text-[9.5px] font-semibold text-slate">tasks</span></p>
-            <p class="text-[9px] font-medium text-slate/60">this week</p>
+            <p class="text-[14px] font-extrabold text-ink">24 <span class="text-[9.5px] font-semibold text-slate">tugas</span></p>
+            <p class="text-[9px] font-medium text-slate/60">minggu ini</p>
           </div>
           <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-extrabold text-emerald-600">
-            <i data-lucide="trending-up" class="h-2.5 w-2.5"></i> +12% vs last week
+            <i data-lucide="trending-up" class="h-2.5 w-2.5"></i> +12% dibanding minggu lalu
           </span>
         </div>
       </section>
@@ -199,7 +199,7 @@
         <div class="flex items-center justify-between border-b border-line/80 px-4 py-3.5">
           <div class="flex items-center gap-2">
             <i data-lucide="sparkles" class="h-4 w-4 text-lavender-500"></i>
-            <h2 class="text-[13px] font-extrabold tracking-[-0.03em] text-ink">Recommended for you</h2>
+            <h2 class="text-[13px] font-extrabold tracking-[-0.03em] text-ink">Rekomendasi untuk Anda</h2>
           </div>
         </div>
         <div class="divide-y divide-line/60">
@@ -216,20 +216,20 @@
           {% endfor %}
         </div>
         <a href="{% url 'tools:index' %}" class="flex items-center justify-center gap-1 border-t border-line/70 px-4 py-2.5 text-[10px] font-bold text-lavender-600 hover:bg-lavender-25">
-          Explore all tools <i data-lucide="arrow-right" class="h-3 w-3"></i>
+          Jelajahi semua alat <i data-lucide="arrow-right" class="h-3 w-3"></i>
         </a>
       </section>
 
       <section class="relative overflow-hidden rounded-3xl border border-white/60 p-4.5 text-white shadow-card" style="padding: 1.15rem 1.25rem; background: linear-gradient(135deg, #8B7CF6 0%, #7D8CF2 55%, #55B8F5 120%);">
-        <img src="{% static 'images/bloom.svg' %}" alt="" class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 opacity-50">
+        <img src="{% static 'images/lumiva.png' %}" alt="" class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 opacity-50">
         <div class="relative">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[8px] font-extrabold uppercase tracking-[0.12em] text-white/85">
-            <i data-lucide="lightbulb" class="h-2.5 w-2.5"></i> Little idea
+            <i data-lucide="lightbulb" class="h-2.5 w-2.5"></i> Ide kecil
           </span>
-          <p class="mt-3 text-[13px] font-extrabold leading-5">Chain your tools together.</p>
-          <p class="mt-1.5 text-[10.5px] leading-5 text-white/75">Summarize a PDF, then turn the summary into a 60-second audio brief. Less busywork, more listening.</p>
+          <p class="mt-3 text-[13px] font-extrabold leading-5">Rangkai alat Anda.</p>
+          <p class="mt-1.5 text-[10.5px] leading-5 text-white/75">Ringkas sebuah PDF, lalu ubah ringkasannya menjadi audio 60 detik. Lebih sedikit repot, lebih banyak mendengar.</p>
           <a href="{% url 'tools:workspace' 'ai-summarizer' %}" class="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-2.5 py-1.5 text-[9.5px] font-bold text-white backdrop-blur transition hover:bg-white/25">
-            Try it now <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
+            Coba sekarang <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
           </a>
         </div>
       </section>

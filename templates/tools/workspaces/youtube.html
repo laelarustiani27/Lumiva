@@ -26,7 +26,7 @@
       </select>
     </div>
     <div class="field">
-      <label class="field-label text-[11px]" for="yt-mode">Output</label>
+      <label class="field-label text-[11px]" for="yt-mode">Hasil</label>
       <select id="yt-mode" name="mode" class="select h-10 text-[12px]">
         <option value="transcript" {% if not request.POST.mode or request.POST.mode == 'transcript' %}selected{% endif %}>Transkrip lengkap</option>
         <option value="summary" {% if request.POST.mode == 'summary' %}selected{% endif %}>Ringkasan AI + Transkrip</option>
@@ -35,7 +35,7 @@
   </div>
 
   <div class="mt-6 flex items-center justify-between gap-3 border-t border-line/70 pt-4">
-    <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/60 sm:flex"><i data-lucide="lock" class="h-3 w-3"></i> Subtitle YouTube + Whisper fallback</p>
+    <p class="hidden items-center gap-1.5 text-[9.5px] font-medium text-slate/60 sm:flex"><i data-lucide="lock" class="h-3 w-3"></i> Subtitel YouTube + cadangan Whisper</p>
     <button type="submit" class="btn btn-primary w-full justify-between sm:w-auto" data-submit-loading="Mengambil transkrip…">
       <span>{{ tool.cta }}</span>
       <i data-lucide="arrow-right" class="h-4 w-4"></i>

@@ -360,7 +360,12 @@ def translate_text(text, source="auto", target="en", tone=""):
     tone_instruction = f" Gunakan gaya bahasa {tone}." if tone else ""
 
     prompt = (
-        f"Terjemahkan teks berikut dari bahasa {source_label} ke bahasa {target_label}.{tone_instruction}\n"
+        f"Terjemahkan SELURUH teks berikut dari bahasa {source_label} ke bahasa "
+        f"{target_label} (kode {target}).{tone_instruction}\n"
+        f"Seluruh hasil wajib menggunakan bahasa {target_label}. Teks sumber mungkin "
+        "berisi beberapa bahasa; terjemahkan semua kalimat dan frasa, termasuk bagian "
+        "yang sudah berbahasa Inggris. Jangan sisakan kalimat dalam bahasa Inggris "
+        "kecuali bahasa tujuan memang Inggris.\n"
         "Pertahankan makna asli, konteks, nama diri, angka, dan tanda baca secara akurat "
         "tanpa mengarang informasi tambahan.\n"
         "Kembalikan HANYA teks hasil terjemahan tanpa catatan, penjelasan, atau tanda kutip pembungkus.\n\n"

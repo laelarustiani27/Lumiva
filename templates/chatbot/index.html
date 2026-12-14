@@ -1,7 +1,7 @@
 {% extends "base_app.html" %}
 {% load static %}
 
-{% block title %}AI Chatbot — Lumiva{% endblock %}
+{% block title %}Chatbot AI — Lumiva{% endblock %}
 {% block main_class %}page-wrap !pb-4 lg:!pt-6{% endblock %}
 
 {% block app_content %}
@@ -11,21 +11,21 @@
   <aside class="card hidden flex-col overflow-hidden lg:flex">
     <div class="border-b border-line/70 px-4 py-3.5">
       <div class="flex items-center justify-between">
-        <p class="text-[11px] font-extrabold uppercase tracking-[0.13em] text-slate/50">Conversations</p>
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.13em] text-slate/50">Percakapan</p>
         <span class="rounded-full bg-lavender-50 px-2 py-0.5 text-[9px] font-extrabold text-lavender-700">{{ sessions|length }}</span>
       </div>
       <button type="button" class="btn btn-primary btn-sm mt-3 w-full justify-between !py-2" data-new-chat-url="{% url 'chatbot:new' %}">
-        <span class="flex items-center gap-1.5"><i data-lucide="plus" class="h-3.5 w-3.5"></i> New chat</span>
+        <span class="flex items-center gap-1.5"><i data-lucide="plus" class="h-3.5 w-3.5"></i> Chat baru</span>
         <kbd class="rounded bg-white/20 px-1.5 py-0.5 text-[8.5px] font-bold">⌘K</kbd>
       </button>
       <label class="search-field mt-2.5 h-9 border-line bg-canvas/70">
         <i data-lucide="search" class="h-3.5 w-3.5 shrink-0 text-slate/50"></i>
-        <input type="search" placeholder="Search chats…" class="!text-[11px]" data-chat-search>
+        <input type="search" placeholder="Cari chat…" class="!text-[11px]" data-chat-search>
       </label>
     </div>
 
     <div class="flex-1 overflow-y-auto px-2.5 py-2.5">
-      <p class="px-2 pb-1.5 text-[8.5px] font-extrabold uppercase tracking-[0.15em] text-slate/40">Recent</p>
+      <p class="px-2 pb-1.5 text-[8.5px] font-extrabold uppercase tracking-[0.15em] text-slate/40">Terbaru</p>
       <div class="space-y-1" data-chat-session-list>
         {% for item in sessions %}
           <a href="{{ item.get_absolute_url }}" data-chat-session-item data-title="{{ item.title|lower }}" class="group flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-all duration-200 {% if item.pk == chat_session.pk %}bg-lavender-50 text-lavender-700 ring-1 ring-lavender-100{% else %}text-slate hover:bg-mist/80 hover:text-ink{% endif %}">
@@ -46,8 +46,8 @@
       <div class="flex items-center gap-2.5 rounded-xl bg-gradient-to-br from-lavender-25 to-sky-50 px-3 py-2.5">
         <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white text-lavender-600 shadow-sm"><i data-lucide="cpu" class="h-3.5 w-3.5"></i></span>
         <div class="min-w-0">
-          <p class="text-[10px] font-extrabold text-ink">Groq · Live AI</p>
-          <p class="text-[8.5px] font-medium text-slate">Fallback: Gemini &amp; Pollinations</p>
+          <p class="text-[10px] font-extrabold text-ink">Groq · AI Langsung</p>
+          <p class="text-[8.5px] font-medium text-slate">Cadangan: Gemini &amp; Pollinations</p>
         </div>
       </div>
     </div>
@@ -67,14 +67,14 @@
         <div>
           <p class="flex items-center gap-1.5 text-[13px] font-extrabold tracking-[-0.02em] text-ink">
             Lumiva AI
-            <span class="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[7.5px] font-extrabold uppercase tracking-wider text-emerald-700">Live</span>
+            <span class="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[7.5px] font-extrabold uppercase tracking-wider text-emerald-700">Aktif</span>
           </p>
           <p class="text-[9.5px] font-semibold text-slate/60" data-chat-title>{{ chat_session.title }}</p>
         </div>
       </div>
       <div class="flex items-center gap-1">
-        <button type="button" class="icon-btn-sm" data-new-chat-url="{% url 'chatbot:new' %}" aria-label="New conversation"><i data-lucide="square-pen" class="h-3.5 w-3.5"></i></button>
-        <button type="button" class="icon-btn-sm lg:hidden" data-sidebar-toggle aria-label="Open menu"><i data-lucide="menu" class="h-4 w-4"></i></button>
+        <button type="button" class="icon-btn-sm" data-new-chat-url="{% url 'chatbot:new' %}" aria-label="Percakapan baru"><i data-lucide="square-pen" class="h-3.5 w-3.5"></i></button>
+        <button type="button" class="icon-btn-sm lg:hidden" data-sidebar-toggle aria-label="Buka menu"><i data-lucide="menu" class="h-4 w-4"></i></button>
       </div>
     </header>
 
@@ -85,10 +85,10 @@
           <div class="flex flex-col items-center px-2 py-6 text-center">
             <div class="relative">
               <div class="absolute inset-0 -m-4 rounded-full bg-lavender-100/60 blur-2xl"></div>
-              <img src="{% static 'images/bloom.svg' %}" alt="" class="relative h-24 w-24 animate-float">
+              <img src="{% static 'images/lumiva.png' %}" alt="" class="relative h-24 w-24 animate-float">
             </div>
-            <h1 class="mt-4 text-[21px] font-extrabold tracking-[-0.04em] text-ink sm:text-[24px]">Hi {{ lumiva_user.first_name }}. What's on your mind?</h1>
-            <p class="mt-1.5 max-w-sm text-[11.5px] leading-5 text-slate">Think out loud, untangle a topic, or start something small. I'm here, and there's no rush.</p>
+            <h1 class="mt-4 text-[21px] font-extrabold tracking-[-0.04em] text-ink sm:text-[24px]">Hai {{ lumiva_user.first_name }}. Apa yang sedang Anda pikirkan?</h1>
+            <p class="mt-1.5 max-w-sm text-[11.5px] leading-5 text-slate">Berpikir keras, uraikan sebuah topik, atau mulai dari hal kecil. Saya di sini, tidak perlu terburu-buru.</p>
           </div>
 
           <div class="mt-2 grid gap-2.5 sm:grid-cols-2">
@@ -136,16 +136,16 @@
         <form class="composer" data-chat-form data-send-url="{% url 'chatbot:send' chat_session.pk %}" data-csrf="{{ csrf_token }}">
           {% csrf_token %}
           <div class="flex items-end gap-2 px-1.5 pb-1 pt-1">
-            <textarea rows="1" class="max-h-[150px] min-h-[38px] flex-1 resize-none border-0 bg-transparent px-2 py-2 text-[13px] leading-5 text-ink placeholder:text-slate/50 focus:outline-none" placeholder="Tulis pesan atau tanyakan apa saja…" data-chat-input aria-label="Message Lumiva AI"></textarea>
+            <textarea rows="1" class="max-h-[150px] min-h-[38px] flex-1 resize-none border-0 bg-transparent px-2 py-2 text-[13px] leading-5 text-ink placeholder:text-slate/50 focus:outline-none" placeholder="Tulis pesan atau tanyakan apa saja…" data-chat-input aria-label="Pesan untuk Lumiva AI"></textarea>
             <div class="mb-1 flex shrink-0 items-center gap-1">
-              <button type="submit" class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-[0_8px_18px_-8px_rgba(139,124,246,0.95)] transition hover:brightness-105 active:scale-95" aria-label="Send message" data-chat-submit>
+              <button type="submit" class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-lavender-500 to-sky-400 text-white shadow-[0_8px_18px_-8px_rgba(139,124,246,0.95)] transition hover:brightness-105 active:scale-95" aria-label="Kirim pesan" data-chat-submit>
                 <i data-lucide="arrow-up" class="h-4 w-4"></i>
               </button>
             </div>
           </div>
         </form>
         <p class="mt-2 text-center text-[9px] font-medium text-slate/45">
-          Powered by Groq &amp; Gemini · Lumiva dapat membuat kesalahan, periksa kembali informasi penting.
+          Didukung oleh Groq &amp; Gemini · Lumiva dapat membuat kesalahan, periksa kembali informasi penting.
         </p>
       </div>
     </div>

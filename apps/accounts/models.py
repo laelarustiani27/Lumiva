@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
+from django.templatetags.static import static
 
 
 class Profile(models.Model):
@@ -41,7 +42,7 @@ class Profile(models.Model):
     def avatar_url(self):
         if self.avatar:
             return self.avatar.url
-        return "/static/images/creator-portrait.jpg"
+        return static("images/avatar-default.svg")
 
 
 class UserPreference(models.Model):
@@ -56,18 +57,18 @@ class UserPreference(models.Model):
     ]
     INTERFACE_LANGUAGES = [
         ("id", "Bahasa Indonesia"),
-        ("en", "English"),
+        ("en", "Inggris"),
     ]
     AI_LANGUAGES = [
         ("id", "Bahasa Indonesia"),
-        ("en", "English"),
+        ("en", "Inggris"),
     ]
     VOICES = [
         ("id-ID-GadisNeural", "Gadis — Indonesia (perempuan)"),
         ("id-ID-ArdiNeural", "Ardi — Indonesia (laki-laki)"),
-        ("en-US-JennyNeural", "Jenny — English US (female)"),
-        ("en-US-GuyNeural", "Guy — English US (male)"),
-        ("en-GB-SoniaNeural", "Sonia — English UK (female)"),
+        ("en-US-JennyNeural", "Jenny — Inggris AS (perempuan)"),
+        ("en-US-GuyNeural", "Guy — Inggris AS (laki-laki)"),
+        ("en-GB-SoniaNeural", "Sonia — Inggris UK (perempuan)"),
         ("ja-JP-NanamiNeural", "Nanami — Jepang (perempuan)"),
         ("ko-KR-SunHiNeural", "SunHi — Korea (perempuan)"),
         ("ar-SA-ZariyahNeural", "Zariyah — Arab (perempuan)"),

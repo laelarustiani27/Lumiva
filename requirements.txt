@@ -11,6 +11,7 @@ edge-tts==7.4.2
 google-auth==2.63.4
 google-genai==3.9.0
 gTTS==2.5.4
+gunicorn==23.0.0
 h11==0.16.0
 httpcore2==2.18.1
 httpx2==2.18.1
@@ -33,3 +34,6 @@ typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
 websockets==17.4
+whitenoise>=6.9,<7
+youtube-transcript-api==1.2.6
+yt-dlp==2026.12.12

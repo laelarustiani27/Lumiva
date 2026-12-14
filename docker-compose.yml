@@ -1,0 +1,70 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-lumiva}
+      MYSQL_USER: ${MYSQL_USER:-lumiva}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-lumiva}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-lumiva-root}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD
+        - mysqladmin
+        - ping
+        - -h
+        - 127.0.0.1
+        - -uroot
+        - -p${MYSQL_ROOT_PASSWORD:-lumiva-root}
+        - --silent
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-django-insecure-lumiva-docker-change-me}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}
+      DB_ENGINE: mysql
+      DB_NAME: ${MYSQL_DATABASE:-lumiva}
+      DB_USER: ${MYSQL_USER:-lumiva}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-lumiva}
+      DB_HOST: db
+      DB_PORT: "3306"
+      SEED_DEMO: ${SEED_DEMO:-1}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_API_KEYS: ${GROQ_API_KEYS:-}
+      OCR_SPACE_API_KEY: ${OCR_SPACE_API_KEY:-}
+      AI_USER_DAILY_LIMIT: ${AI_USER_DAILY_LIMIT:-200}
+    ports:
+      - "8000:8000"
+    volumes:
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  mysql_data:
+  media_data:
