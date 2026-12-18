@@ -573,20 +573,6 @@
     min-height: 590px;
   }
 
-  .hero-app-card {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: min(92%, 404px);
-    transform: translate(-50%, -50%) rotate(-1.8deg);
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 3;
-  }
-
-  .hero-stage:hover .hero-app-card {
-    transform: translate(-50%, -52%) rotate(-1deg);
-  }
-
   .float-card {
     @apply absolute z-10 rounded-2xl border border-white/90 bg-white/90 p-3.5 shadow-float;
     backdrop-filter: blur(18px);
@@ -1021,10 +1007,6 @@
     margin-inline: auto;
   }
 
-  .hero-app-card {
-    width: min(88%, 380px);
-  }
-
   .float-a {
     left: 0;
     top: 12%;
@@ -1049,10 +1031,6 @@
 @media (max-width: 639px) {
   .hero-stage {
     min-height: 440px;
-  }
-
-  .hero-app-card {
-    width: min(90%, 330px);
   }
 
   .float-card {
